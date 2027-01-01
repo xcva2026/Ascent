@@ -17,7 +17,7 @@ import json
 import time
 
 VERSION = "1.2"
-CREATOR = {"name": "lowhunt", "version": "1.0.0b3"}
+CREATOR = {"name": "lowhunt", "version": "1.0.0-b3"}
 #: body cap for one side of one exchange
 BODY_LIMIT = 64 * 1024
 
