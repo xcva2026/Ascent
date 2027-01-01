@@ -1,6 +1,6 @@
 # Ascent-1.0.0-b3
 
-一个异步、插件化的 Web 暴露面扫描器。它盯的是配置错误、信息泄露、缺失的安全控制这一档问题，每条结论都附上可复现的请求/响应证据。
+一个异步、插件化的 Web 暴露面扫描器，有多种检测数等等。它盯的是配置错误、信息泄露、缺失的安全控制这一档问题，每条结论都附上可复现的请求/响应证据。
 
 Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconfigurations, information disclosure and missing security controls, and attaches replayable request/response evidence to every finding.
 
