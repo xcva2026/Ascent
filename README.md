@@ -1,6 +1,15 @@
 # Ascent-1.0.0-b3
 
-一个异步、插件化的 Web 暴露面扫描器：数百条手写检查叠在一个大型精选目录之上，从响应头、TLS 到 JWT 的常见暴露面都有人盯。它盯的是配置错误、信息泄露、缺失的安全控制这一档问题，每条结论都附上可复现的请求/响应证据，一次扫描同时产出 JSON / SARIF / HTML / Markdown 多格式报告；本地 AI 摘要与裁决是可选增强（本机 Ollama，不装也能用）。仓库自带一条召回率门禁，每个检查族都必须全数命中，覆盖不会悄悄烂掉。
+一个异步、插件化的 Web 暴露面扫描器，盯的是配置错误、信息泄露、缺失的安全控制这一档问题。结论不停留在口头：每一条都附上可复现的请求/响应证据。
+
+**亮点：**
+
+- **双层检查体系**——数百条手写检查叠在一个大型精选目录之上，从响应头、TLS 到 JWT 的常见暴露面都有人盯
+- **多格式报告**——一次扫描同时产出 JSON / SARIF / HTML / Markdown，中文标题可开
+- **大目标友好**——限速、并发、断点续跑（`--deadline` / `--resume`）都是一等公民，跑一半也能接着来
+- **回归可对比**——本地历史库加 `lowhunt diff`，两次扫描的差异一目了然
+- **AI 可选**——本机 Ollama 提供摘要与裁决，不装也不影响扫描
+- **覆盖防腐**——仓库自带一条召回率门禁，每个检查族都必须全数命中，覆盖不会悄悄烂掉
 
 Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconfigurations, information disclosure and missing security controls: hundreds of handwritten checks backed by a large curated catalogue keep watch over the common exposure surface, from response headers to TLS to JWT, and every finding attaches replayable request/response evidence. A single scan produces reports in JSON, SARIF, HTML and Markdown, optional local AI triage (via Ollama) is there when you want it, and an in-repo recall gate requires every check family to stay at full recall, so coverage cannot rot silently.
 
