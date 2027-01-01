@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import inspect
 
-from lowhunt import audit
+import pytest
+
+from lowhunt import audit, triage
 
 SOURCE = "def f():\n    \"\"\"only sends GET\"\"\"\n    return 1\n"
 
@@ -50,12 +52,46 @@ def test_an_empty_answer_is_a_normal_outcome() -> None:
     assert len(digest) == 16
 
 
-def test_a_missing_model_says_nothing_rather_than_guessing() -> None:
+def test_a_failing_model_raises_rather_than_reporting_success() -> None:
     def boom(prompt: str) -> str:
         raise OSError("ollama is down")
 
-    claims, digest = audit.audit(SOURCE, path="x.py", model="fake", ask=boom)
-    assert claims == [] and len(digest) == 16
+    with pytest.raises(triage.TriageUnavailable):
+        audit.audit(SOURCE, path="x.py", model="fake", ask=boom)
+
+
+def test_an_unreachable_ollama_raises_rather_than_reporting_success() -> None:
+    # Nothing listens on port 9: the audit must fail loudly, not print
+    # "no disagreement found" for a review that never happened.
+    with pytest.raises(triage.TriageUnavailable):
+        audit.audit(SOURCE, path="x.py", model="fake",
+                    base="http://127.0.0.1:9", timeout=3.0)
+
+
+def test_the_audit_command_exits_two_when_ollama_is_absent(tmp_path) -> None:
+    """The CLI path must not NameError on triage_mod nor report success."""
+    import argparse
+
+    from lowhunt.cli import commands
+
+    f = tmp_path / "notes.txt"
+    f.write_text(SOURCE, encoding="utf-8")
+    ns = argparse.Namespace(file=str(f), model="fake",
+                            base="http://127.0.0.1:9", timeout=3.0)
+    assert commands.cmd_audit(ns) == 2
+
+
+def test_the_audit_command_exits_two_when_ollama_is_absent(tmp_path) -> None:
+    """The CLI path must not NameError on triage_mod nor report success."""
+    import argparse
+
+    from lowhunt.cli import commands
+
+    f = tmp_path / "notes.txt"
+    f.write_text(SOURCE, encoding="utf-8")
+    ns = argparse.Namespace(file=str(f), model="fake",
+                            base="http://127.0.0.1:9", timeout=3.0)
+    assert commands.cmd_audit(ns) == 2
 
 
 def test_the_module_cannot_edit_a_file() -> None:

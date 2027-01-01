@@ -1,6 +1,6 @@
 """Per-check health: hits, recency, cost spent.
 
-The blind spot this closes: with 8,383 registered checks and 45 proven end to end, a
+The blind spot this closes: with 8,365 registered checks and 45 proven end to end, a
 rule that never fires is indistinguishable from a rule with nothing to report. The
 per-scan metrics already existed, but nothing kept them across runs, so "this rule has
 not hit since March" could not be asked.
@@ -19,7 +19,7 @@ import argparse
 import datetime as dt
 import json
 import pathlib
-from dataclasses import dataclass, replace, replace
+from dataclasses import dataclass, replace
 from typing import Iterable, Sequence
 
 

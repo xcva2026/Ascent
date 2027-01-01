@@ -106,6 +106,10 @@ def audit(source: str, *, model: str, path: str = "",
                                    {"model": model, "prompt": prompt, "stream": False},
                                    timeout)
             answer = str(payload.get("response") or "")
-    except Exception:  # noqa: BLE001 - a missing model means "no opinion"
-        return [], digest
+    except triage.TriageUnavailable:
+        raise
+    except Exception as exc:  # noqa: BLE001 - injected ask helpers may raise anything
+        raise triage.TriageUnavailable(f"model call failed: {exc}") from exc
+    # An empty or unparseable answer is a normal outcome, not a failure; a call
+    # that never happened is not, and must not print as "no disagreement found".
     return parse(answer, line_count=source.count("\n") + 1), digest

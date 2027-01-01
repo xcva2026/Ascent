@@ -90,7 +90,7 @@ RULES: tuple[Rule, ...] = (
     Rule(
         name="knowledge-present",
         when=lambda config, caps: _cap(caps, "knowledge", False),
-        message="the knowledge base is missing; run 'run.py kb fetch' first",
+        message="the knowledge base is missing; run 'lowhunt kb fetch' first",
         blocker=True,
     ),
     Rule(

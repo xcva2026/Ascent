@@ -91,7 +91,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     if verdict.blockers:
         for blocker in verdict.blockers:
             print("error: " + blocker, file=sys.stderr)
-        print("error: refusing to start; run 'run.py doctor' for the environment report",
+        print("error: refusing to start; run 'lowhunt doctor' for the environment report",
               file=sys.stderr)
         return 2
     for warning in verdict.warnings:
@@ -659,6 +659,8 @@ def cmd_init(args: argparse.Namespace) -> int:
 def cmd_audit(args: argparse.Namespace) -> int:
     """Ask a local model where a check's words and its code disagree."""
     from lowhunt import audit as audit_mod
+    from lowhunt import triage as triage_mod
+    from lowhunt import triage as triage_mod
 
     try:
         with open(args.file, "r", encoding="utf-8") as handle:
@@ -666,8 +668,14 @@ def cmd_audit(args: argparse.Namespace) -> int:
     except OSError as exc:
         print(f"error: cannot read {args.file}: {exc}", file=sys.stderr)
         return 2
-    claims, digest = audit_mod.audit(source, model=args.model, path=args.file,
-                                     base=args.base, timeout=args.timeout)
+    try:
+        claims, digest = audit_mod.audit(source, model=args.model, path=args.file,
+                                         base=args.base, timeout=args.timeout)
+    except triage_mod.TriageUnavailable as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        print(f"hint: start ollama and pull a model, e.g. 'ollama pull {args.model}'",
+              file=sys.stderr)
+        return 2
     if not claims:
         print("no disagreement found (model %s, prompt %s)" % (args.model, digest))
         return 0
@@ -1026,7 +1034,7 @@ def cmd_pack(args: argparse.Namespace) -> int:
     print("packed %d finding(s) into %s" % (manifest["findings"], out))
     print("   source %s · %s…" % (manifest["source"]["bytes"],
                                   manifest["source"]["sha256"][:16]))
-    print("   verify: python run.py pack --verify " + out)
+    print("   verify: lowhunt pack --verify " + out)
     return 0
 
 

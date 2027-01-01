@@ -128,7 +128,7 @@ def pack(report_path: str | pathlib.Path, out_dir: str | pathlib.Path) -> dict[s
         "  findings/*.txt   one file per finding, evidence verbatim\n"
         "  timeline.txt     the same findings in report order\n"
         "  manifest.json    sha256 of every file above and of the source report\n\n"
-        "Verify with:  python run.py pack --verify .\n"
+        "Verify with:  lowhunt pack --verify .\n"
         "The verifier only recomputes hashes; it never re-runs the scan.\n")
     readme_path = target / "README.txt"
     readme_path.write_text(readme, encoding="utf-8")
