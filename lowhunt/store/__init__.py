@@ -19,6 +19,7 @@ Three decisions worth knowing:
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sqlite3
 from typing import Any, Iterable
@@ -34,9 +35,18 @@ __all__ = [
 #: Absolute, because a relative default makes the same command find a different
 #: database depending on the shell's working directory - and "the store is missing"
 #: then means "you were in the wrong folder".
-#: file is <root>/lowhunt/store/__init__.py, so the project root is two levels up.
-DEFAULT_PATH = (pathlib.Path(__file__).resolve().parents[2]
-                / "reports" / "lowhunt.db")
+def _default_store_path() -> pathlib.Path:
+    root = pathlib.Path(__file__).resolve().parents[2]
+    if (root / "pyproject.toml").is_file():
+        # source checkout: keep it next to the project's reports/ directory
+        return root / "reports" / "lowhunt.db"
+    # Installed wheel/sdist: parents[2] is site-packages, which may be read-only
+    # (system install); never create the database inside the install directory.
+    home = os.environ.get("LOWHUNT_HOME") or (pathlib.Path.home() / ".lowhunt")
+    return pathlib.Path(home) / "reports" / "lowhunt.db"
+
+
+DEFAULT_PATH = _default_store_path()
 
 SCHEMA = pathlib.Path(__file__).with_name("schema.sql")
 

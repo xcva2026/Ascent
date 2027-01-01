@@ -5,6 +5,6 @@
 ## 待迁移内容
 
 - `scan` / `ui` / `diff` / `triage` / `list-checks` / `explain` 六个子命令
-- `--profile quick|standard|full`（154 / 197 / 704）
+- `--profile quick|standard|full`（180 / 411 / 8,363）
 - 报告七种格式与 `--no-evidence`
 - 控制台五页与 token

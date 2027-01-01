@@ -111,7 +111,8 @@ lowhunt scan -u https://site --profile quick --format sarif,json --min-severity 
 ## 边界
 
 - 只对你有授权的目标使用；`exploit` 类动作默认 dry-run，需要显式 `own_target` 才发送。
-- 本地 AI 摘要 / 裁决需要本机 Ollama；不装也能用，只是没有摘要/裁决。
+- 本地 AI 摘要 / 裁决需要本机 Ollama；不装也能用，只是没有摘要/裁决。默认模型 `qwen2.5:7b`（`triage` 默认 `llama3.1`），可用 `--model` 指定本机已装的其他模型。
+- `history` / `db` 的本地库：源码运行时在仓库 `reports/lowhunt.db`，安装后在 `~/.lowhunt/reports/lowhunt.db`（可用环境变量 `LOWHUNT_HOME` 改位置）。
 - `--render` 需要本机有可用的浏览器；没有时会退回普通抓取。
 - `--transport go` 需要另行编译 Go 侧车二进制，源码包不含预编译文件。
 - 这是一个面向批量交付的扫描器，不是 RCE 利用框架；业务逻辑与深度越权不在覆盖范围内。
