@@ -117,7 +117,7 @@ lowhunt scan -u https://site --profile quick --format sarif,json --min-severity 
 - `history` / `db` 的本地库：源码运行时在仓库 `reports/lowhunt.db`，安装后在 `~/.lowhunt/reports/lowhunt.db`（可用环境变量 `LOWHUNT_HOME` 改位置）。
 - `--render` 需要本机有可用的浏览器；没有时会退回普通抓取。
 - `--transport go` 需要另行编译 Go 侧车二进制，源码包不含预编译文件。
-- 这是一个面向批量交付的扫描器，不是 RCE 利用框架；业务逻辑与深度越权不在覆盖范围内。
+- 这是一个面向批量交付的扫描器。
 
 ## 许可
 
