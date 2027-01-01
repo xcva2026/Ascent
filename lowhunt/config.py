@@ -259,16 +259,27 @@ class ScanConfig:
             import yaml
         except ImportError as exc:  # pragma: no cover
             raise RuntimeError("PyYAML is required to load config files") from exc
-        try:
-            with open(path, "r", encoding="utf-8") as fh:
-                data = yaml.safe_load(fh) or {}
-        except UnicodeDecodeError as exc:
-            # On Windows `run.py init-config > cfg.yaml` writes UTF-16, and a bare
-            # UnicodeDecodeError tells the reader nothing about why.
-            raise ValueError(
-                f"config file {path} is not UTF-8 (PowerShell > writes UTF-16; "
-                f"save it as UTF-8 or use Out-File -Encoding utf8)"
-            ) from exc
+        raw = open(path, "rb").read()
+        if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+            # PowerShell 5.1 `lowhunt init-config > cfg.yaml` writes UTF-16 with a
+            # BOM. Accepting it is cheaper than telling every Windows user to
+            # retype the command with Out-File -Encoding utf8.
+            try:
+                text = raw.decode("utf-16")
+            except UnicodeDecodeError as exc:
+                raise ValueError(
+                    f"config file {path} has a UTF-16 BOM but is not valid UTF-16"
+                ) from exc
+        else:
+            try:
+                text = raw.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                # A bare UnicodeDecodeError tells the reader nothing about why.
+                raise ValueError(
+                    f"config file {path} is not UTF-8 (Notepad 'ANSI' and cmd.exe > "
+                    f"use the local code page; save the file as UTF-8)"
+                ) from exc
+        data = yaml.safe_load(text) or {}
         if not isinstance(data, Mapping):
             raise ValueError(f"config root must be a mapping, got {type(data).__name__}")
         return cls.from_mapping(data)

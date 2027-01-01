@@ -138,7 +138,8 @@ def _store() -> str:
     if not path.is_file():
         # A missing store is a state, not an error: report the absolute path so
         # the user can see where it will be created, and how to populate it.
-        return "%s (not created yet; run 'run.py db import')" % path
+        return ("%s (not created yet; run 'lowhunt db import',"
+                " or 'run.py db import' in a source checkout)") % path
     return "%s (%.1f MB)" % (path, path.stat().st_size / 1e6)
 
 
