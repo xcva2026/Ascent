@@ -29,6 +29,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+# The TLS lab (tools/lab/run.py --tls) builds a throwaway self-signed
+# certificate, which needs cryptography; the scanner itself never does.
+lab = ["cryptography>=3.4"]
 
 [project.scripts]
 lowhunt = "lowhunt.cli:main"

@@ -421,6 +421,17 @@ def main(argv: list[str] | None = None) -> int:
         print("%s declares seeded defects but no ROUTES" % code)
         return 2
 
+    if args.tls:
+        #: Fail here, not as a silent DEVNULL death of the serve subprocess:
+        #: the certificate builder imports cryptography, a lab extra, not a
+        #: runtime dependency. A missing package must name itself.
+        try:
+            import cryptography  # noqa: F401
+        except ModuleNotFoundError:
+            print("the TLS lab needs the 'cryptography' package"
+                  " (pip install 'ascent-b3[lab]')")
+            return 2
+
     out = TOOLS.parent / "reports" / ("lab-" + code.lower())
     port = _free_port()
     serve_argv = [sys.executable, __file__, code, "--serve", str(port)]

@@ -173,7 +173,7 @@ def _header_sample(pattern: bytes) -> str | None:
     """
     text = pattern.decode("latin-1").replace("(?i)", "").strip("^$")
     text = text.replace("\\.", ".").replace("\\-", "-")
-    if any(char in text for char in "\[]()+*?{}|"):
+    if any(char in text for char in r"\[]()+*?{}|"):
         return None
     try:
         if re.search(pattern, text.encode("latin-1"), re.I):

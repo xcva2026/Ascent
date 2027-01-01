@@ -6,6 +6,7 @@ name: lab
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -17,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: install the runtime dependencies
-        run: pip install -e . httpx rich PyYAML
+        run: pip install -e ".[lab]"
       - name: the installed cli responds
         run: |
           lowhunt --version
