@@ -623,7 +623,12 @@ def cmd_explain(args: argparse.Namespace) -> int:
     metas = {m.id: m for m in discover()}
     meta = metas.get(args.check_id)
     if meta is None:
-        close = [m for m in metas if args.check_id.lower() in m.id.lower()]
+        # ``metas`` is keyed by id, so iterating it walks the keys (plain
+        # strings) and ``m.id`` used to crash with an AttributeError before the
+        # friendly message could print. Suggest from the values, capped: a
+        # loose needle like "NUC" matches thousands of imported checks.
+        needle = args.check_id.lower()
+        close = [m.id for m in metas.values() if needle in m.id.lower()][:8]
         print(f"unknown check id: {args.check_id}", file=sys.stderr)
         if close:
             print("did you mean: " + ", ".join(close), file=sys.stderr)
