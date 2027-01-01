@@ -1,0 +1,67 @@
+[build-system]
+# setuptools 64 is the first release with PEP 660 editable installs; pinning the
+# floor there keeps `pip install -e .` working on an offline machine that
+# ships 65.x, instead of failing while trying to download a newer backend.
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascent-b3"
+version = "1.0.0b3"
+description = "Ascent-b3 - async, plugin-driven web exposure scanner"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ascent-b3 contributors" }]
+keywords = ["security", "scanner", "recon", "asyncio", "sarif"]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: AsyncIO",
+]
+dependencies = [
+    "httpx>=0.27",
+    "rich>=13.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+html = ["beautifulsoup4>=4.12"]
+
+[project.scripts]
+lowhunt = "lowhunt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lowhunt*", "locales*"]
+
+[tool.setuptools.package-data]
+lowhunt = ["py.typed", "wordlists/README.md"]
+"lowhunt.store" = ["schema.sql"]
+# Locale tables live at the repository root and i18n.py resolves them as
+# `<site-packages>/locales/<lang>.json`; ship them as a namespace package so
+# an installed wheel/sdist does not silently fall back to an empty table.
+locales = ["*.json"]
+# The knowledge base is data, not code; regenerate with tools/fetch_kb.py.
+"lowhunt.kb" = ["data/*.json", "data/*.md", "data/dicts/*.txt", "data/payloads/*.json"]
+# The console ships as three static files next to server.py; without this an
+# installed copy would serve 404s for its own UI.
+"lowhunt.webui" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Tests import `conftest` directly (the fixture module lives next to them).
+# Declaring it here means the path is injected by pytest itself rather than
+# relying on rootdir discovery, so PyCharm / VS Code / plain `pytest` all agree.
+pythonpath = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+# The cache provider writes .pytest_cache/ on the first run, which some Windows
+# antivirus products scan for long enough to look like a hang. Disabling it by
+# default keeps pytest, python -m pytest and the PyCharm gutter runner equally
+# fast, and nothing in this suite depends on the cache.
+addopts = ["-p", "no:cacheprovider"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

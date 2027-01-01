@@ -1,0 +1,13 @@
+admin
+administrator
+root
+test
+guest
+user
+demo
+support
+info
+webmaster
+operator
+manager
+sysadmin

@@ -1,0 +1,36 @@
+// D3 - Jenkins declarative pipeline for lowhunt.
+// Set TARGET in the job parameters; the verify stage runs on every build.
+pipeline {
+  agent any
+  parameters {
+    string(name: "TARGET", defaultValue: "", description: "URL to scan; empty skips the scan stage")
+  }
+  options {
+    ansiColor("xterm")
+    timestamps()
+  }
+  stages {
+    stage("verify") {
+      steps {
+        sh "python -m pip install httpx rich PyYAML"
+        sh "python run.py lint"
+        sh "python tools/check_signatures.py"
+        sh "python tools/lab/gate.py"
+        sh "python -m pytest tests -q"
+      }
+    }
+    stage("scan") {
+      when {
+        expression { params.TARGET?.trim() }
+      }
+      steps {
+        sh "python -m lowhunt scan -u \"$TARGET\" --fail-on medium --format sarif,json -o out"
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: "out/**", allowEmptyArchive: true
+    }
+  }
+}

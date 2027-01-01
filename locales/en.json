@@ -1,0 +1,31 @@
+{
+"ui": {
+"all": "All",
+"check": "check",
+"col_conf": "Conf",
+"col_hits": "Hits",
+"col_id": "ID",
+"col_sev": "Sev",
+"col_title": "Title",
+"confidence": "confidence",
+"count": "count",
+"effort": "effort",
+"elapsed": "Elapsed",
+"endpoints": "endpoints",
+"errors": "errors",
+"findings": "Findings",
+"grade": "grade",
+"no_findings": "No findings at or above the configured threshold.",
+"report_title": "lowhunt report",
+"reports": "reports",
+"requests": "Requests",
+"risk": "Risk score",
+"saved": "Saved",
+"search": "Filter findings…",
+"severity": "severity",
+"stack": "stack",
+"summary": "summary",
+"target": "target",
+"window": "window"
+}
+}

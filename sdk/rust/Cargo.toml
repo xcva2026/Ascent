@@ -1,0 +1,10 @@
+[package]
+name = "lowhunt-sdk"
+version = "1.0.0-b2"
+edition = "2021"
+description = "Dependency-free client for the lowhunt console API"
+license = "MIT"
+
+[lib]
+name = "lowhunt_sdk"
+path = "src/lib.rs"

@@ -1,0 +1,1857 @@
+{
+ "aeSecure (aeSecure)": {
+  "rules": {
+   "headers": [
+    [
+     "aesecure-code",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "AireeCDN (Airee)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Airee"
+    ],
+    [
+     "x-cache",
+     "(\\w+\\.)?airee\\.cloud"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Airlock (Phion/Ergon)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^al[_-]?(sess|lb)="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "AliYunDun (Alibaba Cloud Computing)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    405
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "Anquanbao (Anquanbao)": {
+  "rules": {
+   "headers": [
+    [
+     "x-powered-by-anquanbao",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Anubis (Techaro)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "-anubis-auth="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ArvanCloud (ArvanCloud)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ArvanCloud"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ASPA Firewall (ASPA Engineering Co.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ASPA[\\-_]?WAF"
+    ],
+    [
+     "aspa-cache-status",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Astra (Czar Securities)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^cz_astra_csrf_cookie"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "AWS Elastic Load Balancer (Amazon)": {
+  "rules": {
+   "headers": [
+    [
+     "x-amz-id",
+     ".+?"
+    ],
+    [
+     "x-amz-request-id",
+     ".+?"
+    ],
+    [
+     "server",
+     "aws.?elb"
+    ],
+    [
+     "x-blocked-by-waf",
+     "Blocked_by_custom_response_for_AWSManagedRules.*"
+    ]
+   ],
+   "cookies": [
+    "^aws.?alb="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Azion Edge Firewall (Azion)": {
+  "rules": {
+   "headers": [
+    [
+     "x-azion-edge-pop",
+     ".+?"
+    ],
+    [
+     "x-azion-request-id",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Baffin Bay (Mastercard)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "baffin-bay-inlet"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Yunjiasu (Baidu Cloud Computing)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "yunjiasu.*"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Barracuda (Barracuda Networks)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^barra_counter_session=",
+    "^BNI__BARRACUDA_LB_COOKIE=",
+    "^BNI_persistence=",
+    "^BN[IE]S_.*?="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Beluga CDN (Beluga)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Beluga"
+    ]
+   ],
+   "cookies": [
+    "^beluga_request_trail="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "BinarySec (BinarySec)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "BinarySec"
+    ],
+    [
+     "x-binarysec-via",
+     ".+"
+    ],
+    [
+     "x-binarysec-nocache",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "BlockDoS (BlockDoS)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "blockdos\\.net"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Bluedon (Bluedon IST)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "BDWAF"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "CacheFly CDN (CacheFly)": {
+  "rules": {
+   "headers": [
+    [
+     "bestcdn",
+     "Cachefly"
+    ]
+   ],
+   "cookies": [
+    "^cfly_req.*="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "CacheWall (Varnish)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Varnish"
+    ],
+    [
+     "x-varnish",
+     ".+"
+    ],
+    [
+     "x-cachewall-action",
+     ".+?"
+    ],
+    [
+     "x-cachewall-reason",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ChinaCache Load Balancer (ChinaCache)": {
+  "rules": {
+   "headers": [
+    [
+     "powered-by-chinacache",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ACE XML Gateway (Cisco)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ACE XML Gateway"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Cloudflare (Cloudflare Inc.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "cloudflare"
+    ],
+    [
+     "server",
+     "cloudflare[-_]nginx"
+    ],
+    [
+     "cf-ray",
+     ".+?"
+    ]
+   ],
+   "cookies": [
+    "__cfduid"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Cloudfloor (Cloudfloor DNS)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "CloudfloorDNS(.WAF)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Cloudfront (Amazon)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Cloudfront"
+    ],
+    [
+     "via",
+     "([0-9\\.]+?)? \\w+?\\.cloudfront\\.net \\(Cloudfront\\)"
+    ],
+    [
+     "x-amz-cf-id",
+     ".+?"
+    ],
+    [
+     "x-cache",
+     "Error from Cloudfront"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Comodo cWatch (Comodo CyberSecurity)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Protected by COMODO WAF(.+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "CrawlProtect (Jean-Denis Brun)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^crawlprotecttag="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "DDoS-GUARD (DDOS-GUARD CORP.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ddos-guard"
+    ]
+   ],
+   "cookies": [
+    "^__ddg1.*?=",
+    "^__ddg2.*?=",
+    "^__ddgid.*?=",
+    "^__ddgmark.*?="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "DenyALL (Rohde & Schwarz CyberSecurity)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    200
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "DOSarrest (DOSarrest Internet Security)": {
+  "rules": {
+   "headers": [
+    [
+     "x-dis-request-id",
+     ".+"
+    ],
+    [
+     "server",
+     "DOSarrest(.*)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "DotDefender (Applicure Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "x-dotdefender-denied",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "DynamicWeb Injection Check (DynamicWeb)": {
+  "rules": {
+   "headers": [
+    [
+     "x-403-status-by",
+     "dw.inj.check"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Edgecast (Verizon Digital Media)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "^ECD(.+)?"
+    ],
+    [
+     "server",
+     "^ECS(.*)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Eisoo Cloud Firewall (Eisoo)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "EisooWAF(\\-AZURE)?/?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Envoy (EnvoyProxy)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "envoy"
+    ],
+    [
+     "x-envoy-upstream-service-time",
+     ".+"
+    ],
+    [
+     "x-envoy-downstream-service-cluster",
+     ".+"
+    ],
+    [
+     "x-envoy-downstream-service-node",
+     ".+"
+    ],
+    [
+     "x-envoy-external-address",
+     ".+"
+    ],
+    [
+     "x-envoy-force-trace",
+     ".+"
+    ],
+    [
+     "x-envoy-internal",
+     ".+"
+    ],
+    [
+     "x-envoy-original-dst-host",
+     ".+"
+    ],
+    [
+     "x-envoy-original-path",
+     ".+"
+    ],
+    [
+     "x-envoy-local-overloaded",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Expression Engine (EllisLab)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^exp_track.+?=",
+    "^exp_last_.+?="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "BIG-IP AP Manager (F5 Networks)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Big([-_])?IP"
+    ]
+   ],
+   "cookies": [
+    "^LastMRH_Session",
+    "^MRHSession",
+    "^MRHSession",
+    "^F5_fullWT",
+    "^F5_fullWT",
+    "^F5_HT_shrinked"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "BIG-IP AppSec Manager (F5 Networks)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "TS[a-fA-F0-9]{8}=.+",
+    "TS[a-fA-F0-9]{6}=.+"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "BIG-IP Local Traffic Manager (F5 Networks)": {
+  "rules": {
+   "headers": [
+    [
+     "x-cnection",
+     "close"
+    ]
+   ],
+   "cookies": [
+    "^bigipserver"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "FirePass (F5 Networks)": {
+  "rules": {
+   "headers": [
+    [
+     "location",
+     "\\/my\\.logon\\.php3"
+    ]
+   ],
+   "cookies": [
+    "^VHOST",
+    "^F5_fire.+?",
+    "^F5_passid_shrinked"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Trafficshield (F5 Networks)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "F5-TrafficShield"
+    ]
+   ],
+   "cookies": [
+    "^ASINFO="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Fastly (Fastly CDN)": {
+  "rules": {
+   "headers": [
+    [
+     "x-fastly-request-id",
+     "\\w+"
+    ],
+    [
+     "x-served-by",
+     "^cache-[a-z]{3}\\d+-[A-Z]{3}"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "FortiWeb (Fortinet)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^FORTIWAFSID="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Azure Front Door (Microsoft)": {
+  "rules": {
+   "headers": [
+    [
+     "x-azure-ref",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Google Cloud App Armor (Google Cloud)": {
+  "rules": {
+   "headers": [
+    [
+     "via",
+     "1.1 google"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Greywizard (Grey Wizard)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "greywizard"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Huawei Cloud Firewall (Huawei)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "HuaweiCloudWAF"
+    ]
+   ],
+   "cookies": [
+    "^HWWAFSESID="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "HyperGuard (Art of Defense)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^WODSESSION="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "DataPower (IBM)": {
+  "rules": {
+   "headers": [
+    [
+     "x-backside-transport",
+     "(OK|FAIL)"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Imunify360 (CloudLinux)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "imunify360.{0,10}?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Incapsula (Imperva Inc.)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^incap_ses.*?=",
+    "^visid_incap.*?="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "IndusGuard (Indusface)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "IF_WAF"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Instart DX (Instart Logic)": {
+  "rules": {
+   "headers": [
+    [
+     "x-instart-request-id",
+     ".+"
+    ],
+    [
+     "x-instart-cache",
+     ".+"
+    ],
+    [
+     "x-instart-wl",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Jiasule (Jiasule)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "jiasule\\-waf"
+    ]
+   ],
+   "cookies": [
+    "^jsl_tracking(.+)?=",
+    "__jsluid="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Kemp LoadMaster (Progress Software)": {
+  "rules": {
+   "headers": [
+    [
+     "x-servedby",
+     "KEMP-LM"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "KeyCDN (KeyCDN)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "KeyCDN"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Kona SiteDefender (Akamai)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "AkamaiGHost"
+    ],
+    [
+     "server",
+     "AkamaiGHost"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "LimeLight CDN (LimeLight)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^limelight",
+    "^l[mg]_sessid="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Link11 WAAP (Link11)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "rhino-core-shield"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "LiteSpeed (LiteSpeed Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "LiteSpeed"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "MaxCDN (MaxCDN)": {
+  "rules": {
+   "headers": [
+    [
+     "x-cdn",
+     "maxcdn"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Mission Control Shield (Mission Control)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Mission Control Application Shield"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ModSecurity (SpiderLabs)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "(mod_security|Mod_Security|NOYB)"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403,
+    406
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "NAXSI (NBS Systems)": {
+  "rules": {
+   "headers": [
+    [
+     "x-data-origin",
+     "^naxsi(.+)?"
+    ],
+    [
+     "server",
+     "naxsi(.+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Nemesida (PentestIt)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    222
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "NetContinuum (Barracuda Networks)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^NCI__SessionId="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "NetScaler AppFirewall (Citrix Systems)": {
+  "rules": {
+   "headers": [
+    [
+     "via",
+     "NS\\-CACHE"
+    ],
+    [
+     "cneonction",
+     "^(keep alive|close)"
+    ],
+    [
+     "nncoection",
+     "^(keep alive|close)"
+    ]
+   ],
+   "cookies": [
+    "^(ns_af=|citrix_ns_id|NSC_)"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "NevisProxy (AdNovum)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^Navajo",
+    "^NP_ID"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Newdefend (NewDefend)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Newdefend"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "NSFocus (NSFocus Global Inc.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "NSFocus"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "NullDDoS Protection (NullDDoS)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "NullDDoS(.System)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "OnMessage Shield (BlackBaud)": {
+  "rules": {
+   "headers": [
+    [
+     "x-engine",
+     "onMessage Shield"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Open-Resty Lua Nginx (FLOSS)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "^openresty/[0-9\\.]+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403,
+    406
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "360PanYun (360 Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "panyun"
+    ],
+    [
+     "x-panyun-request-id",
+     ".+?"
+    ],
+    [
+     "x-panyun-error-reason",
+     ".+?"
+    ],
+    [
+     "x-panyun-error-step",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "PentaWAF (Global Network Services)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "PentaWaf(/[0-9\\.]+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "PowerCDN (PowerCDN)": {
+  "rules": {
+   "headers": [
+    [
+     "via",
+     "(.*)?powercdn.com(.*)?"
+    ],
+    [
+     "x-cache",
+     "(.*)?powercdn.com(.*)?"
+    ],
+    [
+     "x-cdn",
+     "PowerCDN"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Profense (ArmorLogic)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Profense"
+    ]
+   ],
+   "cookies": [
+    "^PLBSID="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Puhui (Puhui)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Puhui[\\-_]?WAF"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Qcloud (Tencent Cloud)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "Qiniu (Qiniu CDN)": {
+  "rules": {
+   "headers": [
+    [
+     "x-qiniu-cdn",
+     "\\d+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Qrator (Qrator)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "QRATOR"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "AppWall (Radware)": {
+  "rules": {
+   "headers": [
+    [
+     "x-sl-compstate",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Reblaze (Reblaze)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Reblaze Secure Web Gateway"
+    ]
+   ],
+   "cookies": [
+    "^rbzid"
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Reflected Networks (Reflected Networks)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "Safe3 Web Firewall (Safe3)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Safe3 Web Firewall"
+    ],
+    [
+     "x-powered-by",
+     "Safe3WAF/[\\.0-9]+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Safedog (SafeDog)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Safedog"
+    ]
+   ],
+   "cookies": [
+    "^safedog\\-flow\\-item="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Scutum (Secure Sky Technology Inc.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Scutum"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "SecKing (SecKing)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "secking(.?waf)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Secure Entry (United Security Providers)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Secure Entry Server"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ServerDefender VP (Port80 Software)": {
+  "rules": {
+   "headers": [
+    [
+     "x-pint",
+     "p(ort\\-)?80"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "SonicWall (Dell)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "SonicWALL"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Squarespace (Squarespace)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Squarespace"
+    ]
+   ],
+   "cookies": [
+    "^SS_ANALYTICS_ID=",
+    "^SS_MATTR=",
+    "^SS_MID=",
+    "SS_CVT="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "SquidProxy IDS (SquidProxy)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "squid(/[0-9\\.]+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Sucuri CloudProxy (Sucuri Inc.)": {
+  "rules": {
+   "headers": [
+    [
+     "x-sucuri-id",
+     ".+?"
+    ],
+    [
+     "x-sucuri-cache",
+     ".+?"
+    ],
+    [
+     "server",
+     "Sucuri(\\-Cloudproxy)?"
+    ],
+    [
+     "x-sucuri-block",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Teros (Citrix Systems)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^st8id="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ThreatX (A10 Networks)": {
+  "rules": {
+   "headers": [
+    [
+     "x-request-id",
+     ".*"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "TransIP Web Firewall (TransIP)": {
+  "rules": {
+   "headers": [
+    [
+     "x-transip-backend",
+     ".+"
+    ],
+    [
+     "x-transip-balancer",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "UEWaf (UCloud)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "uewaf(/[0-9\\.]+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "URLMaster SecurityCheck (iFinity/DotNetNuke)": {
+  "rules": {
+   "headers": [
+    [
+     "x-urlmaster-debug",
+     ".+"
+    ],
+    [
+     "x-urlmaster-ex",
+     ".+"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Variti (Variti)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Variti(?:\\/[a-z0-9\\.\\-]+)?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Wallarm (Wallarm Inc.)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "nginx[\\-_]wallarm"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "WatchGuard (WatchGuard Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "WatchGuard"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "WebKnight (AQTRONIX)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    999,
+    404
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "WebLand (WebLand)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "protected by webland"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "RayWAF (WebRay Solutions)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "WebRay\\-WAF"
+    ],
+    [
+     "drivedby",
+     "RaySrv.RayEng/[0-9\\.]+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "WebSEAL (IBM)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "WebSEAL"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "West263 CDN (West263CDN)": {
+  "rules": {
+   "headers": [
+    [
+     "x-cache",
+     "WS?T263CDN"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Wordfence (Defiant)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "wf[_\\-]?WAF"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "wpmudev WAF (Incsub)": {
+  "rules": {
+   "headers": [],
+   "cookies": [],
+   "body": [],
+   "status": [
+    403,
+    403
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "WTS-WAF (WTS)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "wts/[0-9\\.]+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "360WangZhanBao (360 Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "qianxin\\-waf"
+    ],
+    [
+     "wzws-ray",
+     ".+?"
+    ],
+    [
+     "x-powered-by-360wzb",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": [
+    493
+   ]
+  },
+  "source": "wafw00f"
+ },
+ "XLabs Security WAF (XLabs)": {
+  "rules": {
+   "headers": [
+    [
+     "x-cdn",
+     "XLabs Security"
+    ],
+    [
+     "secured",
+     "^By XLabs Security"
+    ],
+    [
+     "server",
+     "XLabs[-_]?.?WAF"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Yundun (Yundun)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "YUNDUN"
+    ],
+    [
+     "x-cache",
+     "YUNDUN"
+    ]
+   ],
+   "cookies": [
+    "^yd_cookie="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Yunsuo (Yunsuo)": {
+  "rules": {
+   "headers": [],
+   "cookies": [
+    "^yunsuo_session="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "YXLink (YxLink Technologies)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "Yxlink([\\-_]?WAF)?"
+    ]
+   ],
+   "cookies": [
+    "^yx_ci_session=",
+    "^yx_language="
+   ],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "Zenedge (Zenedge)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ZENEDGE"
+    ],
+    [
+     "x-zen-fury",
+     ".+?"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ },
+ "ZScaler (Accenture)": {
+  "rules": {
+   "headers": [
+    [
+     "server",
+     "ZScaler"
+    ]
+   ],
+   "cookies": [],
+   "body": [],
+   "status": []
+  },
+  "source": "wafw00f"
+ }
+}

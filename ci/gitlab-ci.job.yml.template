@@ -1,0 +1,38 @@
+# D3 - GitLab CI for lowhunt.
+# Copy to .gitlab-ci.yml and set TARGET as a CI/CD variable (project -> Settings -> CI/CD).
+# The verify stage is the part that matters: lint, signatures, the recall gate and
+# the test suite all fail the pipeline. The scan stage only runs when TARGET exists,
+# so a mirror of this repo does not scan anything by accident.
+stages:
+  - verify
+  - scan
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.pip"
+  PYTHONUTF8: "1"
+
+verify:
+  image: python:3.10
+  stage: verify
+  script:
+    - pip install httpx rich PyYAML
+    - python run.py lint
+    - python tools/check_signatures.py
+    - python tools/lab/gate.py
+    - python -m pytest tests -q
+
+scan:
+  image: python:3.10
+  stage: scan
+  needs: [verify]
+  rules:
+    - if: $TARGET
+  script:
+    - pip install httpx rich PyYAML
+    - python -m lowhunt scan -u "$TARGET" --fail-on medium --format sarif,json -o out
+  artifacts:
+    when: always
+    paths:
+      - out/
+    reports:
+      sast: out/*.sarif

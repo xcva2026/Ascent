@@ -1,0 +1,92 @@
+{
+ "source": "lowhunt (written from each engines documented messages)",
+ "sql": {
+  "MySQL": [
+   "SQL syntax.*MySQL",
+   "Warning.*mysqli?_",
+   "MySqlException",
+   "check the manual that corresponds to your (MySQL|MariaDB)",
+   "You have an error in your SQL syntax",
+   "Unknown column .* in"
+  ],
+  "PostgreSQL": [
+   "PostgreSQL.*ERROR",
+   "pg_query\\(\\)",
+   "unterminated quoted string",
+   "ERROR:\\s+syntax error at or near",
+   "invalid input syntax for",
+   "column .* does not exist"
+  ],
+  "Microsoft SQL Server": [
+   "Microsoft OLE DB Provider for SQL Server",
+   "Unclosed quotation mark",
+   "SqlException",
+   "Incorrect syntax near",
+   "Invalid column name",
+   "Conversion failed when converting"
+  ],
+  "Oracle": [
+   "ORA-\\d{5}",
+   "Oracle error",
+   "quoted string not properly terminated",
+   "invalid identifier",
+   "ORA-00933"
+  ],
+  "SQLite": [
+   "SQLite/JDBCDriver",
+   "SQLite\\.Exception",
+   "sqlite3\\.(OperationalError|ProgrammingError)",
+   "no such column",
+   "unrecognized token",
+   "near \\\".*\\\": syntax error"
+  ],
+  "MongoDB": [
+   "MongoError",
+   "E11000 duplicate key",
+   "failed to parse"
+  ],
+  "ClickHouse": [
+   "ClickHouse.*Exception",
+   "Code: \\d+\\. DB::Exception"
+  ],
+  "CouchDB": [
+   "no_majority",
+   "bad_request"
+  ],
+  "Redis": [
+   "ERR wrong number of arguments",
+   "WRONGTYPE Operation"
+  ],
+  "Generic": [
+   "SQLSTATE\\[",
+   "ODBC SQL Server Driver",
+   "JDBC SQLException",
+   "syntax error at line \\d+",
+   "database error"
+  ]
+ },
+ "lfi": {
+  "passwd": "root:[x*]?:0:0:",
+  "shadow": "root:\\$\\d\\$",
+  "win.ini": "\\[fonts\\]|\\[extensions\\]|for 16-bit app support",
+  "hosts": "localhost\\s+localhost|127\\.0\\.0\\.1\\s+localhost"
+ },
+ "cmd": {
+  "unix": "uid=\\d+\\([a-z]+\\)|gid=\\d+\\(",
+  "windows": "Volume in drive|Directory of [A-Z]:\\\\"
+ },
+ "template": {
+  "Jinja2": "jinja2\\.exceptions|UndefinedError",
+  "Twig": "Twig_Error|Twig\\\\Error",
+  "Freemarker": "freemarker\\.core|FreeMarker template error",
+  "Velocity": "org\\.apache\\.velocity",
+  "Thymeleaf": "org\\.thymeleaf"
+ },
+ "framework": {
+  "Django": "DisallowedHost|django\\.core\\.exceptions",
+  "Spring": "Whitelabel Error Page|org\\.springframework",
+  "Laravel": "Whoops|Illuminate",
+  "Rails": "ActionController::|ActiveRecord::",
+  "ASP.NET": "Server Error in .* Application|System\\.Web\\."
+ }
+}

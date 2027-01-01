@@ -1,0 +1,46 @@
+# D3 - Azure Pipelines for lowhunt.
+# Add as azure-pipelines.yml, define TARGET as a pipeline variable.
+# Two jobs: verify (lint + signatures + recall gate + tests) and scan (SARIF only).
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PYTHONUTF8: "1"
+
+stages:
+  - stage: verify
+    jobs:
+      - job: gates
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.10"
+          - script: pip install httpx rich PyYAML
+            displayName: install
+          - script: python run.py lint
+            displayName: lint
+          - script: python tools/check_signatures.py
+            displayName: signatures
+          - script: python tools/lab/gate.py
+            displayName: recall gate
+          - script: python -m pytest tests -q
+            displayName: tests
+
+  - stage: scan
+    condition: and(succeeded(), ne(variables.TARGET, ""))
+    jobs:
+      - job: scan
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.10"
+          - script: pip install httpx rich PyYAML
+            displayName: install
+          - script: python -m lowhunt scan -u $(TARGET) --fail-on medium --format sarif,json -o out
+            displayName: lowhunt scan
+          - publish: out
+            artifact: lowhunt-report
+            condition: always()

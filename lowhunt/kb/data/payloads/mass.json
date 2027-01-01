@@ -1,0 +1,45 @@
+[
+ {
+  "payload": "balance=999999",
+  "expect": "persist",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "verified=true",
+  "expect": "persist",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "role=admin",
+  "expect": "persist",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "is_admin=true",
+  "expect": "persist",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "\"email\": \"attacker@email.com\",",
+  "expect": "reflect",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ }
+]

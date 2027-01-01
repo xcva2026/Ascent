@@ -1,0 +1,37 @@
+name: lab
+
+# The recall gate. tests/ proves the code does what it says; this proves the scanner
+# still finds the things it claims to find. A family that drops below 100% fails the
+# job, so the number in docs/wstg/COVERAGE.md cannot rot silently.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install the runtime dependencies
+        run: pip install -e . httpx rich PyYAML
+      - name: the installed cli responds
+        run: |
+          lowhunt --version
+          lowhunt list-checks > /dev/null
+      - name: static checks
+        run: python tools/lint.py
+      - name: every WSTG family must stay at 100%
+        run: python tools/lab/gate.py
+      - name: the package must still verify itself
+        run: python tools/selfcheck.py --fast
+      - name: scan the bundled fixture
+        run: |
+          python examples/vulnerable_site.py --port 8900 &
+          sleep 2
+          lowhunt scan -u http://127.0.0.1:8900 --profile quick --check LH-COR-001 \
+            --format json --no-progress -o out
+          test -n "$(ls out/*.json)"

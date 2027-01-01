@@ -1,0 +1,121 @@
+# Ascent-b3
+
+一个异步、插件化的 Web 暴露面扫描器。它盯的是配置错误、信息泄露、缺失的安全控制这一档问题，每条结论都附上可复现的请求/响应证据。
+
+Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconfigurations, information disclosure and missing security controls, and attaches replayable request/response evidence to every finding.
+
+命令行入口为 `lowhunt`。
+
+## 安装
+
+需要 Python 3.10+。
+
+```bash
+pip install .
+# 开发时可以用可编辑安装
+pip install -e .
+```
+
+安装后可以直接用 `lowhunt` 命令。不安装也能在仓库根目录直接跑，但要先装运行时依赖（`pip install httpx rich PyYAML`，或直接 `pip install .`）：
+
+```bash
+python run.py --version
+python run.py                 # 自带靶场 + 一次扫描
+```
+
+## 先跑一次看看
+
+仓库自带一个只监听本机的演示靶场，另开一个终端：
+
+```bash
+python examples/vulnerable_site.py --port 8900      # 终端 A
+python -m lowhunt scan -u http://127.0.0.1:8900 --profile quick -o reports/demo   # 终端 B
+```
+
+扫描完成后，控制台打印结果，JSON / SARIF / Markdown / HTML 四份报告写到 `reports/demo`。中文交互版一键脚本也可以直接用：`python 扫描.py`。
+
+`--profile` 控制检查范围：
+
+| 档位 | 范围 | 适合 |
+|---|---|---|
+| `quick` | 手写检查 | 第一次试跑、快速复查 |
+| `standard` | 手写检查 + 带数据信号的模板 | 日常扫描 |
+| `full`（默认） | 全部已注册检查 | 完整评估，耗时明显更长 |
+
+第一次用建议先 `--profile quick`；`full` 会跑很久，别在没确认目标时一上来就用它。
+
+## 常用命令
+
+```bash
+lowhunt scan -u https://target --profile quick -o reports/site
+lowhunt scan -u https://target --profile full -o reports/site
+lowhunt scan -u https://target --profile quick --format sarif,json --min-severity low --fail-on medium
+lowhunt scan -f targets.txt --concurrency 8 --rate 20 -o reports/batch
+lowhunt scan -u https://target --max-pages 14 --max-depth 3
+lowhunt list-checks
+lowhunt explain LH-COR-001
+lowhunt formats
+lowhunt doctor
+lowhunt scan -u URL --tags cors,headers
+lowhunt scan -u URL --check LH-FIL-001
+lowhunt diff reports/old.json reports/new.json --fail-on-new medium
+lowhunt init-config > lowhunt.yaml
+```
+
+## 更多命令
+
+```bash
+lowhunt rules --count
+lowhunt fields
+lowhunt footprint -r report.json
+lowhunt shot -u https://site -o page.png
+lowhunt subdomains -d example.com
+lowhunt pack -r report.json -o evidence/
+lowhunt apk -f some.apk
+lowhunt cve --tech tomcat/7.0
+lowhunt service -u 127.0.0.1:6379
+lowhunt ports -u example.com
+lowhunt audit -f notes.txt
+lowhunt ask -r report.json -q "which finding should I fix first?"
+lowhunt payloads --family ssti
+lowhunt mine -u https://site
+lowhunt triage -r report.json
+lowhunt proof reports/
+lowhunt rulehealth reports/
+lowhunt history
+python -m lowhunt scan -u https://spa.example --render --profile quick
+python -m lowhunt ui --no-open --port 8808
+lowhunt desktop
+```
+
+带 `examples/` 路径的示例需要在仓库根目录下执行。
+
+## 配置
+
+```bash
+lowhunt init-config > lowhunt.yaml
+```
+
+Windows PowerShell 的 `>` 重定向默认写出 UTF-16，配置加载会报编码错误；在 PowerShell 下请改用 `lowhunt init-config | Out-File -Encoding utf8 lowhunt.yaml`，并确保文件是 UTF-8 编码。
+
+生成的 `lowhunt.yaml` 可以改并发、限速、抓取范围、检查过滤、输出格式等（未列出的开关也有默认值）；同目录下的 `lowhunt.yaml`（或 `lowhunt.yml` / `.lowhunt.yaml`）会在扫描时自动读取，不写配置也能跑。
+
+## 输出
+
+控制台 / JSON / SARIF / HTML / Markdown 等格式，可按需组合：
+
+```bash
+lowhunt scan -u https://site --profile quick --format sarif,json --min-severity low --fail-on medium
+```
+
+## 边界
+
+- 只对你有授权的目标使用；`exploit` 类动作默认 dry-run，需要显式 `own_target` 才发送。
+- 本地 AI 摘要 / 裁决需要本机 Ollama；不装也能用，只是没有摘要/裁决。
+- `--render` 需要本机有可用的浏览器；没有时会退回普通抓取。
+- `--transport go` 需要另行编译 Go 侧车二进制，源码包不含预编译文件。
+- 这是一个面向批量交付的扫描器，不是 RCE 利用框架；业务逻辑与深度越权不在覆盖范围内。
+
+## 许可
+
+MIT。见 `LICENSE`。

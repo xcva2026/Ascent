@@ -1,0 +1,2579 @@
+[
+ {
+  "template": "3Com-wireless-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "3ware-default-login",
+  "users": [
+   "a"
+  ],
+  "passes": [
+   "3ware"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ucmdb-default-login",
+  "users": [
+   "diagnostics"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "cs141-default-login",
+  "users": [
+   "admin",
+   "engineer",
+   "guest"
+  ],
+  "passes": [
+   "cs141-snmp",
+   "engineer",
+   "guest"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "acti-web-configurator-default-login",
+  "users": [
+   "admin",
+   "Admin"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "activemq-artemis-default-login",
+  "users": [
+   "artemis"
+  ],
+  "passes": [
+   "artemis"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "activemq-default-login",
+  "users": [
+   "user",
+   "admin"
+  ],
+  "passes": [
+   "user",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "adminer-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "root",
+   "toor",
+   "123",
+   "123456",
+   "123456789"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "aem-default-login",
+  "users": [
+   "admin",
+   "grios",
+   "replication-receiver",
+   "vgnadmin",
+   "author"
+  ],
+  "passes": [
+   "admin",
+   "password",
+   "replication-receiver",
+   "vgnadmin",
+   "author"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "aem-felix-console",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "canal-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "sentinel-default-login",
+  "users": [
+   "sentinel"
+  ],
+  "passes": [
+   "sentinel"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "allnet-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "alphaweb-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "alphaadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ambari-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ampjuke-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "pass"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "airflow-default-login",
+  "users": [
+   "airflow"
+  ],
+  "passes": [
+   "airflow"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "airflow-v3-default-login",
+  "users": [
+   "airflow"
+  ],
+  "passes": [
+   "airflow"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-amoro-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-casbin-mcp-gateway-default-login",
+  "users": [
+   "alice",
+   "bob"
+  ],
+  "passes": [
+   "password123",
+   "password456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-fineract-default-login",
+  "users": [
+   "mifos"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-hertzbeat-default-login",
+  "users": [
+   "admin",
+   "tom",
+   "guest",
+   "lili"
+  ],
+  "passes": [],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-polaris-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "s3cr3t"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-seata-default-login",
+  "users": [
+   "seata"
+  ],
+  "passes": [
+   "seata"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-shenyu-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-skywalking-default-login",
+  "users": [
+   "skywalking"
+  ],
+  "passes": [
+   "skywalking"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-streampark-default-login",
+  "users": [
+   "admin",
+   "test1",
+   "test2",
+   "test3"
+  ],
+  "passes": [
+   "streampark"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apache-syncope-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apisix-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "cloudstack-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dolphinscheduler-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "dolphinscheduler123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dubbo-admin-default-login",
+  "users": [
+   "guest",
+   "root"
+  ],
+  "passes": [
+   "guest",
+   "root"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "kafka-center-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "kylin-default-login",
+  "users": [
+   "ADMIN",
+   "admin"
+  ],
+  "passes": [
+   "KYLIN",
+   "kylin",
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ranger-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "superset-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "tomcat-default-login",
+  "users": [
+   "tomcat",
+   "admin",
+   "admin",
+   "admin",
+   "admin"
+  ],
+  "passes": [
+   "tomcat",
+   "admin",
+   "manager",
+   "s3cret",
+   "changethis"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "tomcat-examples-login",
+  "users": [
+   "tomcat"
+  ],
+  "passes": [
+   "tomcat"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apc-nmc-default-login",
+  "users": [
+   "apc",
+   "admin"
+  ],
+  "passes": [
+   "apc",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "schneider-electric-default-login",
+  "users": [
+   "apc",
+   "admin",
+   "device",
+   "readonly"
+  ],
+  "passes": [
+   "apc",
+   "admin",
+   "apc",
+   "apc"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "apollo-default-login",
+  "users": [
+   "apollo"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "arl-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "arlpass"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "astrbot-default-login",
+  "users": [
+   "astrbot"
+  ],
+  "passes": [
+   "77b90590a8945a7d36c963981a307dc9"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "asus-rtn16-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "asus-wl500g-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "asus-wl520GU-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "audiocodes-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "azkaban-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "barco-clickshare-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "batflat-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "bloofoxcms-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "bwapp-default-login",
+  "users": [
+   "bee"
+  ],
+  "passes": [
+   "bug"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "caimore-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "caldera-default-login",
+  "users": [
+   "red",
+   "blue",
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "cambium-networks-default-login",
+  "users": [
+   "root",
+   "admin"
+  ],
+  "passes": [
+   "root",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "camunda-default-login",
+  "users": [
+   "demo"
+  ],
+  "passes": [
+   "demo"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "chinaunicom-default-login",
+  "users": [
+   "CUAdmin"
+  ],
+  "passes": [
+   "CUAdmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "churchcrm-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "changeme"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "circutor-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "circutor"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "cobbler-default-login",
+  "users": [
+   "cobbler",
+   "testing"
+  ],
+  "passes": [
+   "cobbler",
+   "testing"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "hue-default-credential",
+  "users": [
+   "admin",
+   "hue",
+   "hadoop",
+   "cloudera"
+  ],
+  "passes": [
+   "admin",
+   "hue",
+   "hadoop",
+   "cloudera"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "couchdb-default-login",
+  "users": [
+   "admin",
+   "administrator",
+   "couchdb",
+   "root"
+  ],
+  "passes": [
+   "admin",
+   "test",
+   "password",
+   "couchdb"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "crushftp-default-login",
+  "users": [
+   "crushadmin"
+  ],
+  "passes": [
+   "crushadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dlink-centralized-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dahua-icc-default-login",
+  "users": [
+   "justForTest",
+   "system",
+   "admin"
+  ],
+  "passes": [
+   "123456",
+   "admin",
+   "12345"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "datahub-metadata-default-login",
+  "users": [
+   "datahub"
+  ],
+  "passes": [
+   "datahub"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dell-idrac-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "calvin",
+   "root"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dell-idrac9-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "calvin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "emcecom-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "#1Password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "deluge-default-login",
+  "users": [],
+  "passes": [
+   "deluge"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dialogic-xms-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "digital-watchdog-default-login",
+  "users": [
+   "admin",
+   "dwuser"
+  ],
+  "passes": [
+   "admin",
+   "admin1234",
+   "admin12345",
+   "Dw5pectrum"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "digitalrebar-default-login",
+  "users": [
+   "rocketskates"
+  ],
+  "passes": [
+   "r0cketsk8ts"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dinky-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "dinky123!@#"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "druid-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "dvwa-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "easyreport-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "elasticsearch-default-login",
+  "users": [
+   "elastic"
+  ],
+  "passes": [
+   "changeme"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "empirec2-default-login",
+  "users": [
+   "empireadmin"
+  ],
+  "passes": [
+   "password123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "engenius-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "erpnext-default-login",
+  "users": [
+   "Administrator"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "esafenet-cdg-default-login",
+  "users": [
+   "systemadmin",
+   "configadmin",
+   "secadmin",
+   "docadmin"
+  ],
+  "passes": [
+   "Est@Spc820",
+   "12345678",
+   "123456",
+   "Est@Spc2018",
+   "Est@Spc2019"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "etl3100-default-login",
+  "users": [
+   "user",
+   "operator"
+  ],
+  "passes": [
+   "etl3100rt1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "exacqvision-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin256"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "feiyuxing-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "flir-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "franklin-fueling-default-login",
+  "users": [
+   "roleAdmin",
+   "roleUser",
+   "roleGuest"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "frp-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "fuelcms-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "geoserver-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "geoserver"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "gitblit-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "gitlab-weak-login",
+  "users": [
+   "root",
+   "admin",
+   "admin@local.host"
+  ],
+  "passes": [
+   "5iveL!fe",
+   "123456789"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "glpi-default-login",
+  "users": [
+   "glpi"
+  ],
+  "passes": [
+   "glpi"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "goip-default-login",
+  "users": [
+   "admin",
+   "root",
+   "sms",
+   "user"
+  ],
+  "passes": [
+   "admin",
+   "root",
+   "1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "google-earth-dlogin",
+  "users": [
+   "geapacheuser"
+  ],
+  "passes": [
+   "geeadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "gophish-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "gophish"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "gotify-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "grafana-default-login",
+  "users": [
+   "admin",
+   "admin"
+  ],
+  "passes": [
+   "prom-operator",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "guacamole-default-login",
+  "users": [
+   "guacadmin"
+  ],
+  "passes": [
+   "guacadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "gude-default-login",
+  "users": [
+   "admin",
+   "user"
+  ],
+  "passes": [
+   "admin",
+   "user"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "hongdian-default-login",
+  "users": [
+   "guest",
+   "admin"
+  ],
+  "passes": [
+   "guest",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "smartsense-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "hp-switch-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "hybris-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "nimda"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-dcbc-default-login",
+  "users": [
+   "odmAdmin"
+  ],
+  "passes": [
+   "odmAdmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-dcec-default-login",
+  "users": [
+   "odmAdmin"
+  ],
+  "passes": [
+   "odmAdmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-dsc-default-login",
+  "users": [
+   "odmAdmin"
+  ],
+  "passes": [
+   "odmAdmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-hmc-default-login",
+  "users": [
+   "hscroot"
+  ],
+  "passes": [
+   "abc123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-mfp-default-login",
+  "users": [
+   "admin",
+   "demo",
+   "appcenteradmin",
+   "root"
+  ],
+  "passes": [
+   "admin",
+   "demo",
+   "admin",
+   "passw0rd"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-mqseries-default-login",
+  "users": [
+   "admin",
+   "app",
+   "mqadmin"
+  ],
+  "passes": [
+   "passw0rd",
+   "passw0rd",
+   "mqadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-security-verify-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ibm-storage-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "idemia-biometrics-default-login",
+  "users": [],
+  "passes": [
+   "12345"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "iptime-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ispconfig-admin-default-login",
+  "users": [
+   "admin",
+   "guest",
+   "root"
+  ],
+  "passes": [
+   "admin",
+   "password",
+   "toor"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ispconfig-hcp-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jboss-admin-console-default-login",
+  "users": [
+   "admin",
+   "jboss"
+  ],
+  "passes": [
+   "admin",
+   "jboss",
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jboss-jbpm-default-login",
+  "users": [
+   "manager",
+   "user",
+   "shipper",
+   "admin"
+  ],
+  "passes": [
+   "manager",
+   "user",
+   "shipper",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jmx-default-login",
+  "users": [
+   "admin",
+   "root"
+  ],
+  "passes": [
+   "admin",
+   "12345",
+   "123456",
+   "1234",
+   "123456789"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jellyfin-default-login",
+  "users": [
+   "admin",
+   "administrator",
+   "jellyfin"
+  ],
+  "passes": [
+   "admin",
+   "test",
+   "password",
+   "jellyfin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jhipster-default-login",
+  "users": [
+   "admin",
+   "user"
+  ],
+  "passes": [
+   "admin",
+   "user"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jinher-oa-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "000000"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "johnson-controls-default-login",
+  "users": [],
+  "passes": [
+   "1",
+   "2",
+   "3",
+   "10",
+   "20"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "jupyterhub-default-login",
+  "users": [
+   "admin",
+   "jovyan"
+  ],
+  "passes": [
+   "admin",
+   "jupyter"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "kanboard-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "kettle-default-login",
+  "users": [
+   "cluster"
+  ],
+  "passes": [
+   "cluster"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "klog-server-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "leostream-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "leo"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "lucee-default-login",
+  "users": [],
+  "passes": [
+   "connections"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "lutron-default-login",
+  "users": [
+   "lutron"
+  ],
+  "passes": [
+   "lutron"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "magnolia-default-login",
+  "users": [
+   "superuser"
+  ],
+  "passes": [
+   "superuser"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "mantisbt-default-credential",
+  "users": [
+   "administrator"
+  ],
+  "passes": [
+   "root"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "maxkb-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "MaxKB@123.."
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "mealie-default-login",
+  "users": [
+   "changeme@example.com"
+  ],
+  "passes": [
+   "MyPassword"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "minio-default-login",
+  "users": [
+   "minioadmin"
+  ],
+  "passes": [
+   "minioadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "misp-default-login",
+  "users": [
+   "admin@admin.test"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "mobsf-default-login",
+  "users": [
+   "mobsf"
+  ],
+  "passes": [
+   "mobsf"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "mofi4500-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nacos-default-login",
+  "users": [
+   "nacos"
+  ],
+  "passes": [
+   "nacos"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nagios-default-login",
+  "users": [
+   "nagiosadmin",
+   "root"
+  ],
+  "passes": [
+   "nagiosadmin",
+   "nagiosxi"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nagiosxi-default-login",
+  "users": [
+   "nagiosadmin",
+   "root"
+  ],
+  "passes": [
+   "nagiosadmin",
+   "nagiosxi"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "netflow-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "netsus-default-login",
+  "users": [
+   "webadmin"
+  ],
+  "passes": [
+   "webadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "next-terminal-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nexus-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nodered-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nps-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "nsicg-default-login",
+  "users": [
+   "ns25000"
+  ],
+  "passes": [
+   "ns25000"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "o2oa-default-login",
+  "users": [
+   "xadmin"
+  ],
+  "passes": [
+   "o2"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "octobercms-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ofbiz-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "ofbiz"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "openemr-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "pass"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "openmediavault-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "openmediavault"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "oracle-business-intelligence-login",
+  "users": [
+   "Administrator"
+  ],
+  "passes": [
+   "Administrator"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "peoplesoft-default-login",
+  "users": [
+   "PS",
+   "VP1",
+   "PSADMIN",
+   "PSEM",
+   "PSHC"
+  ],
+  "passes": [
+   "PS",
+   "VP1",
+   "PSADMIN",
+   "PSEM",
+   "PSHC"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "aruba-instant-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ciphertrust-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "cnzxsoft-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "zxsoft1234!@#$"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "inspur-clusterengine-default-login",
+  "users": [
+   "admin|pwd"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "kingsoft-v8-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "opencats-default-login",
+  "users": [
+   "admin",
+   "cats@rootadmin",
+   "john@mycompany.net",
+   "username"
+  ],
+  "passes": [
+   "admin",
+   "cats",
+   "password",
+   "john99"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "panabit-ixcache-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "ixcache"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "secnet-ac-default-password",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "supershell-default-login",
+  "users": [
+   "tdragon6"
+  ],
+  "passes": [
+   "tdragon6"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "telecom-gateway-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "panos-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "panabit-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "panabit"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "pentaho-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "phpmyadmin-default-login",
+  "users": [
+   "root",
+   "mysql"
+  ],
+  "passes": [
+   "123456",
+   "root",
+   "mysql",
+   "toor"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "polycom-default-login",
+  "users": [
+   "Polycom",
+   "Admin",
+   "User",
+   "User",
+   "User"
+  ],
+  "passes": [
+   "456",
+   "456",
+   "123",
+   "789"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "powerjob-default-login",
+  "users": [
+   "\"powerjob-worker-samples\""
+  ],
+  "passes": [
+   "\"powerjob123\""
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "powershell-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin",
+   "password",
+   "powershell"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "prtg-default-login",
+  "users": [
+   "prtgadmin"
+  ],
+  "passes": [
+   "prtgadmin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "pyload-default-login",
+  "users": [
+   "pyload"
+  ],
+  "passes": [
+   "pyload"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rabbitmq-default-login",
+  "users": [
+   "guest"
+  ],
+  "passes": [
+   "guest"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rainloop-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "12345"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rancher-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rconfig-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ricoh-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "netman-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rocketlms-default-login",
+  "users": [
+   "admin@demo.com",
+   "student@demo.com",
+   "instructor@demo.com"
+  ],
+  "passes": [
+   "admin",
+   "student",
+   "instructor"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rockmongo-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rseenet-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "conel"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ruckus-wireless-default-login",
+  "users": [
+   "super"
+  ],
+  "passes": [
+   "sp-admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ruijie-nbr-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "rustdesk-webclient-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "test1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "samsung-printer-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "sec00000"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "samsung-wlan-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "sweap12~"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "sato-default-login",
+  "users": [
+   "settings",
+   "service"
+  ],
+  "passes": [
+   "0310",
+   "6677"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "seeddms-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "seeyon-a8-default-login",
+  "users": [
+   "audit-admin"
+  ],
+  "passes": [
+   "seeyon123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "sequoiadb-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "showdoc-default-login",
+  "users": [
+   "showdoc"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "sitesage-default-login",
+  "users": [
+   "admin",
+   "admin"
+  ],
+  "passes": [
+   "admin",
+   "lesspower"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "softether-vpn-default-login",
+  "users": [
+   "administrator"
+  ],
+  "passes": [
+   "None"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "solarwinds-default-admin",
+  "users": [
+   "admin"
+  ],
+  "passes": [],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "sonarqube-default-login",
+  "users": [
+   "sonar",
+   "admin"
+  ],
+  "passes": [
+   "sonar",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "soplanning-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "spectracom-default-login",
+  "users": [
+   "spadmin"
+  ],
+  "passes": [
+   "admin123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "splunk-default-login",
+  "users": [
+   "admin",
+   "splunk",
+   "root"
+  ],
+  "passes": [
+   "admin",
+   "splunk",
+   "toor"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "stackstorm-default-login",
+  "users": [
+   "st2admin"
+  ],
+  "passes": [
+   "Ch@ngeMe"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "star-printer-default-login",
+  "users": [
+   "root"
+  ],
+  "passes": [
+   "public"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "steve-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "structurizr-default-login",
+  "users": [
+   "structurizr"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "supermicro-default-login",
+  "users": [
+   "ADMIN",
+   "admin"
+  ],
+  "passes": [
+   "ADMIN",
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "symetrix-default-login",
+  "users": [
+   "Admin"
+  ],
+  "passes": [
+   "Password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "szhe-default-login",
+  "users": [
+   "springbird@qq.com"
+  ],
+  "passes": [
+   "springbird"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "technitium-dns-server-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "timekeeper-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "timekeeper"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "tiny-filemanager-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin@123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "tooljet-default-login",
+  "users": [
+   "dev@tooljet.io"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "trassir-default-login",
+  "users": [
+   "Admin"
+  ],
+  "passes": [
+   "12345"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "umami-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "umami"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "unify-hipath-default-login",
+  "users": [
+   "Unify"
+  ],
+  "passes": [
+   "1q21q2"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "versa-default-login",
+  "users": [
+   "Administrator"
+  ],
+  "passes": [
+   "versa123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "versa-flexvnf-default-login",
+  "users": [
+   "versa",
+   "admin"
+  ],
+  "passes": [
+   "versa123",
+   "versa123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "vidyo-default-login",
+  "users": [
+   "super"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "trilithic-viewpoint-default",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "trilithic"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "visionhub-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "ac-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin",
+   "123456",
+   "12345678",
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "wazuh-default-login",
+  "users": [
+   "admin",
+   "wazuh"
+  ],
+  "passes": [
+   "admin",
+   "wazuh",
+   "SecretPassword"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "weblogic-weak-login",
+  "users": [
+   "weblogic",
+   "weblogic",
+   "weblogic",
+   "weblogic",
+   "weblogic"
+  ],
+  "passes": [
+   "weblogic",
+   "weblogic1",
+   "welcome1",
+   "Oracle@123",
+   "weblogic123"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "webmethod-integration-default-login",
+  "users": [
+   "Administrator",
+   "Developer",
+   "Replicator",
+   "SAPUser"
+  ],
+  "passes": [
+   "manage",
+   "isdev",
+   "iscopy",
+   "22101999"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "webmin-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "wifisky-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "wso2-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xen-orchestra-default-login",
+  "users": [
+   "admin@admin.net"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xerox-altalink-default-login",
+  "users": [
+   "admin",
+   "Admin"
+  ],
+  "passes": [
+   "1111"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xerox7-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "1111"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xnat-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xploitspy-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "password"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xui-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "xxljob-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "123456"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "yealink-default-login",
+  "users": [
+   "admin",
+   "user"
+  ],
+  "passes": [
+   "0000",
+   "user"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "yearning-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "Yearning_admin"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "zabbix-default-login",
+  "users": [
+   "Admin"
+  ],
+  "passes": [
+   "zabbix"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "zebra-default-login",
+  "users": [
+   "1234",
+   "admin"
+  ],
+  "passes": [
+   "1234"
+  ],
+  "source": "nuclei-templates"
+ },
+ {
+  "template": "zmanda-default-login",
+  "users": [
+   "admin"
+  ],
+  "passes": [
+   "admin"
+  ],
+  "source": "nuclei-templates"
+ }
+]

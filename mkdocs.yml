@@ -1,0 +1,12 @@
+# D6 - 文档站配置。状态：scaffold，未接入 CI。
+site_name: Ascent-B3
+docs_dir: docs
+nav:
+  - 首页: index.md
+  - 安装: install.md
+  - 用法: usage.md
+  - 架构: architecture.md
+  - 写检查: writing-a-check.md
+  - 插件: plugin.md
+  - FAQ: faq.md
+  - 路线图: roadmap/ROADMAP.md

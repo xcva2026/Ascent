@@ -1,0 +1,5047 @@
+[
+ {
+  "name": "3DPrinterOS Client",
+  "words": [
+   "aiohttp/"
+  ],
+  "source": "nuclei-templates",
+  "template": "3dprinteros-client-detect.yaml"
+ },
+ {
+  "name": "4Dion",
+  "words": [
+   "/4DACTION/",
+   "/4DSTATS",
+   "/4DHTMLSTATS",
+   "/4DCACHECLEAR",
+   "/4DWEBTEST"
+  ],
+  "source": "nuclei-templates",
+  "template": "4D-detect.yaml"
+ },
+ {
+  "name": "a-blog cms",
+  "words": [
+   "a-blog cms",
+   "acms-js"
+  ],
+  "source": "nuclei-templates",
+  "template": "a-blog-cms-detect.yaml"
+ },
+ {
+  "name": "ABB Ability Genix Industrial Analytics and AI Suite",
+  "words": [
+   "assets/abb_favicon.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "abb-ability-genix-detect.yaml"
+ },
+ {
+  "name": "Detect Abyss Web Server",
+  "words": [
+   "Welcome to Abyss Web Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "abyss-web-server.yaml"
+ },
+ {
+  "name": "Accellion",
+  "words": [
+   "/cfadmin/img/accellion-logo.png",
+   "secured by accellion"
+  ],
+  "source": "nuclei-templates",
+  "template": "accellion-detect.yaml"
+ },
+ {
+  "name": "AContent",
+  "words": [
+   "AContent - Copyright 2010 by IDRC/IDI http://inclusivedesign.ca/"
+  ],
+  "source": "nuclei-templates",
+  "template": "acontent-detect.yaml"
+ },
+ {
+  "name": "activecollab detect",
+  "words": [
+   "http://www.activecollab.com",
+   "<form method=\"post\" id=\"system_form_2\" class=\"uniForm focusFirstField\">"
+  ],
+  "source": "nuclei-templates",
+  "template": "activecollab-detect.yaml"
+ },
+ {
+  "name": "ADempiere",
+  "words": [
+   "adempiere.jnlp",
+   "ADempiere WebStart"
+  ],
+  "source": "nuclei-templates",
+  "template": "adempiere-detect.yaml"
+ },
+ {
+  "name": "ADFS",
+  "words": [
+   "/adfs/portal/css/style.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "adfs-detect.yaml"
+ },
+ {
+  "name": "Admidio",
+  "words": [
+   "/adm_program/",
+   "/adm_themes/"
+  ],
+  "source": "nuclei-templates",
+  "template": "admidio-detect.yaml"
+ },
+ {
+  "name": "Adobe ColdFusionor",
+  "words": [
+   "ColdFusion documentation"
+  ],
+  "source": "nuclei-templates",
+  "template": "adobe/adobe-coldfusion-error-detect.yaml"
+ },
+ {
+  "name": "AdonisJS",
+  "words": [
+   "X-Powered-By: AdonisJs"
+  ],
+  "source": "nuclei-templates",
+  "template": "adonisjs-detect.yaml"
+ },
+ {
+  "name": "AEM Finder",
+  "words": [
+   "Welcome to Adobe Experience Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "aem-cms.yaml"
+ },
+ {
+  "name": "AFFiNE",
+  "words": [
+   "name=\"env:isSelfHosted\" content=\"true\"",
+   "npm-blocksuite"
+  ],
+  "source": "nuclei-templates",
+  "template": "affine-detect.yaml"
+ },
+ {
+  "name": "Agenta",
+  "words": [
+   "src=\"/__env.js\""
+  ],
+  "source": "nuclei-templates",
+  "template": "agenta-detect.yaml"
+ },
+ {
+  "name": "Airtame Device",
+  "words": [
+   "To access the settings of your Airtame",
+   "https://airtame.com/download"
+  ],
+  "source": "nuclei-templates",
+  "template": "airtame-device-detect.yaml"
+ },
+ {
+  "name": "akamai cdn detection",
+  "words": [
+   "deploy.akamai"
+  ],
+  "source": "nuclei-templates",
+  "template": "akamai-detect.yaml"
+ },
+ {
+  "name": "Akkoma",
+  "words": [
+   "\"version\"",
+   "compatible; Akkoma"
+  ],
+  "source": "nuclei-templates",
+  "template": "akkoma-detect.yaml"
+ },
+ {
+  "name": "Ambassador Edge Stack",
+  "words": [
+   "Ambassador Edge Stack</p>"
+  ],
+  "source": "nuclei-templates",
+  "template": "ambassador-edge-stack-detect.yaml"
+ },
+ {
+  "name": "Angular detect",
+  "words": [
+   "ng-version="
+  ],
+  "source": "nuclei-templates",
+  "template": "angular-detect.yaml"
+ },
+ {
+  "name": "Ansible AWXion",
+  "words": [
+   "\"description\":\"AWX REST API\""
+  ],
+  "source": "nuclei-templates",
+  "template": "ansible-awx-detect.yaml"
+ },
+ {
+  "name": "Ant Media Server",
+  "words": [
+   "assets/css/ant-media.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "ant-media-server-detect.yaml"
+ },
+ {
+  "name": "AntiFox",
+  "words": [
+   "AntiFox",
+   "自主渗透测试控制台"
+  ],
+  "source": "nuclei-templates",
+  "template": "antifox-detect.yaml"
+ },
+ {
+  "name": "Apache ActiveMQ Artemision",
+  "words": [
+   "img/activemq.png",
+   "ActiveMQ Artemis",
+   "Apache Artemis"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-activemq-artemis-detect.yaml"
+ },
+ {
+  "name": "Apache Alluraion",
+  "words": [
+   ">Apache Allura</a>"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-allura-detect.yaml"
+ },
+ {
+  "name": "Apache Answerion",
+  "words": [
+   "\"code\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-answer-detect.yaml"
+ },
+ {
+  "name": "apache-axis-detect",
+  "words": [
+   "Validate",
+   "Welcome",
+   "Axis",
+   "deployed",
+   "installation",
+   "Admin"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-axis-detect.yaml"
+ },
+ {
+  "name": "Apache Casbin MCP Gatewayion",
+  "words": [
+   "\"service\": \"mcp-gateway\""
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-casbin-mcp-gateway-detect.yaml"
+ },
+ {
+  "name": "Apache Cocoon detect",
+  "words": [
+   "X-Cocoon-Version"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-cocoon-detect.yaml"
+ },
+ {
+  "name": "Apache dubbo detect",
+  "words": [
+   "Basic realm=\"dubbo\""
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-dubbo-detect.yaml"
+ },
+ {
+  "name": "Apache Guacamole Login Page and version detection",
+  "words": [
+   "Apache Guacamole"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-guacamole.yaml"
+ },
+ {
+  "name": "Apache Hertzbeat",
+  "words": [
+   "\"name\": \"HertzBeat\"",
+   "hertzbeat.apache.org"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-hertzbeat-detect.yaml"
+ },
+ {
+  "name": "Apache Hive",
+  "words": [
+   "hiveserver2"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-hive-detect.yaml"
+ },
+ {
+  "name": "Apache InLong",
+  "words": [
+   "InLong</title>",
+   "webpackJsonpinlong"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-inlong-detect.yaml"
+ },
+ {
+  "name": "Apache Karaf",
+  "words": [
+   "realm=\"karaf"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-karaf-panel.yaml"
+ },
+ {
+  "name": "Apache Livy",
+  "words": [
+   "Livy",
+   "livy-",
+   "livy-ui"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-livy-detect.yaml"
+ },
+ {
+  "name": "Apache OFBiz",
+  "words": [
+   "OFBiz.Visitor=",
+   "Apache OFBiz."
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-ofbiz-detect.yaml"
+ },
+ {
+  "name": "Apache Ozone",
+  "words": [
+   "Apache Ozone</title>"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-ozone-detect.yaml"
+ },
+ {
+  "name": "Apache SkyWalking Horizon UI",
+  "words": [
+   "SkyWalking Horizon UI"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-skywalking-horizon-ui-detect.yaml"
+ },
+ {
+  "name": "Apache Sling",
+  "words": [
+   "Apache Sling",
+   "sling.apache"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-sling-detect.yaml"
+ },
+ {
+  "name": "Apache Syncope",
+  "words": [
+   "org.apache.syncope"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-syncope-detect.yaml"
+ },
+ {
+  "name": "Apache Tapestry Framework detect",
+  "words": [
+   "content=\"Apache Tapestry Framework",
+   "content=\"Tapestry Application Framework"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-tapestry-detect.yaml"
+ },
+ {
+  "name": "Apache Tikaion",
+  "words": [
+   "Apache Tika",
+   "apache.tika"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/apache-tika-detect.yaml"
+ },
+ {
+  "name": "Kafka Manager Panel",
+  "words": [
+   "Kafka Manager",
+   "Kafka-Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "apache/kafka-manager-panel.yaml"
+ },
+ {
+  "name": "Apollo Server GraphQL Introspection",
+  "words": [
+   "GraphQL introspection is not allowed by Apollo Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "apollo-server-detect.yaml"
+ },
+ {
+  "name": "AppDynamics (Cisco) RUM",
+  "words": [
+   "adrum-config",
+   "adrum-start-time",
+   "adrumExtUrlHttp",
+   "adrumExtUrlHttps"
+  ],
+  "source": "nuclei-templates",
+  "template": "appdynamics-rum-detect.yaml"
+ },
+ {
+  "name": "AppFlowy Cloud",
+  "words": [
+   "APPFLOWY_GOTRUE_BASE_URL"
+  ],
+  "source": "nuclei-templates",
+  "template": "appflowy-cloud-detect.yaml"
+ },
+ {
+  "name": "Apple HttpServer",
+  "words": [
+   "X-Apple-Jingle-Correlation-Key",
+   "AppleHttpServer",
+   "X-Apple-Request-UUID"
+  ],
+  "source": "nuclei-templates",
+  "template": "apple-httpserver.yaml"
+ },
+ {
+  "name": "Apprise API",
+  "words": [
+   "/s/favicon.ico",
+   "Apprise Logo"
+  ],
+  "source": "nuclei-templates",
+  "template": "apprise-api-detect.yaml"
+ },
+ {
+  "name": "Aptabase",
+  "words": [
+   "content=\"Open Source, Privacy-First and Simple Analytics for Mobile, Desktop and Web apps.\""
+  ],
+  "source": "nuclei-templates",
+  "template": "aptabase-detect.yaml"
+ },
+ {
+  "name": "ArcGIS Exposed REST API documentation",
+  "words": [
+   "ArcGIS REST API"
+  ],
+  "source": "nuclei-templates",
+  "template": "arcgis-rest-api.yaml"
+ },
+ {
+  "name": "ArcGIS Token Service",
+  "words": [
+   "alt=\"ArcGIS Token Service"
+  ],
+  "source": "nuclei-templates",
+  "template": "arcgis-token-service-detect.yaml"
+ },
+ {
+  "name": "ArchivesSpace",
+  "words": [
+   "_archivesspace-public_session="
+  ],
+  "source": "nuclei-templates",
+  "template": "archivesspace-detect.yaml"
+ },
+ {
+  "name": "Artica Web Proxy",
+  "words": [
+   "Welcome to the Artica Web Administration Interface"
+  ],
+  "source": "nuclei-templates",
+  "template": "artica-web-proxy-detect.yaml"
+ },
+ {
+  "name": "Atlassian Connect Descriptor",
+  "words": [
+   "\"name\":",
+   "\"vendor\":",
+   "\"key\":",
+   "\"baseUrl\":",
+   "\"authentication\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "atlassian-connect-descriptor.yaml"
+ },
+ {
+  "name": "Attu",
+  "words": [
+   "content=\"Attu"
+  ],
+  "source": "nuclei-templates",
+  "template": "attu-detect.yaml"
+ },
+ {
+  "name": "Avideo",
+  "words": [
+   "/install/index.php"
+  ],
+  "source": "nuclei-templates",
+  "template": "avideo-detect.yaml"
+ },
+ {
+  "name": "AWS Elastic Beanstalk",
+  "words": [
+   "<li><a href=\"http://docs.amazonwebservices.com/elasticbeanstalk/latest/dg/\">AWS Elastic Beanstalk overview</a></li>"
+  ],
+  "source": "nuclei-templates",
+  "template": "aws-elastic-beanstalk-detect.yaml"
+ },
+ {
+  "name": "AWS Service",
+  "words": [
+   "X-Amz-Content-Sha256:",
+   "X-Amz-Date:",
+   "X-Amz-Version-Id:",
+   "X-Amz-Id-2:",
+   "X-Amz-Delete-Marker:",
+   "Set-Cookie: AWSALB=",
+   "Set-Cookie: AWSALBCORS=",
+   "X-Amz-Cf-Id:"
+  ],
+  "source": "nuclei-templates",
+  "template": "aws/aws-detect.yaml"
+ },
+ {
+  "name": "AzuraCast",
+  "words": [
+   "href=\"https://azuracast.com/\""
+  ],
+  "source": "nuclei-templates",
+  "template": "azuracast-detect.yaml"
+ },
+ {
+  "name": "B2BBuilder",
+  "words": [
+   "content=\"B2Bbuilder\"",
+   "translateButtonId = \"B2Bbuilder\""
+  ],
+  "source": "nuclei-templates",
+  "template": "b2b-builder-detect.yaml"
+ },
+ {
+  "name": "Backdrop CMS",
+  "words": [
+   "Added by Backdrop CMS packaging script",
+   "X-Generator: Backdrop CMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "backdrop-cms-detect.yaml"
+ },
+ {
+  "name": "Backstage",
+  "words": [
+   "content=\"Backstage is an open platform for building developer portals\"",
+   "module-backstage."
+  ],
+  "source": "nuclei-templates",
+  "template": "backstage-detect.yaml"
+ },
+ {
+  "name": "Bagisto",
+  "words": [
+   "<!-- Built With Bagisto -->"
+  ],
+  "source": "nuclei-templates",
+  "template": "bagisto-detect.yaml"
+ },
+ {
+  "name": "Bahmni",
+  "words": [
+   "ng-app=\"bahmni.home\"",
+   "/bahmni/images/bahmniLogoFull.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "bahmni-detect.yaml"
+ },
+ {
+  "name": "Bareos WebUI",
+  "words": [
+   "img/bareos.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "bareos-webui-detect.yaml"
+ },
+ {
+  "name": "BeyondTrust Remote Support Version",
+  "words": [
+   "BeyondTrust"
+  ],
+  "source": "nuclei-templates",
+  "template": "beyondtrust-remotesupport-version.yaml"
+ },
+ {
+  "name": "BigCommerceion",
+  "words": [
+   "Powered by BigCommerce",
+   "X-BigCommerce-Request-Id",
+   "bigcommerce.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "bigcommerce-detect.yaml"
+ },
+ {
+  "name": "BIGIP APM",
+  "words": [
+   "F5 Networks",
+   "<VERSION>"
+  ],
+  "source": "nuclei-templates",
+  "template": "bigip-apm-detect.yaml"
+ },
+ {
+  "name": "BIG-IP Configuration Utility detected",
+  "words": [
+   "Welcome to the BIG-IP",
+   "Configuration Utility",
+   "Www-Authenticate: Basic realm",
+   "Enterprise Manager",
+   "check your user-id and password and try again"
+  ],
+  "source": "nuclei-templates",
+  "template": "bigip-config-utility-detect.yaml"
+ },
+ {
+  "name": "BIGIPion",
+  "words": [
+   "BIGipServer",
+   "BigIP",
+   "F5 Networks."
+  ],
+  "source": "nuclei-templates",
+  "template": "bigip-detect.yaml"
+ },
+ {
+  "name": "Bitrixion",
+  "words": [
+   "Powered by Bitrix",
+   "bitrix.com",
+   "bitrixjs",
+   "X-Powered-By-Bitrix"
+  ],
+  "source": "nuclei-templates",
+  "template": "bitrix-detect.yaml"
+ },
+ {
+  "name": "Blazor WebAssembly",
+  "words": [
+   "dotnet.wasm",
+   "\"entryAssembly\"",
+   "\"Microsoft.JSInterop.WebAssembly.dll\""
+  ],
+  "source": "nuclei-templates",
+  "template": "blazor-webassembly-detect.yaml"
+ },
+ {
+  "name": "Bloggerion",
+  "words": [
+   "Powered by Blogger",
+   "blogspot.com",
+   "X-Powered-By-Blogger",
+   "blogger.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "blogger-detect.yaml"
+ },
+ {
+  "name": "Bludit",
+  "words": [
+   "/bl-kernel/",
+   "/bl-themes/"
+  ],
+  "source": "nuclei-templates",
+  "template": "bludit-detect.yaml"
+ },
+ {
+  "name": "Broadleaf Commerce",
+  "words": [
+   "Broadleaf Commerce",
+   "Broadleaf admin application",
+   "/img/broadleaf-seal.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "broadleaf-commerce-detect.yaml"
+ },
+ {
+  "name": "Browserless API Swagger",
+  "words": [
+   "browserless/chrome API",
+   "browserless Swagger documentation"
+  ],
+  "source": "nuclei-templates",
+  "template": "browserless-swagger-detect.yaml"
+ },
+ {
+  "name": "Bugzilla",
+  "words": [
+   "title=\"Bugzilla",
+   "href=\"https://bugzilla.readthedocs.org/"
+  ],
+  "source": "nuclei-templates",
+  "template": "bugzilla-detect.yaml"
+ },
+ {
+  "name": "BunkerWeb",
+  "words": [
+   "https://www.bunkerweb.io/?utm_campaign=self&utm_source=bwdefault"
+  ],
+  "source": "nuclei-templates",
+  "template": "bunkerweb-detect.yaml"
+ },
+ {
+  "name": "Burp Rest API Server Running",
+  "words": [
+   "X-Burp-Version"
+  ],
+  "source": "nuclei-templates",
+  "template": "burp-api-detect.yaml"
+ },
+ {
+  "name": "Cabot",
+  "words": [
+   "/static/arachnys/img/icon_48x48."
+  ],
+  "source": "nuclei-templates",
+  "template": "cabot-detect.yaml"
+ },
+ {
+  "name": "Calaos Web App",
+  "words": [
+   "ng-app=calaosApp"
+  ],
+  "source": "nuclei-templates",
+  "template": "calaos-webapp-detect.yaml"
+ },
+ {
+  "name": "Caobox CMS",
+  "words": [
+   "Caobox CMS",
+   "powered by Caobox",
+   "Welcome to Caobox",
+   "Caobox version"
+  ],
+  "source": "nuclei-templates",
+  "template": "caobox-cms-detect.yaml"
+ },
+ {
+  "name": "Castopod",
+  "words": [
+   "title=\"Castopod\"",
+   "alt=\"Castopod\""
+  ],
+  "source": "nuclei-templates",
+  "template": "castopod-detect.yaml"
+ },
+ {
+  "name": "CATALOGcreator Page Login Panel",
+  "words": [
+   "Powered by CATALOGcreator",
+   "content=\"CATALOGcreator"
+  ],
+  "source": "nuclei-templates",
+  "template": "catalog-creator-detect.yaml"
+ },
+ {
+  "name": "Chartbrew",
+  "words": [
+   "Chartbrew allows you to connect all your databases and APIs"
+  ],
+  "source": "nuclei-templates",
+  "template": "chartbrew-detect.yaml"
+ },
+ {
+  "name": "Check Point Mobile SSL VPN",
+  "words": [
+   "Check Point Mobile",
+   "Check Point Software Technologies"
+  ],
+  "source": "nuclei-templates",
+  "template": "checkpoint-mobile-detect.yaml"
+ },
+ {
+  "name": "Chibisafe",
+  "words": [
+   "content=\"chibisafe,file uploader,vault,react,free,open source"
+  ],
+  "source": "nuclei-templates",
+  "template": "chibisafe-detect.yaml"
+ },
+ {
+  "name": "ChromaDB Vector Database",
+  "words": [
+   "nanosecond heartbeat"
+  ],
+  "source": "nuclei-templates",
+  "template": "chromadb-detect.yaml"
+ },
+ {
+  "name": "Cinny",
+  "words": [
+   "A Matrix client where you can enjoy the conversation",
+   "name=\"application-name\" content=\"Cinny\""
+  ],
+  "source": "nuclei-templates",
+  "template": "cinny-detect.yaml"
+ },
+ {
+  "name": "Cisco ASA",
+  "words": [
+   "config-auth client=\"vpn\""
+  ],
+  "source": "nuclei-templates",
+  "template": "cisco-asa-detect.yaml"
+ },
+ {
+  "name": "Cisco Unified Communications Manager",
+  "words": [
+   "<version>"
+  ],
+  "source": "nuclei-templates",
+  "template": "cisco-ucm-version.yaml"
+ },
+ {
+  "name": "Citrix Hypervisor Pageion",
+  "words": [
+   "Welcome to Citrix Hypervisor",
+   "XenCenter"
+  ],
+  "source": "nuclei-templates",
+  "template": "citrix-hypervisor-page.yaml"
+ },
+ {
+  "name": "CKAN",
+  "words": [
+   "/base/images/ckan.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "ckan-detect.yaml"
+ },
+ {
+  "name": "Cleo Technology",
+  "words": [
+   "Cleo VLTrader",
+   "Cleo Harmony",
+   "Cleo LexiCom"
+  ],
+  "source": "nuclei-templates",
+  "template": "cleo-detect.yaml"
+ },
+ {
+  "name": "CloudBeaver Community",
+  "words": [
+   "id=\"app-loading-screen\"",
+   "var _ROOT_URI_ ="
+  ],
+  "source": "nuclei-templates",
+  "template": "cloudbeaver-detect.yaml"
+ },
+ {
+  "name": "Cloudflare Speedtest",
+  "words": [
+   "@cloudflare/speedtest"
+  ],
+  "source": "nuclei-templates",
+  "template": "cloudflare-speedtest.yaml"
+ },
+ {
+  "name": "Cloudreve",
+  "words": [
+   "/static/img/favicon.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "cloudreve-detect.yaml"
+ },
+ {
+  "name": "CMSimple",
+  "words": [
+   "cmsimpleLocatorElement",
+   "Welcome_to_CMSimple",
+   "templates/__cmsimple_"
+  ],
+  "source": "nuclei-templates",
+  "template": "cmsimple-detect.yaml"
+ },
+ {
+  "name": "Cobbler Versionion",
+  "words": [
+   "<name>version</name>"
+  ],
+  "source": "nuclei-templates",
+  "template": "cobbler-version.yaml"
+ },
+ {
+  "name": "Wibu-Systems CodeMeter WebAdmin - Versionion",
+  "words": [
+   "CodeMeter",
+   "WebAdmin"
+  ],
+  "source": "nuclei-templates",
+  "template": "codemeter-detect.yaml"
+ },
+ {
+  "name": "Coder",
+  "words": [
+   "meta property=\"build-info\"",
+   "X-Coder-Build-Version:"
+  ],
+  "source": "nuclei-templates",
+  "template": "coder-detect.yaml"
+ },
+ {
+  "name": "Coming Soon Page",
+  "words": [
+   "Coming Soon",
+   "Future home of something quite cool."
+  ],
+  "source": "nuclei-templates",
+  "template": "coming-soon-page-detect.yaml"
+ },
+ {
+  "name": "Concrete5ion",
+  "words": [
+   "Powered by Concrete5",
+   "X-Powered-By-Concrete5"
+  ],
+  "source": "nuclei-templates",
+  "template": "concrete5-detect.yaml"
+ },
+ {
+  "name": "ConnectWise Control",
+  "words": [
+   "ConnectWise Control Remote Support Software"
+  ],
+  "source": "nuclei-templates",
+  "template": "connectwise-control-detect.yaml"
+ },
+ {
+  "name": "Coroot",
+  "words": [
+   "window.coroot = {"
+  ],
+  "source": "nuclei-templates",
+  "template": "coroot-detect.yaml"
+ },
+ {
+  "name": "Couchbase Sync Gateway",
+  "words": [
+   "Couchbase Sync Gateway"
+  ],
+  "source": "nuclei-templates",
+  "template": "couchbase-sync-gateway.yaml"
+ },
+ {
+  "name": "CouchDB",
+  "words": [
+   "\"couchdb\":",
+   "\"vendor\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "couchdb-detect.yaml"
+ },
+ {
+  "name": "Countly",
+  "words": [
+   "window.countlyGlobal = window.countlyGlobal || {}",
+   "stylesheets/pre-login/main.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "countly-detect.yaml"
+ },
+ {
+  "name": "Craft CMS",
+  "words": [
+   "X-Powered-By: Craft CMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "craft-cms-detect.yaml"
+ },
+ {
+  "name": "CrafterCMS",
+  "words": [
+   "CrafterCMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "craftercms-detect.yaml"
+ },
+ {
+  "name": "Crafty Controller",
+  "words": [
+   "/static/assets/crafty.webmanifest",
+   "/static/assets/css/crafty.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "crafty-controller-detect.yaml"
+ },
+ {
+  "name": "Crater",
+  "words": [
+   "/build/assets/main."
+  ],
+  "source": "nuclei-templates",
+  "template": "crater-detect.yaml"
+ },
+ {
+  "name": "CryptPad",
+  "words": [
+   "data-localization=\"main_title\">CryptPad:",
+   "data-bootload=\"/customize/template.js\"",
+   "data-main=\"/common/boot.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "cryptpad-detect.yaml"
+ },
+ {
+  "name": "Pointsharp Cryptshare",
+  "words": [
+   "name=\"generator\" content=\"Cryptshare"
+  ],
+  "source": "nuclei-templates",
+  "template": "cryptshare-detect.yaml"
+ },
+ {
+  "name": "OWASP CSRFGuard 3.x/4.x",
+  "words": [
+   "FETCH-CSRF-TOKEN",
+   "masterTokenValue"
+  ],
+  "source": "nuclei-templates",
+  "template": "csrfguard-detect.yaml"
+ },
+ {
+  "name": "Cube.js Playground",
+  "words": [
+   "id=\"playground-root\"",
+   "webpackJsonp@cubejs-client/playground"
+  ],
+  "source": "nuclei-templates",
+  "template": "cubejs-playground-detect.yaml"
+ },
+ {
+  "name": "CUPS",
+  "words": [
+   "Web Interface is Disabled - CUPS",
+   "Forbidden - CUPS"
+  ],
+  "source": "nuclei-templates",
+  "template": "cups-detect.yaml"
+ },
+ {
+  "name": "CyberStrike",
+  "words": [
+   "CyberStrike",
+   "favicon-v3.svg"
+  ],
+  "source": "nuclei-templates",
+  "template": "cyberstrike-detect.yaml"
+ },
+ {
+  "name": "Dash Panel",
+  "words": [
+   "_dash-config",
+   "DashRenderer"
+  ],
+  "source": "nuclei-templates",
+  "template": "dash-panel-detect.yaml"
+ },
+ {
+  "name": "Datadog Browser RUM",
+  "words": [
+   "DD_RUM.init",
+   "DD_RUM.onReady"
+  ],
+  "source": "nuclei-templates",
+  "template": "datadog-rum-detect.yaml"
+ },
+ {
+  "name": "Datasette",
+  "words": [
+   "href=\"https://datasette.io/\" title=\"Datasette v"
+  ],
+  "source": "nuclei-templates",
+  "template": "datasette-detect.yaml"
+ },
+ {
+  "name": "Dataverse",
+  "words": [
+   "/jakarta.faces.resource/",
+   "/javax.faces.resource/"
+  ],
+  "source": "nuclei-templates",
+  "template": "dataverse-detect.yaml"
+ },
+ {
+  "name": "Decepticon",
+  "words": [
+   "Decepticon",
+   "Autonomous Red Team Platform"
+  ],
+  "source": "nuclei-templates",
+  "template": "decepticon-detect.yaml"
+ },
+ {
+  "name": "ASP.Net Default Page",
+  "words": [
+   "Home Page - My ASP.NET Application",
+   "ASP.NET is a free web framework for building great Web sites and Web applications",
+   "My ASP.NET Application"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-asp-net-page.yaml"
+ },
+ {
+  "name": "CakePHP Default Page",
+  "words": [
+   "Welcome to CakePHP",
+   "CakePHP Issues"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-cakephp-page.yaml"
+ },
+ {
+  "name": "Lighttpd Placeholder Page",
+  "words": [
+   "If you find a bug in this Lighttpd package, or in Lighttpd itself",
+   "<h1> Placeholder page </h1>"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-lighttpd-placeholder-page.yaml"
+ },
+ {
+  "name": "RunCloud Default Page",
+  "words": [
+   "Welcome To RunCloud"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-runcloud-page.yaml"
+ },
+ {
+  "name": "Sitecore Default Page",
+  "words": [
+   "Welcome to Sitecore",
+   "alt=\"Sitecore\""
+  ],
+  "source": "nuclei-templates",
+  "template": "default-sitecore-page.yaml"
+ },
+ {
+  "name": "Symfony Default Page",
+  "words": [
+   "Welcome to Symfony!",
+   "Documentation"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-symfony-page.yaml"
+ },
+ {
+  "name": "Tengine Default Page",
+  "words": [
+   "Welcome to tengine",
+   "Thank you for using tengine"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-tengine-page.yaml"
+ },
+ {
+  "name": "WebSphere Liberty Default Page",
+  "words": [
+   "WebSphere Liberty"
+  ],
+  "source": "nuclei-templates",
+  "template": "default-websphere-liberty.yaml"
+ },
+ {
+  "name": "Defguard",
+  "words": [
+   "Defguard VPN Enrollment Portal"
+  ],
+  "source": "nuclei-templates",
+  "template": "defguard-detect.yaml"
+ },
+ {
+  "name": "Dell DPI Remote Power Management",
+  "words": [
+   "title=\"DELL DPI Remote Power Management"
+  ],
+  "source": "nuclei-templates",
+  "template": "dell/dell-dpi-panel.yaml"
+ },
+ {
+  "name": "Detect Dell iDRAC9",
+  "words": [
+   "\"BuildVersion\"",
+   "\"SystemModelName\""
+  ],
+  "source": "nuclei-templates",
+  "template": "dell/dell-idrac9-detect.yaml"
+ },
+ {
+  "name": "Detect Sentry Instance",
+  "words": [
+   "Sentry.init"
+  ],
+  "source": "nuclei-templates",
+  "template": "detect-sentry.yaml"
+ },
+ {
+  "name": "DevExpress",
+  "words": [
+   "DXR.axd"
+  ],
+  "source": "nuclei-templates",
+  "template": "devexpress-detect.yaml"
+ },
+ {
+  "name": "Directus",
+  "words": [
+   "X-Powered-By: Directus"
+  ],
+  "source": "nuclei-templates",
+  "template": "directus-detect.yaml"
+ },
+ {
+  "name": "Dispatcharr",
+  "words": [
+   "https://dispatcharr.github.io/Dispatcharr-Docs/",
+   "https://github.com/Dispatcharr/Dispatcharr"
+  ],
+  "source": "nuclei-templates",
+  "template": "dispatcharr-detect.yaml"
+ },
+ {
+  "name": "Djangoion",
+  "words": [
+   "Powered by Django",
+   "django-project",
+   "Django Software Foundation"
+  ],
+  "source": "nuclei-templates",
+  "template": "django-detect.yaml"
+ },
+ {
+  "name": "Docspell",
+  "words": [
+   "/assets/docspell-webapp/"
+  ],
+  "source": "nuclei-templates",
+  "template": "docspell-detect.yaml"
+ },
+ {
+  "name": "Documize",
+  "words": [
+   "name=\"documize/config/environment\""
+  ],
+  "source": "nuclei-templates",
+  "template": "documize-detect.yaml"
+ },
+ {
+  "name": "Docusaurus",
+  "words": [
+   "name=\"docusaurus_locale\"",
+   "name=\"docusaurus_tag\""
+  ],
+  "source": "nuclei-templates",
+  "template": "docusaurus-detect.yaml"
+ },
+ {
+  "name": "DocuSeal",
+  "words": [
+   "data-theme=\"docuseal\"",
+   "og:site_name\" content=\"DocuSeal\""
+  ],
+  "source": "nuclei-templates",
+  "template": "docuseal-detect.yaml"
+ },
+ {
+  "name": "Drupal",
+  "words": [
+   "Initial release",
+   "Drupal 1.0.0",
+   "content=\"Drupal"
+  ],
+  "source": "nuclei-templates",
+  "template": "drupal-detect.yaml"
+ },
+ {
+  "name": "Duplicati",
+  "words": [
+   "login/login.js",
+   "<h2>Duplicati</h2>"
+  ],
+  "source": "nuclei-templates",
+  "template": "duplicati-detect.yaml"
+ },
+ {
+  "name": "Dynatrace RUM - Tech",
+  "words": [
+   "ruxitagentjs_",
+   "data-dtconfig="
+  ],
+  "source": "nuclei-templates",
+  "template": "dynatrace-rum-detect.yaml"
+ },
+ {
+  "name": "Easy!Appointments",
+  "words": [
+   "id=\"book-appointment-wizard\"",
+   "/assets/css/layouts/booking_layout"
+  ],
+  "source": "nuclei-templates",
+  "template": "easyappointments-detect.yaml"
+ },
+ {
+  "name": "Eclipse Kapua",
+  "words": [
+   "src=\"js/kapuaconsole/console.js\""
+  ],
+  "source": "nuclei-templates",
+  "template": "eclipse-kapua-detect.yaml"
+ },
+ {
+  "name": "Ecologyion",
+  "words": [
+   "ecology_JSessionid"
+  ],
+  "source": "nuclei-templates",
+  "template": "ecology-detect.yaml"
+ },
+ {
+  "name": "eG Manager",
+  "words": [
+   "eG Innovations, Inc. All Rights Reserved"
+  ],
+  "source": "nuclei-templates",
+  "template": "eg-manager-detect.yaml"
+ },
+ {
+  "name": "elFinder - Installion",
+  "words": [
+   "<!-- Element where elFinder will be created (REQUIRED) -->"
+  ],
+  "source": "nuclei-templates",
+  "template": "elfinder-detect.yaml"
+ },
+ {
+  "name": "elFinder Version",
+  "words": [
+   "elFinder - file manager for web",
+   "elFinder.prototype.version ="
+  ],
+  "source": "nuclei-templates",
+  "template": "elfinder-version.yaml"
+ },
+ {
+  "name": "EVCC",
+  "words": [
+   "content=\"evcc - Sonne tanken",
+   "name=\"application-name\" content=\"evcc\""
+  ],
+  "source": "nuclei-templates",
+  "template": "evcc-detect.yaml"
+ },
+ {
+  "name": "EverShop",
+  "words": [
+   "var eContext =",
+   "Evershop. All Rights Reserved."
+  ],
+  "source": "nuclei-templates",
+  "template": "evershop-detect.yaml"
+ },
+ {
+  "name": "Excalidraw",
+  "words": [
+   "property=\"og:site_name\" content=\"Excalidraw\"",
+   "window.EXCALIDRAW_ASSET_PATH ="
+  ],
+  "source": "nuclei-templates",
+  "template": "excalidraw-detect.yaml"
+ },
+ {
+  "name": "Express Default Page",
+  "words": [
+   "Welcome to Express"
+  ],
+  "source": "nuclei-templates",
+  "template": "express-default-page.yaml"
+ },
+ {
+  "name": "ExpressionEngineion",
+  "words": [
+   "ExpressionEngine",
+   "Powered by ExpressionEngine",
+   "expressionengine.com",
+   "X-Powered-By-ExpressionEngine"
+  ],
+  "source": "nuclei-templates",
+  "template": "expressionengine-detect.yaml"
+ },
+ {
+  "name": "FanRuanOA-detect",
+  "words": [
+   "DeploySuccess._init"
+  ],
+  "source": "nuclei-templates",
+  "template": "fanruanoa-detect.yaml"
+ },
+ {
+  "name": "FanRuanOA2012-detect",
+  "words": [
+   "down.download?FM_SYS_ID"
+  ],
+  "source": "nuclei-templates",
+  "template": "fanruanoa2012-detect.yaml"
+ },
+ {
+  "name": "FastCGI Test Page",
+  "words": [
+   "FastCGI test page",
+   "FastCGI possibilities test page"
+  ],
+  "source": "nuclei-templates",
+  "template": "fastcgi-test-page.yaml"
+ },
+ {
+  "name": "Fastjson Versionion",
+  "words": [
+   "fastjson-version"
+  ],
+  "source": "nuclei-templates",
+  "template": "fastjson-version.yaml"
+ },
+ {
+  "name": "Faveo Helpdesk",
+  "words": [
+   "http-equiv=\"refresh\"",
+   "URL=public"
+  ],
+  "source": "nuclei-templates",
+  "template": "faveo-helpdesk-detect.yaml"
+ },
+ {
+  "name": "Fiberhome Router",
+  "words": [
+   "/faviconFH.ico",
+   "ais_fibre"
+  ],
+  "source": "nuclei-templates",
+  "template": "fiberhome-router-detect.yaml"
+ },
+ {
+  "name": "FileFlows",
+  "words": [
+   "flow-editor/fileflows-editor.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "fileflows-detect.yaml"
+ },
+ {
+  "name": "FileRise",
+  "words": [
+   "assets/logo.svg",
+   "js/main.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "filerise-detect.yaml"
+ },
+ {
+  "name": "FingerprintHub Technology Fingerprint",
+  "words": [
+   "typeof(_08cms)",
+   "/custom/groupnewslist.aspx?groupid=",
+   "技术支持：网格（福建）智能科技有限公司",
+   "net263.wm.custom_login.homepage_init",
+   "src=\"/custom_login/js/net263_wm_util.js",
+   "<p align=\"center\">请使用263em登陆!</p>",
+   "<frame src=\"/jsp/conference/meetinglist.jsp\" name=\"mainframe\"/>",
+   ">多可电子档案管理系统</div"
+  ],
+  "source": "nuclei-templates",
+  "template": "fingerprinthub-web-fingerprints.yaml"
+ },
+ {
+  "name": "Firebase Authentication - Fingerprint",
+  "words": [
+   "@license Firebase",
+   "https://firebase.google.com/terms/"
+  ],
+  "source": "nuclei-templates",
+  "template": "firebase-auth-fingerprint.yaml"
+ },
+ {
+  "name": "Firezone",
+  "words": [
+   "phx-track-static"
+  ],
+  "source": "nuclei-templates",
+  "template": "firezone-detect.yaml"
+ },
+ {
+  "name": "Flagsmith",
+  "words": [
+   "src=\"/config/project-overrides\"",
+   "href=\"/static/images/favicon.ico\""
+  ],
+  "source": "nuclei-templates",
+  "template": "flagsmith-detect.yaml"
+ },
+ {
+  "name": "Flaskion",
+  "words": [
+   "Powered by Flask",
+   "flask.palletsprojects.com",
+   "X-Powered-By-Flask"
+  ],
+  "source": "nuclei-templates",
+  "template": "flask-detect.yaml"
+ },
+ {
+  "name": "Flipt",
+  "words": [
+   "Javascript is required for the Flipt UI",
+   "content-security-policy:",
+   "frame-ancestors 'none'"
+  ],
+  "source": "nuclei-templates",
+  "template": "flipt-detect.yaml"
+ },
+ {
+  "name": "FlowFuse",
+  "words": [
+   "FlowFuse doesn't work properly without JavaScript enabled",
+   "meta name=\"description\" content=\"FlowFuse Dashboard\"",
+   "theme&#x2F;css&#x2F;forge-common.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "flowfuse-detect.yaml"
+ },
+ {
+  "name": "Fluidd",
+  "words": [
+   "content=\"The Klipper web interface for managing your 3d printer\""
+  ],
+  "source": "nuclei-templates",
+  "template": "fluidd-detect.yaml"
+ },
+ {
+  "name": "Flutter Web Application",
+  "words": [
+   "_flutter.loader.didCreateEngineInitializer",
+   "_flutter.buildConfig",
+   "flutter-app-manifest",
+   "flutter-temp-cache",
+   "flutter-app-cache",
+   "ext.flutter.disassemble",
+   "#flutterweb-theme"
+  ],
+  "source": "nuclei-templates",
+  "template": "flutter-web-detect.yaml"
+ },
+ {
+  "name": "Focalboard",
+  "words": [
+   "class=\"focalboard-body\"",
+   "id=\"focalboard-app\""
+  ],
+  "source": "nuclei-templates",
+  "template": "focalboard-detect.yaml"
+ },
+ {
+  "name": "FrontAccounting",
+  "words": [
+   "logo_frontaccounting.png",
+   "company_login_name"
+  ],
+  "source": "nuclei-templates",
+  "template": "frontaccounting-detect.yaml"
+ },
+ {
+  "name": "FullStory RUM",
+  "words": [
+   "_fs_org",
+   "_fs_host",
+   "_fs_script",
+   "_fs_namespace"
+  ],
+  "source": "nuclei-templates",
+  "template": "fullstory-rum-detect.yaml"
+ },
+ {
+  "name": "Galaxy Project",
+  "words": [
+   "/static/dist/base.css",
+   "Javascript Required for Galaxy"
+  ],
+  "source": "nuclei-templates",
+  "template": "galaxy-project-detect.yaml"
+ },
+ {
+  "name": "GameAP",
+  "words": [
+   "gameap_ui_settings",
+   "/api/config/public"
+  ],
+  "source": "nuclei-templates",
+  "template": "gameap-detect.yaml"
+ },
+ {
+  "name": "Gatus",
+  "words": [
+   "content=\"Gatus is an advanced automated status page"
+  ],
+  "source": "nuclei-templates",
+  "template": "gatus-detect.yaml"
+ },
+ {
+  "name": "GeoNetwork",
+  "words": [
+   "ng-app=\"gn_search",
+   "/geonetwork/static/"
+  ],
+  "source": "nuclei-templates",
+  "template": "geonetwork-detect.yaml"
+ },
+ {
+  "name": "GetSimple CMSion",
+  "words": [
+   "Powered by  GetSimple",
+   "GetSimple CMS is a flatfile CMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "getsimple-cms-detect.yaml"
+ },
+ {
+  "name": "GilaCMS",
+  "words": [
+   "Homepage | Gila CMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "gilacms-detect.yaml"
+ },
+ {
+  "name": "GitBook",
+  "words": [
+   "gitbook.page.hasChanged"
+  ],
+  "source": "nuclei-templates",
+  "template": "gitbook-detect.yaml"
+ },
+ {
+  "name": "Gitea",
+  "words": [
+   "Powered by Gitea",
+   "content=\"Gitea"
+  ],
+  "source": "nuclei-templates",
+  "template": "gitea-detect.yaml"
+ },
+ {
+  "name": "Gladys Assistant",
+  "words": [
+   "/assets/splash/apple-splash-2048-2732.jpg"
+  ],
+  "source": "nuclei-templates",
+  "template": "gladys-assistant-detect.yaml"
+ },
+ {
+  "name": "GlitchTip",
+  "words": [
+   "glitchtip.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "glitchtip-detect.yaml"
+ },
+ {
+  "name": "GLPI Status Page",
+  "words": [
+   "GLPI_DB_OK",
+   "GLPI_SESSION_DIR_OK",
+   "GLPI_OK"
+  ],
+  "source": "nuclei-templates",
+  "template": "glpi-status-page.yaml"
+ },
+ {
+  "name": "Gnuboard CMS",
+  "words": [
+   "GNU Board",
+   "http://sir.kr"
+  ],
+  "source": "nuclei-templates",
+  "template": "gnuboard-detect.yaml"
+ },
+ {
+  "name": "GoatCounter",
+  "words": [
+   "href=\"https://github.com/arp242/goatcounter\"",
+   "action=\"/user/requestlogin\""
+  ],
+  "source": "nuclei-templates",
+  "template": "goatcounter-detect.yaml"
+ },
+ {
+  "name": "Gokapi",
+  "words": [
+   "gokapi.min."
+  ],
+  "source": "nuclei-templates",
+  "template": "gokapi-detect.yaml"
+ },
+ {
+  "name": "Gollum",
+  "words": [
+   "/gollum/assets/",
+   "var pageFullPath =",
+   "var pageFullPath   ="
+  ],
+  "source": "nuclei-templates",
+  "template": "gollum-detect.yaml"
+ },
+ {
+  "name": "gonic",
+  "words": [
+   "/admin/static/gonic.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "gonic-detect.yaml"
+ },
+ {
+  "name": "Google frontend HttpServer",
+  "words": [
+   "Google Frontend"
+  ],
+  "source": "nuclei-templates",
+  "template": "google-frontend-httpserver.yaml"
+ },
+ {
+  "name": "Google Identity-Aware Proxy (IAP)",
+  "words": [
+   "X-Goog-Iap-Generated-Response"
+  ],
+  "source": "nuclei-templates",
+  "template": "google-iap-detect.yaml"
+ },
+ {
+  "name": "Google Chromecast",
+  "words": [
+   "\"cast_build_revision\":",
+   "\"ssdp_udn\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "google/chromecast-detect.yaml"
+ },
+ {
+  "name": "Google Cloud Run Default Page",
+  "words": [
+   "Congratulations | Cloud Run",
+   "alt=\"A group celebrating"
+  ],
+  "source": "nuclei-templates",
+  "template": "google/cloud-run-default-page.yaml"
+ },
+ {
+  "name": "firebase detect",
+  "words": [
+   "Could not parse auth token"
+  ],
+  "source": "nuclei-templates",
+  "template": "google/firebase-detect.yaml"
+ },
+ {
+  "name": "Google Bucket detection",
+  "words": [
+   "x-goog-metageneration",
+   "x-goog-generation"
+  ],
+  "source": "nuclei-templates",
+  "template": "google/google-storage.yaml"
+ },
+ {
+  "name": "GoToSocial",
+  "words": [
+   "served by an instance of GoToSocial",
+   "/assets/dist/about.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "gotosocial-detect.yaml"
+ },
+ {
+  "name": "Graphql apiforwp",
+  "words": [
+   "Unexpected token \"END\""
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-apiforwp-detect.yaml"
+ },
+ {
+  "name": "Graphql Apollo",
+  "words": [
+   "Directive \"@skip\" argument \"if\" of type \"Boolean!\" is required, but it was not provided."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-apollo-detect.yaml"
+ },
+ {
+  "name": "Graphql Ariadne",
+  "words": [
+   "Unknown directive '@abc'."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-ariadne-detect.yaml"
+ },
+ {
+  "name": "Graphql Dianajl",
+  "words": [
+   "Syntax Error GraphQL request (1:1) Unexpected Name \"queryy\""
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-dianajl-detect.yaml"
+ },
+ {
+  "name": "Graphql Flutter",
+  "words": [
+   "Directive \"deprecated\" may not be used on FIELD."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-flutter-detect.yaml"
+ },
+ {
+  "name": "Graphql Go",
+  "words": [
+   "Must provide an operation."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-go-detect.yaml"
+ },
+ {
+  "name": "Graphql Gqlgen",
+  "words": [
+   "expected at least one definition"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-gqlgen-detect.yaml"
+ },
+ {
+  "name": "Graphql Graphene",
+  "words": [
+   "Syntax Error GraphQL (1:1)"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-graphene-detect.yaml"
+ },
+ {
+  "name": "Graphql Hasura",
+  "words": [
+   "field \"aa\" not found in type: 'query_root'"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-hasura-detect.yaml"
+ },
+ {
+  "name": "Graphql Hypergraphql",
+  "words": [
+   "Validation error of type InvalidSyntax: Invalid query syntax."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-hypergraphql-detect.yaml"
+ },
+ {
+  "name": "Graphql Java",
+  "words": [
+   "Invalid Syntax : offending token 'queryy'"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-java-detect.yaml"
+ },
+ {
+  "name": "Graphql Juniper",
+  "words": [
+   "Unexpected \"queryy\""
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-juniper-detect.yaml"
+ },
+ {
+  "name": "Graphql PHP",
+  "words": [
+   "Syntax Error: Cannot parse the unexpected character \"!\"."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-php-detect.yaml"
+ },
+ {
+  "name": "Graphql Ruby",
+  "words": [
+   "'@skip' can't be applied to queries (allowed: fields, fragment spreads, inline fragments)"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-ruby-detect.yaml"
+ },
+ {
+  "name": "Graphql Sangria",
+  "words": [
+   "Syntax error while parsing GraphQL query. Invalid input \"queryy\", expected ExecutableDefinition or TypeSystemDefinition"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-sangria-detect.yaml"
+ },
+ {
+  "name": "Graphql Strawberry",
+  "words": [
+   "Directive '@deprecated' may not be used on query."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-strawberry-detect.yaml"
+ },
+ {
+  "name": "Graphql Tartiflette",
+  "words": [
+   "Unknow Directive < @a >."
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-tartiflette-detect.yaml"
+ },
+ {
+  "name": "Graphql wpgraphql",
+  "words": [
+   "Syntax Error: Expected Name, found $"
+  ],
+  "source": "nuclei-templates",
+  "template": "graphql/graphql-wpgraphql-detect.yaml"
+ },
+ {
+  "name": "Grav CMS",
+  "words": [
+   "Set-Cookie: grav-site-"
+  ],
+  "source": "nuclei-templates",
+  "template": "grav-cms-detect.yaml"
+ },
+ {
+  "name": "Detect Graylog REST API",
+  "words": [
+   "Graylog",
+   "REST API browser",
+   "swagger"
+  ],
+  "source": "nuclei-templates",
+  "template": "graylog-api-browser.yaml"
+ },
+ {
+  "name": "hanwang-detect",
+  "words": [
+   "汉王人脸考勤管理系统"
+  ],
+  "source": "nuclei-templates",
+  "template": "hanwang-detect.yaml"
+ },
+ {
+  "name": "Harbor",
+  "words": [
+   "\"auth_mode\"",
+   "\"harbor_version\""
+  ],
+  "source": "nuclei-templates",
+  "template": "harbor-detect.yaml"
+ },
+ {
+  "name": "HashiCorp Boundary",
+  "words": [
+   "HashiCorp Boundary"
+  ],
+  "source": "nuclei-templates",
+  "template": "hashicorp-boundary-detect.yaml"
+ },
+ {
+  "name": "Headplane",
+  "words": [
+   "/admin/assets/entry.client-"
+  ],
+  "source": "nuclei-templates",
+  "template": "headplane-detect.yaml"
+ },
+ {
+  "name": "Hetzner Cloud",
+  "words": [
+   "Hetzner Cloud",
+   "Hetzner Logo"
+  ],
+  "source": "nuclei-templates",
+  "template": "hetzner-cloud-detect.yaml"
+ },
+ {
+  "name": "Highlight.io",
+  "words": [
+   "highlight.io | The Open Source, Fullstack Monitoring Platform",
+   "@highlight-run/rrweb"
+  ],
+  "source": "nuclei-templates",
+  "template": "highlight-io-detect.yaml"
+ },
+ {
+  "name": "Hikvision Panel",
+  "words": [
+   "Hikvision Digital Technology",
+   "Hikvision-Webs"
+  ],
+  "source": "nuclei-templates",
+  "template": "hikvision-detect.yaml"
+ },
+ {
+  "name": "Homebox",
+  "words": [
+   "\"title\":\"Homebox\"",
+   "\"build\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "homebox-detect.yaml"
+ },
+ {
+  "name": "HomeGenie",
+  "words": [
+   "MIG WebService Gateway"
+  ],
+  "source": "nuclei-templates",
+  "template": "homegenie-detect.yaml"
+ },
+ {
+  "name": "Horilla",
+  "words": [
+   "/static/build/css/style.min.css",
+   "@horilla.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "horilla-detect.yaml"
+ },
+ {
+  "name": "Hue Personal Wireless Lighting",
+  "words": [
+   "hue personal wireless lighting",
+   "Welcome to hue"
+  ],
+  "source": "nuclei-templates",
+  "template": "hue-wireless-lighting.yaml"
+ },
+ {
+  "name": "HugeGraph",
+  "words": [
+   "\"service\":\"hugegraph\""
+  ],
+  "source": "nuclei-templates",
+  "template": "hugegraph-detect.yaml"
+ },
+ {
+  "name": "HuggingFace TEI & TGI",
+  "words": [
+   "\"model_id\""
+  ],
+  "source": "nuclei-templates",
+  "template": "huggingface-tei-tgi-detect.yaml"
+ },
+ {
+  "name": "HumHub",
+  "words": [
+   "/static/js/humhub-app.js",
+   "humhub.modules.ui.view.setState(",
+   "humhub.config.set("
+  ],
+  "source": "nuclei-templates",
+  "template": "humhub-detect.yaml"
+ },
+ {
+  "name": "Icecast Streaming Media Server Information Panel",
+  "words": [
+   "Icecast Streaming Media Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "icecast-mediaserver-detect.yaml"
+ },
+ {
+  "name": "Icecast Streaming Media Serverion",
+  "words": [
+   "Icecast"
+  ],
+  "source": "nuclei-templates",
+  "template": "icecast-server-detect.yaml"
+ },
+ {
+  "name": "iDempiere",
+  "words": [
+   "Welcome to iDempiere",
+   "idempiereMonitor"
+  ],
+  "source": "nuclei-templates",
+  "template": "idempiere-detect.yaml"
+ },
+ {
+  "name": "HP iLO",
+  "words": [
+   "text/xml",
+   "<RIMP>",
+   "<HSI>"
+  ],
+  "source": "nuclei-templates",
+  "template": "ilo-detect.yaml"
+ },
+ {
+  "name": "InfluxDB Version Information",
+  "words": [
+   "X-Influxdb-"
+  ],
+  "source": "nuclei-templates",
+  "template": "influxdb-version-detect.yaml"
+ },
+ {
+  "name": "Interactsh Server",
+  "words": [
+   "Interactsh Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "interactsh-server.yaml"
+ },
+ {
+  "name": "Intercom widget detection",
+  "words": [
+   "intercom"
+  ],
+  "source": "nuclei-templates",
+  "template": "intercom.yaml"
+ },
+ {
+  "name": "Invoice Ninja",
+  "words": [
+   "/bundle.",
+   "/manifest.json"
+  ],
+  "source": "nuclei-templates",
+  "template": "invoice-ninja-detect.yaml"
+ },
+ {
+  "name": "InvoicePlane",
+  "words": [
+   "InvoicePlane",
+   "sessions/login"
+  ],
+  "source": "nuclei-templates",
+  "template": "invoiceplane-detect.yaml"
+ },
+ {
+  "name": "ioBroker",
+  "words": [
+   "ioBroker"
+  ],
+  "source": "nuclei-templates",
+  "template": "iobroker-detect.yaml"
+ },
+ {
+  "name": "IoTSharp",
+  "words": [
+   "content=\"IoTSharp is an open-source IoT platform"
+  ],
+  "source": "nuclei-templates",
+  "template": "iotsharp-detect.yaml"
+ },
+ {
+  "name": "Iparapheur",
+  "words": [
+   "Libriciel SCOP"
+  ],
+  "source": "nuclei-templates",
+  "template": "iparapheur-detect.yaml"
+ },
+ {
+  "name": "Detect iPlanet Webserverion",
+  "words": [
+   "iPlanet"
+  ],
+  "source": "nuclei-templates",
+  "template": "iplanet-web-server.yaml"
+ },
+ {
+  "name": "IPPlan",
+  "words": [
+   "/menus/libjs/layersmenu"
+  ],
+  "source": "nuclei-templates",
+  "template": "ipplan-detect.yaml"
+ },
+ {
+  "name": "Islandora",
+  "words": [
+   "content=\"Drupal"
+  ],
+  "source": "nuclei-templates",
+  "template": "islandora-detect.yaml"
+ },
+ {
+  "name": "iSpyConnect",
+  "words": [
+   "iSpy is running"
+  ],
+  "source": "nuclei-templates",
+  "template": "ispyconnect-detect.yaml"
+ },
+ {
+  "name": "Ivanti Endpoint Manager",
+  "words": [
+   "Ivanti Endpoint Manager",
+   "LANDesk Management",
+   "Ivanti(R) Cloud Services",
+   "Ivanti Cloud Services Appliance",
+   "LANDesk(R) Cloud Services Appliance",
+   "LANDesk(R) Management",
+   "LANDesk",
+   "Ivanti EPM"
+  ],
+  "source": "nuclei-templates",
+  "template": "ivanti/ivanti-endpoint-manager.yaml"
+ },
+ {
+  "name": "Ivanti Xtraction",
+  "words": [
+   "application-name\" content=\"Xtraction",
+   "dev-extreme-ivanti.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "ivanti/ivanti-xtraction-detect.yaml"
+ },
+ {
+  "name": "Janus WebRTC Server",
+  "words": [
+   "Janus WebRTC Server",
+   "https://github.com/meetecho/janus-gateway"
+  ],
+  "source": "nuclei-templates",
+  "template": "janus-webrtc-server-detect.yaml"
+ },
+ {
+  "name": "JBoss detected",
+  "words": [
+   "JBoss EAP 7"
+  ],
+  "source": "nuclei-templates",
+  "template": "jboss-detect.yaml"
+ },
+ {
+  "name": "Jeecg-Boot",
+  "words": [
+   "Jeecg-Boot"
+  ],
+  "source": "nuclei-templates",
+  "template": "jeecg-boot-detect.yaml"
+ },
+ {
+  "name": "Jellyfin detected",
+  "words": [
+   "name=\"application-name\" content=\"Jellyfin\"",
+   "class=\"page homePage libraryPage allLibraryPage backdropPage pageWithAbsoluteTabs withTabs\"",
+   "The Free Software Media System"
+  ],
+  "source": "nuclei-templates",
+  "template": "jellyfin-detect.yaml"
+ },
+ {
+  "name": "Jenkinsion",
+  "words": [
+   "x-jenkins:",
+   "Jenkins"
+  ],
+  "source": "nuclei-templates",
+  "template": "jenkins-detect.yaml"
+ },
+ {
+  "name": "JHipster",
+  "words": [
+   "JHipster",
+   "@jhipster",
+   "Welcome, Java Hipster!",
+   "jhipster-error"
+  ],
+  "source": "nuclei-templates",
+  "template": "jhipster-detect.yaml"
+ },
+ {
+  "name": "Jira",
+  "words": [
+   "Project Management Software"
+  ],
+  "source": "nuclei-templates",
+  "template": "jira-detect.yaml"
+ },
+ {
+  "name": "Jira Rest API Server Information",
+  "words": [
+   "\"baseUrl\"",
+   "\"deploymentType\""
+  ],
+  "source": "nuclei-templates",
+  "template": "jira-serverinfo.yaml"
+ },
+ {
+  "name": "Jirafeau",
+  "words": [
+   "media/courgette/favicon.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "jirafeau-detect.yaml"
+ },
+ {
+  "name": "Jolokiaion",
+  "words": [
+   "\"timestamp\":",
+   "\"protocol\":",
+   "\"agent\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "jolokia-detect.yaml"
+ },
+ {
+  "name": "Joomla!",
+  "words": [
+   "<version>",
+   "<creationDate>",
+   "</metafile>"
+  ],
+  "source": "nuclei-templates",
+  "template": "joomla-detect.yaml"
+ },
+ {
+  "name": "Jspxcms",
+  "words": [
+   "Jspxcms"
+  ],
+  "source": "nuclei-templates",
+  "template": "jspxcms-detect.yaml"
+ },
+ {
+  "name": "Kaui",
+  "words": [
+   "_kaui-standalone_session="
+  ],
+  "source": "nuclei-templates",
+  "template": "kaui-detect.yaml"
+ },
+ {
+  "name": "Keila",
+  "words": [
+   "content=\"Open Source Newsletters\"",
+   "placeholder=\"you@keila.io\""
+  ],
+  "source": "nuclei-templates",
+  "template": "keila-detect.yaml"
+ },
+ {
+  "name": "Kener",
+  "words": [
+   "id=\"kener-app-favicon\"",
+   "og:site_name\" content=\"Kener\""
+  ],
+  "source": "nuclei-templates",
+  "template": "kener-detect.yaml"
+ },
+ {
+  "name": "Khoj",
+  "words": [
+   "content=\"Khoj AI",
+   "khoj.dev"
+  ],
+  "source": "nuclei-templates",
+  "template": "khoj-detect.yaml"
+ },
+ {
+  "name": "Kimai",
+  "words": [
+   "kimai_profile"
+  ],
+  "source": "nuclei-templates",
+  "template": "kimai-detect.yaml"
+ },
+ {
+  "name": "Komodo",
+  "words": [
+   "name=\"apple-mobile-web-app-title\" content=\"Komodo\""
+  ],
+  "source": "nuclei-templates",
+  "template": "komodo-detect.yaml"
+ },
+ {
+  "name": "Detect Kong",
+  "words": [
+   "x-kong-response-latency",
+   "x-kong-upstream-latency",
+   "x-kong-proxy-latency",
+   "x-kong-admin-request-id"
+  ],
+  "source": "nuclei-templates",
+  "template": "kong-detect.yaml"
+ },
+ {
+  "name": "Krpano Panorama Viewerion",
+  "words": [
+   "embedpano({",
+   "passQueryParameters:true"
+  ],
+  "source": "nuclei-templates",
+  "template": "krpano-detect.yaml"
+ },
+ {
+  "name": "Etcd Version",
+  "words": [
+   "\"etcdserver\"",
+   "\"etcdcluster\""
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/etcd/etcd-version.yaml"
+ },
+ {
+  "name": "Kube API Deployments",
+  "words": [
+   "\"DeploymentList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-deployments.yaml"
+ },
+ {
+  "name": "Kube API Namespaces",
+  "words": [
+   "\"NamespaceList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-namespaces.yaml"
+ },
+ {
+  "name": "Kube API Nodes",
+  "words": [
+   "\"NodeList\":",
+   "\"items\":",
+   "\"containerRuntimeVersion\"",
+   "\"kubeletVersion\": \"v"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-nodes.yaml"
+ },
+ {
+  "name": "Kube API Pods",
+  "words": [
+   "\"PodList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-pods.yaml"
+ },
+ {
+  "name": "Kube API Secrets",
+  "words": [
+   "\"SecretList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-secrets.yaml"
+ },
+ {
+  "name": "Kube API Services",
+  "words": [
+   "\"ServiceList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-services.yaml"
+ },
+ {
+  "name": "Kube API Version",
+  "words": [
+   "\"major\":",
+   "\"minor\":",
+   "\"goVersion\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kube-api/kube-api-version.yaml"
+ },
+ {
+  "name": "Kubelet Healthz",
+  "words": [
+   "Kubernetes"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kubelet/kubelet-healthz.yaml"
+ },
+ {
+  "name": "Kubelet Scan",
+  "words": [
+   "\"PodList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kubelet/kubelet-pods.yaml"
+ },
+ {
+  "name": "Kubelet Running Pods",
+  "words": [
+   "\"PodList\":",
+   "\"items\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kubelet/kubelet-runningpods.yaml"
+ },
+ {
+  "name": "Kubelet Stats",
+  "words": [
+   "\"node\":",
+   "\"nodeName\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kubelet/kubelet-stats.yaml"
+ },
+ {
+  "name": "Kubernetes Version Exposure",
+  "words": [
+   "gitVersion",
+   "goVersion",
+   "platform"
+  ],
+  "source": "nuclei-templates",
+  "template": "kubernetes/kubernetes-version.yaml"
+ },
+ {
+  "name": "KubeSphere",
+  "words": [
+   "href=\"/assets/favicon.ico\"",
+   "class=\"pageLoading\""
+  ],
+  "source": "nuclei-templates",
+  "template": "kubesphere-detect.yaml"
+ },
+ {
+  "name": "LANDESK(R) Cloud Services Appliance",
+  "words": [
+   "LANDESK(R)",
+   "Cloud Services Appliance"
+  ],
+  "source": "nuclei-templates",
+  "template": "landesk/landesk-csa.yaml"
+ },
+ {
+  "name": "LANDESK(R) Management Agent",
+  "words": [
+   "LANDesk(R)",
+   "Management Agent"
+  ],
+  "source": "nuclei-templates",
+  "template": "landesk/landesk-ma.yaml"
+ },
+ {
+  "name": "Langflow",
+  "words": [
+   "\"package\":\"Langflow\""
+  ],
+  "source": "nuclei-templates",
+  "template": "langflow-detect.yaml"
+ },
+ {
+  "name": "LaunchDarkly",
+  "words": [
+   "LDClient.initialize",
+   "ldclient.min.js",
+   "launchdarkly-js-client-sdk"
+  ],
+  "source": "nuclei-templates",
+  "template": "launchdarkly-detect.yaml"
+ },
+ {
+  "name": "Leantime",
+  "words": [
+   "content=\"Leantime",
+   "name=\"leantime-version",
+   "window.leantime.currentProject",
+   ".leantimeLogo {",
+   "class=\"leantimeLogo"
+  ],
+  "source": "nuclei-templates",
+  "template": "leantime-detect.yaml"
+ },
+ {
+  "name": "Lemmy",
+  "words": [
+   "window.isoData = {",
+   "\"site_res\":",
+   "\"local_site\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "lemmy-detect.yaml"
+ },
+ {
+  "name": "LibreBooking",
+  "words": [
+   "librebooking.css",
+   "img/librebooking.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "librebooking-detect.yaml"
+ },
+ {
+  "name": "LibreTime",
+  "words": [
+   "/css/radio-page/radio-page.css",
+   "/embed/weekly-program"
+  ],
+  "source": "nuclei-templates",
+  "template": "libretime-detect.yaml"
+ },
+ {
+  "name": "Lightdash",
+  "words": [
+   "content=\"Lightdash - Explore and visualize your team's analytics and metrics.\"",
+   "Lightdash-Version:"
+  ],
+  "source": "nuclei-templates",
+  "template": "lightdash-detect.yaml"
+ },
+ {
+  "name": "LimeSurvey Survey Software",
+  "words": [
+   "content=\"LimeSurvey",
+   "alt=\"LimeSurvey Survey Software",
+   "data-limesurvey-lang=",
+   "alt=\"Powered by LimeSurvey"
+  ],
+  "source": "nuclei-templates",
+  "template": "limesurvey-detect.yaml"
+ },
+ {
+  "name": "Linkerd detection via bad rule",
+  "words": [
+   "expected but end of input found at"
+  ],
+  "source": "nuclei-templates",
+  "template": "linkerd-detect.yaml"
+ },
+ {
+  "name": "Laravel Livewire",
+  "words": [
+   "wire:id=",
+   "wire:initial-data=",
+   "window.livewire_app_url",
+   "window.livewire_token",
+   "livewire.js",
+   "livewire.min.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "livewire-detect.yaml"
+ },
+ {
+  "name": "Lizmap",
+  "words": [
+   "/lizmap/assets/js/view.js",
+   "/assets/js/view.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "lizmap-detect.yaml"
+ },
+ {
+  "name": "llama.cpp",
+  "words": [
+   "\"status\":\"ok\""
+  ],
+  "source": "nuclei-templates",
+  "template": "llamacpp-detect.yaml"
+ },
+ {
+  "name": "LLDAP",
+  "words": [
+   "LLDAP requires JavaScript"
+  ],
+  "source": "nuclei-templates",
+  "template": "lldap-detect.yaml"
+ },
+ {
+  "name": "Lowcoder",
+  "words": [
+   "../lowcoder-design/src/"
+  ],
+  "source": "nuclei-templates",
+  "template": "lowcoder-detect.yaml"
+ },
+ {
+  "name": "LoxBerry",
+  "words": [
+   "URL=/admin/system/index.cgi"
+  ],
+  "source": "nuclei-templates",
+  "template": "loxberry-detect.yaml"
+ },
+ {
+  "name": "LuaN1aoAgent",
+  "words": [
+   "鸾鸟渗透智能体",
+   "鸾鸟Agent"
+  ],
+  "source": "nuclei-templates",
+  "template": "luaniaoagent-detect.yaml"
+ },
+ {
+  "name": "Detect Lucee",
+  "words": [
+   "Lucee Function Reference"
+  ],
+  "source": "nuclei-templates",
+  "template": "lucee-detect.yaml"
+ },
+ {
+  "name": "Lucy Security Admin Panel",
+  "words": [
+   "title=\"Lucy\"",
+   "aria-label=\"Lucy"
+  ],
+  "source": "nuclei-templates",
+  "template": "lucy-admin-panel.yaml"
+ },
+ {
+  "name": "Lufi",
+  "words": [
+   "/css/lufi.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "lufi-detect.yaml"
+ },
+ {
+  "name": "Magento Version",
+  "words": [
+   "Copyright (c) 2014 Magento Inc.",
+   "Copyright (c) 2013 Magento Inc.",
+   "Copyright (c) 2012 Magento Inc.",
+   "Copyright (c) 2011 Magento Inc.",
+   "Copyright (c) 2010 Magento Inc.",
+   "Copyright (c) 2009 Irubin Consulting Inc.",
+   "Copyright (c) 2008 Irubin Consulting Inc."
+  ],
+  "source": "nuclei-templates",
+  "template": "magento-version-detect.yaml"
+ },
+ {
+  "name": "MAGMI (Magento Mass Importer) Plugin",
+  "words": [
+   "magmi_multifield"
+  ],
+  "source": "nuclei-templates",
+  "template": "magmi-detect.yaml"
+ },
+ {
+  "name": "Mailtrain",
+  "words": [
+   "content=\"Self hosted email newsletter app\"",
+   "window.mailtrainConfig",
+   "/client/mailtrain.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "mailtrain-detect.yaml"
+ },
+ {
+  "name": "Mailu",
+  "words": [
+   "data-static=\"/static/\"",
+   "href=\"/static/vendor.css\""
+  ],
+  "source": "nuclei-templates",
+  "template": "mailu-detect.yaml"
+ },
+ {
+  "name": "Mainflux",
+  "words": [
+   "src=\"assets/env.js\""
+  ],
+  "source": "nuclei-templates",
+  "template": "mainflux-detect.yaml"
+ },
+ {
+  "name": "Mainsail",
+  "words": [
+   "content=\"Mainsail is the popular web interface for Klipper.\""
+  ],
+  "source": "nuclei-templates",
+  "template": "mainsail-detect.yaml"
+ },
+ {
+  "name": "Mapproxy",
+  "words": [
+   "Welcome to MapProxy",
+   "MapProxy Demo"
+  ],
+  "source": "nuclei-templates",
+  "template": "mappproxy-detect.yaml"
+ },
+ {
+  "name": "Marqo Vector Search Engine",
+  "words": [
+   "Welcome to Marqo"
+  ],
+  "source": "nuclei-templates",
+  "template": "marqo-detect.yaml"
+ },
+ {
+  "name": "Matrix Homeserver - Versionion",
+  "words": [
+   "\"server\":",
+   "\"name\":",
+   "\"version\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "matrix-homeserver-detect.yaml"
+ },
+ {
+  "name": "Mayan EDMS",
+  "words": [
+   "content=\"Mayan EDMS\" name=\"title\"",
+   "mayan-edms-logo"
+  ],
+  "source": "nuclei-templates",
+  "template": "mayan-edms-detect.yaml"
+ },
+ {
+  "name": "MediaCMS",
+  "words": [
+   "var MediaCMS =",
+   "MediaCMS.api ="
+  ],
+  "source": "nuclei-templates",
+  "template": "mediacms-detect.yaml"
+ },
+ {
+  "name": "Medusa Storefront",
+  "words": [
+   "A performant frontend ecommerce starter template with Next.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "medusa-storefront-detect.yaml"
+ },
+ {
+  "name": "MeteoBridge",
+  "words": [
+   "Basic realm=\"MeteoBridge\""
+  ],
+  "source": "nuclei-templates",
+  "template": "meteobridge-detect.yaml"
+ },
+ {
+  "name": "Meteor.js Framework",
+  "words": [
+   "__meteor_runtime_config__",
+   "__meteor-css__"
+  ],
+  "source": "nuclei-templates",
+  "template": "meteor-detect.yaml"
+ },
+ {
+  "name": "Mezzanine CMS",
+  "words": [
+   "powered by Mezzanine",
+   "Welcome to Mezzanine",
+   "Mezzanine version"
+  ],
+  "source": "nuclei-templates",
+  "template": "mezzanine-cms-detect.yaml"
+ },
+ {
+  "name": "MicroBin",
+  "words": [
+   "id=\"pasta-form\"",
+   "/static/aes.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "microbin-detect.yaml"
+ },
+ {
+  "name": "Microsoft SharePoint - Web Services Discovery",
+  "words": [
+   "text/xml"
+  ],
+  "source": "nuclei-templates",
+  "template": "microsoft/sharepoint-web-services-discovery.yaml"
+ },
+ {
+  "name": "Detect Microsoft SQL Server Reporting",
+  "words": [
+   "Report Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "microsoft/sql-server-reporting.yaml"
+ },
+ {
+  "name": "Microweber",
+  "words": [
+   "\"generator\" content=\"Microweber\" />"
+  ],
+  "source": "nuclei-templates",
+  "template": "microweber-detect.yaml"
+ },
+ {
+  "name": "MindsDB",
+  "words": [
+   "\"mindsdb_version\""
+  ],
+  "source": "nuclei-templates",
+  "template": "mindsdb-detect.yaml"
+ },
+ {
+  "name": "MintHCM",
+  "words": [
+   "./assets/index."
+  ],
+  "source": "nuclei-templates",
+  "template": "minthcm-detect.yaml"
+ },
+ {
+  "name": "Misskey",
+  "words": [
+   "Thank you for using Misskey!",
+   "github.com/misskey-dev/misskey",
+   "name=\"application-name\" content=\"Misskey\""
+  ],
+  "source": "nuclei-templates",
+  "template": "misskey-detect.yaml"
+ },
+ {
+  "name": "Mixpanel Analytics",
+  "words": [
+   "cdn.mxpnl.com",
+   "window.mixpanel",
+   "mixpanel-2-latest.min.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "mixpanel-detect.yaml"
+ },
+ {
+  "name": "Mobilizon",
+  "words": [
+   "Mobilizon doesn't work properly without JavaScript enabled",
+   "/feed/instance/atom",
+   "/feed/instance/ics"
+  ],
+  "source": "nuclei-templates",
+  "template": "mobilizon-detect.yaml"
+ },
+ {
+  "name": "MoinMoin wiki detect",
+  "words": [
+   "<a href=\"http://moinmo.in/\" title=\"This site uses the MoinMoin Wiki software.\">MoinMoin Powered</a>",
+   "<a href=\"http://moinmo.in/Python\" title=\"MoinMoin is written in Python.\">Python Powered</a>"
+  ],
+  "source": "nuclei-templates",
+  "template": "moinmoin-detect.yaml"
+ },
+ {
+  "name": "Monica",
+  "words": [
+   "img/monica.svg"
+  ],
+  "source": "nuclei-templates",
+  "template": "monica-detect.yaml"
+ },
+ {
+  "name": "Monitoror",
+  "words": [
+   "content=\"Monitoror — Unified monitoring wallboard\"",
+   "Monitoror doesn't work properly without JavaScript enabled"
+  ],
+  "source": "nuclei-templates",
+  "template": "monitoror-detect.yaml"
+ },
+ {
+  "name": "MonstraCMSion",
+  "words": [
+   "content=\"Powered by Monstra"
+  ],
+  "source": "nuclei-templates",
+  "template": "monstracms-detect.yaml"
+ },
+ {
+  "name": "Moveit File Transfer",
+  "words": [
+   "stylesheet_MOVEit",
+   "moveit.transfer",
+   "MOVEitPopUp",
+   "MOVEit Automation"
+  ],
+  "source": "nuclei-templates",
+  "template": "moveit-transfer-detect.yaml"
+ },
+ {
+  "name": "Detect MRTG",
+  "words": [
+   "MRTG Index Page",
+   "Multi Router Traffic Grapher"
+  ],
+  "source": "nuclei-templates",
+  "template": "mrtg-detect.yaml"
+ },
+ {
+  "name": "Neos CMS detection",
+  "words": [
+   "This website is powered by Neos"
+  ],
+  "source": "nuclei-templates",
+  "template": "neos-detect.yaml"
+ },
+ {
+  "name": "NetBird",
+  "words": [
+   "content=\"NetBird combines a configuration-free peer-to-peer private network"
+  ],
+  "source": "nuclei-templates",
+  "template": "netbird-detect.yaml"
+ },
+ {
+  "name": "Netmaker",
+  "words": [
+   "id=\"nmui-loading\"",
+   "The management UI for Netmaker. Netmaker makes networks."
+  ],
+  "source": "nuclei-templates",
+  "template": "netmaker-detect.yaml"
+ },
+ {
+  "name": "NextChat",
+  "words": [
+   "content=\"NextChat\""
+  ],
+  "source": "nuclei-templates",
+  "template": "nextchat-detect.yaml"
+ },
+ {
+  "name": "Nextcloud",
+  "words": [
+   "var nc_lastLogin",
+   "var nc_pageLoad"
+  ],
+  "source": "nuclei-templates",
+  "template": "nextcloud-detect.yaml"
+ },
+ {
+  "name": "Owncloud StatusPage detection",
+  "words": [
+   "\"versionstring\":",
+   "\"installed\":",
+   "\"edition\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "nextcloud-owncloud-detect.yaml"
+ },
+ {
+  "name": "Nexus Repository Manager (NRM) Instanceion Template",
+  "words": [
+   "Nexus Repository Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "nexus-detect.yaml"
+ },
+ {
+  "name": "NiceGUIion",
+  "words": [
+   "x-nicegui-content"
+  ],
+  "source": "nuclei-templates",
+  "template": "nicegui-detect.yaml"
+ },
+ {
+  "name": "NimPlant C2 Server",
+  "words": [
+   "NimPlant C2 Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "nimplant-c2.yaml"
+ },
+ {
+  "name": "Nimsoft Waspion",
+  "words": [
+   "Powered by <b>Nimsoft WASP"
+  ],
+  "source": "nuclei-templates",
+  "template": "nimsoft-wasp.yaml"
+ },
+ {
+  "name": "NIPAP",
+  "words": [
+   "nipap.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "nipap-detect.yaml"
+ },
+ {
+  "name": "NocoBase",
+  "words": [
+   "__nocobase_public",
+   "__nocobase_api",
+   "__nocobase_ws"
+  ],
+  "source": "nuclei-templates",
+  "template": "nocobase-detect.yaml"
+ },
+ {
+  "name": "Notion",
+  "words": [
+   "Notion – One workspace. Every team.",
+   "Notion Labs, Inc."
+  ],
+  "source": "nuclei-templates",
+  "template": "notion-detect.yaml"
+ },
+ {
+  "name": "nPerf Server",
+  "words": [
+   "Nperfserver-Remote-Endpoint",
+   "nPerf/"
+  ],
+  "source": "nuclei-templates",
+  "template": "nperf-server-detect.yaml"
+ },
+ {
+  "name": "Ntop Panel",
+  "words": [
+   "Welcome to ntop"
+  ],
+  "source": "nuclei-templates",
+  "template": "ntop-detect.yaml"
+ },
+ {
+  "name": "Triton Inference Server",
+  "words": [
+   "{\"name\":\"triton\",",
+   "\"extensions\""
+  ],
+  "source": "nuclei-templates",
+  "template": "nvidia-triton-detect.yaml"
+ },
+ {
+  "name": "OAuth 2.0 Authorization Serverion Template",
+  "words": [
+   "error\":\"invalid_client\""
+  ],
+  "source": "nuclei-templates",
+  "template": "oauth2-detect.yaml"
+ },
+ {
+  "name": "OctoberCMS detect",
+  "words": [
+   "october_session",
+   "OctoberCMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "octobercms-detect.yaml"
+ },
+ {
+  "name": "Detect OpenID Connect provider",
+  "words": [
+   "issuer",
+   "authorization_endpoint"
+  ],
+  "source": "nuclei-templates",
+  "template": "oidc-detect.yaml"
+ },
+ {
+  "name": "Omeka S",
+  "words": [
+   "/application/asset/",
+   "&#x2F;application&#x2F;asset&#x2F;"
+  ],
+  "source": "nuclei-templates",
+  "template": "omeka-s-detect.yaml"
+ },
+ {
+  "name": "Omni Commerce Connect (OCC) Rest APIs",
+  "words": [
+   "Base site d2OzBcy doesn't exist"
+  ],
+  "source": "nuclei-templates",
+  "template": "omni-commerce-connect-detect.yaml"
+ },
+ {
+  "name": "Open Virtualization Managerion",
+  "words": [
+   "Welcome to Open Virtualization Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "open-virtualization-manager-detect.yaml"
+ },
+ {
+  "name": "OpenAI Pluginion",
+  "words": [
+   "\"schema_version\":",
+   "\"name_for_model\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "openai-plugin.yaml"
+ },
+ {
+  "name": "openarchivesion",
+  "words": [
+   "OAI-PMH",
+   "www.openarchives.org"
+  ],
+  "source": "nuclei-templates",
+  "template": "openarchives-detect.yaml"
+ },
+ {
+  "name": "OpenBAS",
+  "words": [
+   "OpenBAS is an open source platform allowing organizations to plan, schedule and conduct adversary simulation campaigns"
+  ],
+  "source": "nuclei-templates",
+  "template": "openbas-detect.yaml"
+ },
+ {
+  "name": "OpenBoxes",
+  "words": [
+   "openboxes.css",
+   "id=\"loginContainer\""
+  ],
+  "source": "nuclei-templates",
+  "template": "openboxes-detect.yaml"
+ },
+ {
+  "name": "OpenCartion",
+  "words": [
+   "Powered by OpenCart",
+   "X-Powered-By-OpenCart",
+   "OpenCart Store"
+  ],
+  "source": "nuclei-templates",
+  "template": "opencart-detect.yaml"
+ },
+ {
+  "name": "OpenEVSE WiFi",
+  "words": [
+   "Mongoose/"
+  ],
+  "source": "nuclei-templates",
+  "template": "openevse-wifi-detect.yaml"
+ },
+ {
+  "name": "OpenHAPion",
+  "words": [
+   "openHAB"
+  ],
+  "source": "nuclei-templates",
+  "template": "openhap-detect.yaml"
+ },
+ {
+  "name": "OpenMetadata",
+  "words": [
+   "content=\"OpenMetadata",
+   "/openmetadata.bundle"
+  ],
+  "source": "nuclei-templates",
+  "template": "openmetadata-detect.yaml"
+ },
+ {
+  "name": "OpenMRS",
+  "words": [
+   "/openmrs/"
+  ],
+  "source": "nuclei-templates",
+  "template": "openmrs-detect.yaml"
+ },
+ {
+  "name": "OpenProject",
+  "words": [
+   "OpenProject",
+   "instanceName",
+   "_open_project_session"
+  ],
+  "source": "nuclei-templates",
+  "template": "openproject-detect.yaml"
+ },
+ {
+  "name": "OpenResty detection",
+  "words": [
+   "openresty"
+  ],
+  "source": "nuclei-templates",
+  "template": "openresty-detect.yaml"
+ },
+ {
+  "name": "OpenSpeedTest",
+  "words": [
+   "SpeedTest by OpenSpeedTest"
+  ],
+  "source": "nuclei-templates",
+  "template": "openspeedtest-speedtest.yaml"
+ },
+ {
+  "name": "Openssl",
+  "words": [
+   "OpenSSL"
+  ],
+  "source": "nuclei-templates",
+  "template": "openssl-detect.yaml"
+ },
+ {
+  "name": "OpenSupports",
+  "words": [
+   "opensupports_version"
+  ],
+  "source": "nuclei-templates",
+  "template": "opensupports-detect.yaml"
+ },
+ {
+  "name": "openWB",
+  "words": [
+   "name=\"apple-mobile-web-app-title\" content=\"openWB\""
+  ],
+  "source": "nuclei-templates",
+  "template": "openwb-detect.yaml"
+ },
+ {
+  "name": "OpenWISP",
+  "words": [
+   "/static/admin/css/openwisp"
+  ],
+  "source": "nuclei-templates",
+  "template": "openwisp-detect.yaml"
+ },
+ {
+  "name": "Oqtane CMS Database",
+  "words": [
+   "controlType\"",
+   "Oqtane",
+   "dbType\""
+  ],
+  "source": "nuclei-templates",
+  "template": "oqtane-db-detect.yaml"
+ },
+ {
+  "name": "Oracle Access Manager",
+  "words": [
+   "processing the SOAP Request",
+   "text/xml"
+  ],
+  "source": "nuclei-templates",
+  "template": "oracle/oracle-access-manager-detect.yaml"
+ },
+ {
+  "name": "Oracle ATG Commerce Panel",
+  "words": [
+   "x-atg-version",
+   "atg_session_id"
+  ],
+  "source": "nuclei-templates",
+  "template": "oracle/oracle-atg-commerce.yaml"
+ },
+ {
+  "name": "Detect Oracle-iPlanet-Web-Server",
+  "words": [
+   "Oracle iPlanet Web Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "oracle/oracle-iplanet-web-server.yaml"
+ },
+ {
+  "name": "Oracle WebCenter Sites",
+  "words": [
+   "FOR ORACLE",
+   "WebCenter Framework"
+  ],
+  "source": "nuclei-templates",
+  "template": "oracle/oracle-webcenter-sites.yaml"
+ },
+ {
+  "name": "Orthanc",
+  "words": [
+   "src=\"explorer.js\"",
+   "src=\"../plugins/explorer.js\""
+  ],
+  "source": "nuclei-templates",
+  "template": "orthanc-detect.yaml"
+ },
+ {
+  "name": "osCommerceion",
+  "words": [
+   "Powered by osCommerce",
+   "oscommerce.com",
+   "X-Powered-By-osCommerce"
+  ],
+  "source": "nuclei-templates",
+  "template": "oscommerce-detect.yaml"
+ },
+ {
+  "name": "OSQuery Fleetion Panel",
+  "words": [
+   "Fleet",
+   "osquery",
+   "/assets/bundle"
+  ],
+  "source": "nuclei-templates",
+  "template": "osquery-fleet-detect.yaml"
+ },
+ {
+  "name": "Otter Wiki",
+  "words": [
+   "/static/css/otterwiki.css",
+   "An Otter Wiki Logo"
+  ],
+  "source": "nuclei-templates",
+  "template": "otter-wiki-detect.yaml"
+ },
+ {
+  "name": "OvenMediaEngine",
+  "words": [
+   "content=\"OvenStudio\""
+  ],
+  "source": "nuclei-templates",
+  "template": "ovenmediaengine-detect.yaml"
+ },
+ {
+  "name": "OWASP Threat Dragon",
+  "words": [
+   "work properly without JavaScript enabled"
+  ],
+  "source": "nuclei-templates",
+  "template": "owasp-threat-dragon-detect.yaml"
+ },
+ {
+  "name": "Owncast",
+  "words": [
+   "href=\"/api/auth/provider/indieauth\"",
+   "/js/web_modules/videojs/video-js.min.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "owncast-detect.yaml"
+ },
+ {
+  "name": "Pagespeedion",
+  "words": [
+   "X-Mod-Pagespeed:"
+  ],
+  "source": "nuclei-templates",
+  "template": "pagespeed-detect.yaml"
+ },
+ {
+  "name": "Pangolin",
+  "words": [
+   "NEXT_REDIRECT;replace;/auth/login;307;"
+  ],
+  "source": "nuclei-templates",
+  "template": "pangolin-detect.yaml"
+ },
+ {
+  "name": "Paperclip",
+  "words": [
+   "PAPERCLIP_RUNTIME_BRANDING_START",
+   "paperclip.theme"
+  ],
+  "source": "nuclei-templates",
+  "template": "paperclip-detect.yaml"
+ },
+ {
+  "name": "Parseable",
+  "words": [
+   "Fast Observability on Object Store",
+   "Observability for agents, apps and systems",
+   "Parseable Log Storage"
+  ],
+  "source": "nuclei-templates",
+  "template": "parseable-detect.yaml"
+ },
+ {
+  "name": "Part-DB",
+  "words": [
+   "content=\"Part-DB\"",
+   "https://github.com/Part-DB/Part-DB-server"
+  ],
+  "source": "nuclei-templates",
+  "template": "part-db-detect.yaml"
+ },
+ {
+  "name": "Payara Micro",
+  "words": [
+   "Payara Micro #badassfish - Error report"
+  ],
+  "source": "nuclei-templates",
+  "template": "payara-micro-server-detect.yaml"
+ },
+ {
+  "name": "PbootCMS",
+  "words": [
+   "content=\"PbootCMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "pbootcms-detect.yaml"
+ },
+ {
+  "name": "PeerTube",
+  "words": [
+   "property=\"og:platform\" content=\"PeerTube\"",
+   "window.PeerTubeServerConfig ="
+  ],
+  "source": "nuclei-templates",
+  "template": "peertube-detect.yaml"
+ },
+ {
+  "name": "Pega Infinityion",
+  "words": [
+   "\"description\" :\"The Pega API"
+  ],
+  "source": "nuclei-templates",
+  "template": "pega-detect.yaml"
+ },
+ {
+  "name": "Pelican Panel",
+  "words": [
+   "Pelican Panel",
+   "https://pelican.dev/docs/#core-team"
+  ],
+  "source": "nuclei-templates",
+  "template": "pelican-panel-detect.yaml"
+ },
+ {
+  "name": "Peppermint Helpdesk",
+  "words": [
+   "content=\"Ticket management system selfhosted open source\""
+  ],
+  "source": "nuclei-templates",
+  "template": "peppermint-helpdesk-detect.yaml"
+ },
+ {
+  "name": "Perses",
+  "words": [
+   "perses-dark-theme-enabled"
+  ],
+  "source": "nuclei-templates",
+  "template": "perses-detect.yaml"
+ },
+ {
+  "name": "Pgweb",
+  "words": [
+   "src=\"static/js/ace-pgsql.js\"",
+   "id=\"table_connection\""
+  ],
+  "source": "nuclei-templates",
+  "template": "pgweb-detect.yaml"
+ },
+ {
+  "name": "PHP Fusion",
+  "words": [
+   "PHP-Fusion"
+  ],
+  "source": "nuclei-templates",
+  "template": "php-fusion-detect.yaml"
+ },
+ {
+  "name": "phpList",
+  "words": [
+   "content=\"phpList",
+   "phpList Ltd",
+   "phpList</a>"
+  ],
+  "source": "nuclei-templates",
+  "template": "phplist-detect.yaml"
+ },
+ {
+  "name": "Pi-hole Login Panel",
+  "words": [
+   "Pi-hole",
+   "Web Interface",
+   "Pi-hole: Your black hole for Internet advertisements",
+   "Pi-hole: A black hole for Internet advertisements",
+   "<pre>sudo pihole -a -p</pre>"
+  ],
+  "source": "nuclei-templates",
+  "template": "pi-hole-detect.yaml"
+ },
+ {
+  "name": "PicoShare",
+  "words": [
+   "github.com/mtlynch/picoshare"
+  ],
+  "source": "nuclei-templates",
+  "template": "picoshare-detect.yaml"
+ },
+ {
+  "name": "pimatic",
+  "words": [
+   "src=\"api/decl-api-client.js\""
+  ],
+  "source": "nuclei-templates",
+  "template": "pimatic-detect.yaml"
+ },
+ {
+  "name": "PingAccess",
+  "words": [
+   "/pingaccess/assets/css/main.css",
+   "/pingaccess/assets/images/favicon.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "pingaccess-detect.yaml"
+ },
+ {
+  "name": "Pingvin Share",
+  "words": [
+   "content=\"An open-source and self-hosted sharing platform.\""
+  ],
+  "source": "nuclei-templates",
+  "template": "pingvin-share-detect.yaml"
+ },
+ {
+  "name": "Piwigo",
+  "words": [
+   "piwigo.org\">Piwigo</a>",
+   "Piwigo (aka PWG), see piwigo.org"
+  ],
+  "source": "nuclei-templates",
+  "template": "piwigo-detect.yaml"
+ },
+ {
+  "name": "Pixelfed",
+  "words": [
+   "window.pfl = {",
+   "/css/landing.css?id="
+  ],
+  "source": "nuclei-templates",
+  "template": "pixelfed-detect.yaml"
+ },
+ {
+  "name": "Plik",
+  "words": [
+   "ng-app=\"plik\"",
+   "github.com/root-gg/plik"
+  ],
+  "source": "nuclei-templates",
+  "template": "plik-detect.yaml"
+ },
+ {
+  "name": "Plone CMS detect",
+  "words": [
+   "/++plone++static/plone-compiled.css",
+   "/++plone++static/tinymce-styles.css",
+   ">Powered by Plone &amp; Python</a>"
+  ],
+  "source": "nuclei-templates",
+  "template": "plone-cms-detect.yaml"
+ },
+ {
+  "name": "Pomerium",
+  "words": [
+   "https://pomerium.com/docs",
+   "https://discuss.pomerium.com",
+   "text/javascript"
+  ],
+  "source": "nuclei-templates",
+  "template": "pomerium-detect.yaml"
+ },
+ {
+  "name": "Postal",
+  "words": [
+   "Welcome to Postal",
+   "class=\"loginForm\" action=\"/login\""
+  ],
+  "source": "nuclei-templates",
+  "template": "postal-detect.yaml"
+ },
+ {
+  "name": "PowerDNS-Admin",
+  "words": [
+   "/static/generated/login."
+  ],
+  "source": "nuclei-templates",
+  "template": "powerdns-admin-detect.yaml"
+ },
+ {
+  "name": "pretix",
+  "words": [
+   "/static/pretixbase/img/",
+   "ticketing powered by pretix"
+  ],
+  "source": "nuclei-templates",
+  "template": "pretix-detect.yaml"
+ },
+ {
+  "name": "ProGet",
+  "words": [
+   "x-proget-version:",
+   "/resources/styles/proget.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "proget-detect.yaml"
+ },
+ {
+  "name": "Promptfoo",
+  "words": [
+   "content=\"LLM testing and evaluation\""
+  ],
+  "source": "nuclei-templates",
+  "template": "promptfoo-detect.yaml"
+ },
+ {
+  "name": "Proxmox Backup Server",
+  "words": [
+   "- Proxmox Backup Server</title>",
+   "/js/proxmox-backup-gui.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "proxmox-backup-server-detect.yaml"
+ },
+ {
+  "name": "Detect PRTG",
+  "words": [
+   "PRTG Network Monitor"
+  ],
+  "source": "nuclei-templates",
+  "template": "prtg-detect.yaml"
+ },
+ {
+  "name": "PrusaLink",
+  "words": [
+   "href=\"/#dashboard\"",
+   "href=\"#files\""
+  ],
+  "source": "nuclei-templates",
+  "template": "prusalink-detect.yaml"
+ },
+ {
+  "name": "PsiTransfer",
+  "words": [
+   "github.com/psi-4ward/psitransfer"
+  ],
+  "source": "nuclei-templates",
+  "template": "psitransfer-detect.yaml"
+ },
+ {
+  "name": "PufferPanel",
+  "words": [
+   "This site needs JavaScript to work"
+  ],
+  "source": "nuclei-templates",
+  "template": "pufferpanel-detect.yaml"
+ },
+ {
+  "name": "Puppetserverion",
+  "words": [
+   "x-puppet-version"
+  ],
+  "source": "nuclei-templates",
+  "template": "puppetserver-detect.yaml"
+ },
+ {
+  "name": "Pydio Cells",
+  "words": [
+   "pydio.boot.min.js",
+   "\"ENDPOINT_S3_GATEWAY\":\"/io\""
+  ],
+  "source": "nuclei-templates",
+  "template": "pydio-cells-detect.yaml"
+ },
+ {
+  "name": "PyPI Server",
+  "words": [
+   "Welcome to pypiserver"
+  ],
+  "source": "nuclei-templates",
+  "template": "pypiserver-detect.yaml"
+ },
+ {
+  "name": "Qdrant",
+  "words": [
+   "\"title\":\"qdrant - vector search engine\""
+  ],
+  "source": "nuclei-templates",
+  "template": "qdrant-detect.yaml"
+ },
+ {
+  "name": "Quay",
+  "words": [
+   "/static/img/quay_favicon.png",
+   "window.__endpoints"
+  ],
+  "source": "nuclei-templates",
+  "template": "quay-detect.yaml"
+ },
+ {
+  "name": "Raneto",
+  "words": [
+   "var rn_base_url =",
+   "/styles/raneto.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "raneto-detect.yaml"
+ },
+ {
+  "name": "Rapid SCADA",
+  "words": [
+   "href=\"https://rapidscada.org\"",
+   "/js/scada-common.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "rapid-scada-detect.yaml"
+ },
+ {
+  "name": "Rasa Open Source",
+  "words": [
+   "\"minimum_compatible_version\""
+  ],
+  "source": "nuclei-templates",
+  "template": "rasa-detect.yaml"
+ },
+ {
+  "name": "RedAmon",
+  "words": [
+   "RedAmon",
+   "redamon-theme"
+  ],
+  "source": "nuclei-templates",
+  "template": "redamon-detect.yaml"
+ },
+ {
+  "name": "REDCap detector",
+  "words": [
+   "REDCap",
+   "Vanderbilt University"
+  ],
+  "source": "nuclei-templates",
+  "template": "redcap-detector.yaml"
+ },
+ {
+  "name": "Detect Redmine CLI Configuration File",
+  "words": [
+   "default",
+   "my_id",
+   "root_url"
+  ],
+  "source": "nuclei-templates",
+  "template": "redmine-cli-detect.yaml"
+ },
+ {
+  "name": "Restreamer",
+  "words": [
+   "datarhei Restreamer logo",
+   "Did you mean to go to the admin panel?"
+  ],
+  "source": "nuclei-templates",
+  "template": "restreamer-detect.yaml"
+ },
+ {
+  "name": "Rhymix CMS",
+  "words": [
+   "rx_sesskey1"
+  ],
+  "source": "nuclei-templates",
+  "template": "rhymix-cms-detect.yaml"
+ },
+ {
+  "name": "Rosariosis",
+  "words": [
+   "RosarioSIS="
+  ],
+  "source": "nuclei-templates",
+  "template": "rosariosis-detect.yaml"
+ },
+ {
+  "name": "RPort",
+  "words": [
+   "This browser is not supported"
+  ],
+  "source": "nuclei-templates",
+  "template": "rport-detect.yaml"
+ },
+ {
+  "name": "Runtipi",
+  "words": [
+   "\"name\": \"Runtipi\"",
+   "\"short_name\": \"Runtipi\""
+  ],
+  "source": "nuclei-templates",
+  "template": "runtipi-detect.yaml"
+ },
+ {
+  "name": "RuoYi",
+  "words": [
+   "若依管理系统",
+   "/static/ruoyi"
+  ],
+  "source": "nuclei-templates",
+  "template": "ruoyi-detect.yaml"
+ },
+ {
+  "name": "Rustfs",
+  "words": [
+   "title\":\"RustFS",
+   "/rustfs/console/_nuxt"
+  ],
+  "source": "nuclei-templates",
+  "template": "rustfs-detect.yaml"
+ },
+ {
+  "name": "Sails.js Framework",
+  "words": [
+   "X-Powered-By: Sails"
+  ],
+  "source": "nuclei-templates",
+  "template": "sailsjs-detect.yaml"
+ },
+ {
+  "name": "Saleor API",
+  "words": [
+   "Your Saleor instance is ready to work",
+   "GraphQL Playground"
+  ],
+  "source": "nuclei-templates",
+  "template": "saleor-api-detect.yaml"
+ },
+ {
+  "name": "Saleor Dashboard",
+  "words": [
+   "window.__SALEOR_CONFIG__",
+   "id=\"dashboard-app\""
+  ],
+  "source": "nuclei-templates",
+  "template": "saleor-dashboard-detect.yaml"
+ },
+ {
+  "name": "Salesforce B2C Commerce WebDAVion",
+  "words": [
+   "/waroot/style.css",
+   "/waroot/system_arrow.gif"
+  ],
+  "source": "nuclei-templates",
+  "template": "salesforce-b2c-commerce-webdav.yaml"
+ },
+ {
+  "name": "Samsung SmartTV Debug Config",
+  "words": [
+   "MultiScreen Service"
+  ],
+  "source": "nuclei-templates",
+  "template": "samsung-smarttv-debug.yaml"
+ },
+ {
+  "name": "SAP Internet Graphics Server (IGS)ion",
+  "words": [
+   "SAP IGS",
+   "is running",
+   "SAP Internet Graphics Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-igs-detect.yaml"
+ },
+ {
+  "name": "SAP Message Server Console - Exposure",
+  "words": [
+   "/msgserver/commands",
+   "SAP Message Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-message-server-console.yaml"
+ },
+ {
+  "name": "SAP Message Server HTTP",
+  "words": [
+   "SAP Message Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-message-server-detect.yaml"
+ },
+ {
+  "name": "SAP NetWeaver ICM",
+  "words": [
+   "sap-server:",
+   "SAP NetWeaver Application Server",
+   "SAP NetWeaver Application Server",
+   "SAP NetWeaver Developer Studio",
+   "SAP Management Console"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-netweaver-detect.yaml"
+ },
+ {
+  "name": "SAP NetWeaver WebGUIion",
+  "words": [
+   "sap-system-login"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-netweaver-webgui.yaml"
+ },
+ {
+  "name": "SAP Web Dispatcher admin portal detection",
+  "words": [
+   "Basic realm=\"WEB ADMIN\"",
+   "SAP NetWeaver Application Server",
+   "SAP Web Dispatcher"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-web-dispatcher-admin-portal.yaml"
+ },
+ {
+  "name": "SAP Web Dispatcher detection",
+  "words": [
+   "This error page was generated by SAP Web Dispatcher"
+  ],
+  "source": "nuclei-templates",
+  "template": "sap/sap-web-dispatcher.yaml"
+ },
+ {
+  "name": "Scada-LTS",
+  "words": [
+   "Scada-LTS",
+   "content=\"ScadaLTS Software\"",
+   "resources/fuscabr/fuscabr.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "scada-lts-detect.yaml"
+ },
+ {
+  "name": "SCEditor",
+  "words": [
+   "title=\"SCEditor\""
+  ],
+  "source": "nuclei-templates",
+  "template": "sceditor-detect.yaml"
+ },
+ {
+  "name": "ScopeWeaver",
+  "words": [
+   "Console for an LLM-driven autonomous penetration testing system"
+  ],
+  "source": "nuclei-templates",
+  "template": "scopeweaver-detect.yaml"
+ },
+ {
+  "name": "Scrutiny",
+  "words": [
+   "assets/images/logo/scrutiny-logo-white.svg"
+  ],
+  "source": "nuclei-templates",
+  "template": "scrutiny-detect.yaml"
+ },
+ {
+  "name": "Scrypted",
+  "words": [
+   "href=\"img/icons/favicon-196.png\""
+  ],
+  "source": "nuclei-templates",
+  "template": "scrypted-detect.yaml"
+ },
+ {
+  "name": "Sekolahku CMS",
+  "words": [
+   "sekolahku.web.id",
+   "CMS Sekolahku"
+  ],
+  "source": "nuclei-templates",
+  "template": "sekolahku-cms-detect.yaml"
+ },
+ {
+  "name": "Seldon Core",
+  "words": [
+   "seldon-pipelinegateway"
+  ],
+  "source": "nuclei-templates",
+  "template": "seldon-core-detect.yaml"
+ },
+ {
+  "name": "SENAITE",
+  "words": [
+   "++plone++senaite.core.static/"
+  ],
+  "source": "nuclei-templates",
+  "template": "senaite-detect.yaml"
+ },
+ {
+  "name": "Sentrifugo",
+  "words": [
+   "/public/media/"
+  ],
+  "source": "nuclei-templates",
+  "template": "sentrifugo-detect.yaml"
+ },
+ {
+  "name": "ShareFile Storage Server",
+  "words": [
+   "ShareFile Storage Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "sharefile-storage-server.yaml"
+ },
+ {
+  "name": "Sharry",
+  "words": [
+   "assets/sharry-webapp/"
+  ],
+  "source": "nuclei-templates",
+  "template": "sharry-detect.yaml"
+ },
+ {
+  "name": "ShellHub",
+  "words": [
+   "/env.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "shellhub-detect.yaml"
+ },
+ {
+  "name": "Detect Shiro Framework",
+  "words": [
+   "rememberMe=deleteMe"
+  ],
+  "source": "nuclei-templates",
+  "template": "shiro-detect.yaml"
+ },
+ {
+  "name": "Shopifyion",
+  "words": [
+   "X-Shopify-Stage",
+   "Powered by Shopify",
+   "cdn.shopify.com",
+   "Shopify Store",
+   "Shopify Liquid"
+  ],
+  "source": "nuclei-templates",
+  "template": "shopify-detect.yaml"
+ },
+ {
+  "name": "Shopizerion",
+  "words": [
+   "Powered by <a href=\"http://www.shopizer.com\""
+  ],
+  "source": "nuclei-templates",
+  "template": "shopizer-detect.yaml"
+ },
+ {
+  "name": "Shopware CMS detect",
+  "words": [
+   "Realisiert mit Shopware",
+   "Realised with Shopware",
+   "Shopware Administration (c) shopware AG",
+   "Shopware.Application.start"
+  ],
+  "source": "nuclei-templates",
+  "template": "shopware-detect.yaml"
+ },
+ {
+  "name": "Shuffle SOAR",
+  "words": [
+   "\"short_name\": \"Shuffle\"",
+   "\"name\": \"Shuffle webapp\""
+  ],
+  "source": "nuclei-templates",
+  "template": "shuffle-soar-detect.yaml"
+ },
+ {
+  "name": "Shynet",
+  "words": [
+   "href=\"https://github.com/milesmcc/shynet\"",
+   "action=\"/accounts/login/\"",
+   "/static/dashboard/images/icon."
+  ],
+  "source": "nuclei-templates",
+  "template": "shynet-detect.yaml"
+ },
+ {
+  "name": "SilverStripeion",
+  "words": [
+   "Powered by SilverStripe",
+   "X-Powered-By-SilverStripe"
+  ],
+  "source": "nuclei-templates",
+  "template": "silverstripe-detect.yaml"
+ },
+ {
+  "name": "Sitecore version detection",
+  "words": [
+   "Sitecore Corporation"
+  ],
+  "source": "nuclei-templates",
+  "template": "sitecore-version.yaml"
+ },
+ {
+  "name": "Slims CMS",
+  "words": [
+   "content=\"SLiMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "slims-cms-detect.yaml"
+ },
+ {
+  "name": "SMTP2GO",
+  "words": [
+   "2022 &copy; SMTP2GO.",
+   "mailto:ticket@smtp2go.com",
+   "href=\"https://www.smtp2go.com/\""
+  ],
+  "source": "nuclei-templates",
+  "template": "smtp2go-detect.yaml"
+ },
+ {
+  "name": "Snipe-IT Panel",
+  "words": [
+   "window.snipeit"
+  ],
+  "source": "nuclei-templates",
+  "template": "snipeit-panel.yaml"
+ },
+ {
+  "name": "SOGo",
+  "words": [
+   "content=\"SOGo Web Interface\"",
+   "sg-default=\"SOGo"
+  ],
+  "source": "nuclei-templates",
+  "template": "sogo-detect.yaml"
+ },
+ {
+  "name": "SolarAssistant",
+  "words": [
+   "phx-track-static",
+   "_solar_assistant_key="
+  ],
+  "source": "nuclei-templates",
+  "template": "solarassistant-detect.yaml"
+ },
+ {
+  "name": "Spark Lighterion",
+  "words": [
+   "/lighter/favicon.svg"
+  ],
+  "source": "nuclei-templates",
+  "template": "sparklighter-detect.yaml"
+ },
+ {
+  "name": "Spinnaker",
+  "words": [
+   "<spinnaker ng-if=\"!authenticating\"></spinnaker>"
+  ],
+  "source": "nuclei-templates",
+  "template": "spinnaker-detect.yaml"
+ },
+ {
+  "name": "Splash",
+  "words": [
+   "splash.loadExample"
+  ],
+  "source": "nuclei-templates",
+  "template": "splash-rendering-service.yaml"
+ },
+ {
+  "name": "Java Springion",
+  "words": [
+   "\"status\":999"
+  ],
+  "source": "nuclei-templates",
+  "template": "spring-detect.yaml"
+ },
+ {
+  "name": "Detect Springboot Actuators",
+  "words": [
+   "\"_links\":",
+   "\"self\":",
+   "\"health\""
+  ],
+  "source": "nuclei-templates",
+  "template": "springboot-actuator.yaml"
+ },
+ {
+  "name": "SpringBoot WhiteLabel Error Page",
+  "words": [
+   "<h1>Whitelabel Error Page</h1>"
+  ],
+  "source": "nuclei-templates",
+  "template": "springboot-whitelabel.yaml"
+ },
+ {
+  "name": "Squarespaceion",
+  "words": [
+   "Powered by Squarespace",
+   "X-Squarespace-Request-Id",
+   "Squarespace Template"
+  ],
+  "source": "nuclei-templates",
+  "template": "squarespace-detect.yaml"
+ },
+ {
+  "name": "Stalwart Mail Server",
+  "words": [
+   "TrunkApplicationStarted",
+   "_bg.wasm"
+  ],
+  "source": "nuclei-templates",
+  "template": "stalwart-mail-server-detect.yaml"
+ },
+ {
+  "name": "StarRocks",
+  "words": [
+   "src='/starrocks.js'",
+   "href='/starrocks.css'"
+  ],
+  "source": "nuclei-templates",
+  "template": "starrocks-detect.yaml"
+ },
+ {
+  "name": "Statping-ng",
+  "words": [
+   "Statping",
+   "- Service Monitoring\">"
+  ],
+  "source": "nuclei-templates",
+  "template": "statping-ng-detect.yaml"
+ },
+ {
+  "name": "Stirling PDF",
+  "words": [
+   "content=\"Stirling PDF",
+   "window.stirlingPDF"
+  ],
+  "source": "nuclei-templates",
+  "template": "stirling-pdf-detect.yaml"
+ },
+ {
+  "name": "Strapi CMS detect",
+  "words": [
+   "\"data\"",
+   "\"uuid\"",
+   "\"hasAdmin\""
+  ],
+  "source": "nuclei-templates",
+  "template": "strapi-cms-detect.yaml"
+ },
+ {
+  "name": "Subrion CMS",
+  "words": [
+   "subrion.org\" title=\"Open Source CMS\">Subrion CMS",
+   "Subrion CMS - Open Source Content Management System"
+  ],
+  "source": "nuclei-templates",
+  "template": "subrion-cms-detect.yaml"
+ },
+ {
+  "name": "Sunshine Game Streaming",
+  "words": [
+   "images/sunshine.ico"
+  ],
+  "source": "nuclei-templates",
+  "template": "sunshine-game-streaming-detect.yaml"
+ },
+ {
+  "name": "Swarmpit",
+  "words": [
+   "content=\"Lightweight Docker Swarm management UI\""
+  ],
+  "source": "nuclei-templates",
+  "template": "swarmpit-detect.yaml"
+ },
+ {
+  "name": "Swetrix",
+  "words": [
+   "Swetrix Community Edition</title>",
+   "href=\"/favicon-ce.ico\"",
+   "x-powered-by: Mountain Dew"
+  ],
+  "source": "nuclei-templates",
+  "template": "swetrix-detect.yaml"
+ },
+ {
+  "name": "Sylius",
+  "words": [
+   "Sylius"
+  ],
+  "source": "nuclei-templates",
+  "template": "sylius-detect.yaml"
+ },
+ {
+  "name": "Sysreptorion",
+  "words": [
+   "SysReptor",
+   "sysreptor",
+   "Syslifters"
+  ],
+  "source": "nuclei-templates",
+  "template": "sysreptor-detect.yaml"
+ },
+ {
+  "name": "T3MP3ST",
+  "words": [
+   "T3MP3ST - Command & Control Dashboard"
+  ],
+  "source": "nuclei-templates",
+  "template": "t3mp3st-detect.yaml"
+ },
+ {
+  "name": "Salesforce Tableau Server",
+  "words": [
+   "X-Tableau: Tableau Server",
+   "VizPortalRun",
+   "vizportal"
+  ],
+  "source": "nuclei-templates",
+  "template": "tableau-server-detect.yaml"
+ },
+ {
+  "name": "Taiga",
+  "words": [
+   "window.TAIGA_VERSION ="
+  ],
+  "source": "nuclei-templates",
+  "template": "taiga-detect.yaml"
+ },
+ {
+  "name": "TasmoAdmin",
+  "words": [
+   "/resources/js/compiled/Sonoff.min.js",
+   "TASMO_SESSION="
+  ],
+  "source": "nuclei-templates",
+  "template": "tasmoadmin-detect.yaml"
+ },
+ {
+  "name": "TecConnect OpenMessaging Webserviceion",
+  "words": [
+   "ProcessRequestResponse",
+   "ProcessRequestResult",
+   "text/xml"
+  ],
+  "source": "nuclei-templates",
+  "template": "teccom-openmessaging-detect.yaml"
+ },
+ {
+  "name": "Wappalyzer Technologyion",
+  "words": [
+   "Project Management Software",
+   "atlassian.com/software/jira",
+   "X-Powered-By: Next.js",
+   "content=\"Astro",
+   "data-astro-cid",
+   "vBulletin.version",
+   "content=\"vBulletin",
+   "SRVE0255E:"
+  ],
+  "source": "nuclei-templates",
+  "template": "tech-detect.yaml"
+ },
+ {
+  "name": "Technitium DNS Server",
+  "words": [
+   "js/main.js"
+  ],
+  "source": "nuclei-templates",
+  "template": "technitium-dns-server-detect.yaml"
+ },
+ {
+  "name": "Detect Telerik Web UI Dialog Handler",
+  "words": [
+   "Invalid length for a Base-64 char array"
+  ],
+  "source": "nuclei-templates",
+  "template": "telerik/telerik-dialoghandler-detect.yaml"
+ },
+ {
+  "name": "Detect Telerik Web UI Fileupload Handler",
+  "words": [
+   "RadAsyncUpload handler is registered succesfully"
+  ],
+  "source": "nuclei-templates",
+  "template": "telerik/telerik-fileupload-detect.yaml"
+ },
+ {
+  "name": "Teradici PCoIPion",
+  "words": [
+   "PCoIP Connection Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "teradici-pcoip.yaml"
+ },
+ {
+  "name": "Detect Terraform Provider",
+  "words": [
+   "access_key",
+   "terraform"
+  ],
+  "source": "nuclei-templates",
+  "template": "terraform-detect.yaml"
+ },
+ {
+  "name": "ThingsPanel",
+  "words": [
+   "clarity', 'script', 'no47mbcicr'"
+  ],
+  "source": "nuclei-templates",
+  "template": "thingspanel-detect.yaml"
+ },
+ {
+  "name": "ThinkPHP",
+  "words": [
+   "/Library/Think/",
+   "{ Fast & Simple OOP PHP Framework } -- [ WE CAN DO IT JUST THINK ]",
+   "/thinkphp/library/think/",
+   "X-Powered-By: ThinkPHP"
+  ],
+  "source": "nuclei-templates",
+  "template": "thinkphp-detect.yaml"
+ },
+ {
+  "name": "TOPdesk",
+  "words": [
+   "href=\"/tas/",
+   "topdeskidploginforwardurl"
+  ],
+  "source": "nuclei-templates",
+  "template": "topdesk-detect.yaml"
+ },
+ {
+  "name": "Detect tor SOCKS proxy",
+  "words": [
+   "This is a SOCKS Proxy",
+   "HTTPTunnelPort",
+   "SOCKSPort"
+  ],
+  "source": "nuclei-templates",
+  "template": "tor-socks-proxy.yaml"
+ },
+ {
+  "name": "Tornado Server Panel",
+  "words": [
+   "Welcome to Docmosis Tornado",
+   "Please log in:"
+  ],
+  "source": "nuclei-templates",
+  "template": "tornado-server-login.yaml"
+ },
+ {
+  "name": "Trigger.dev",
+  "words": [
+   "href=\"https://trigger.dev\""
+  ],
+  "source": "nuclei-templates",
+  "template": "trigger-dev-detect.yaml"
+ },
+ {
+  "name": "Tryton SAO",
+  "words": [
+   "dist/tryton-sao.min.js",
+   "images/tryton-icon.png"
+  ],
+  "source": "nuclei-templates",
+  "template": "tryton-sao-detect.yaml"
+ },
+ {
+  "name": "Tyk API Gatewayion",
+  "words": [
+   "Tyk GW",
+   "description"
+  ],
+  "source": "nuclei-templates",
+  "template": "tyk-gateway-detect.yaml"
+ },
+ {
+  "name": "Typesense Dashboard",
+  "words": [
+   "content=\"A Typesense Dashboard to manage and browse collections.\""
+  ],
+  "source": "nuclei-templates",
+  "template": "typesense-dashboard-detect.yaml"
+ },
+ {
+  "name": "Typesetter CMS",
+  "words": [
+   "/data/_cache/",
+   "/include/thirdparty/"
+  ],
+  "source": "nuclei-templates",
+  "template": "typesetter-cms-detect.yaml"
+ },
+ {
+  "name": "TYPO3ion",
+  "words": [
+   "X-TYPO3-Parsetime:"
+  ],
+  "source": "nuclei-templates",
+  "template": "typo3-detect.yaml"
+ },
+ {
+  "name": "Umbrel",
+  "words": [
+   "<h1>umbrelOS</h1>",
+   "Umbrel doesn't work properly without JavaScript enabled"
+  ],
+  "source": "nuclei-templates",
+  "template": "umbrel-detect.yaml"
+ },
+ {
+  "name": "UniGUI Framework",
+  "words": [
+   "uni-xtheme-",
+   "ext-all.js",
+   "uniVars._extVer="
+  ],
+  "source": "nuclei-templates",
+  "template": "uni-gui-framework.yaml"
+ },
+ {
+  "name": "Uptrace",
+  "words": [
+   "/assets/vuetify-",
+   "/js/chunk-vendors."
+  ],
+  "source": "nuclei-templates",
+  "template": "uptrace-detect.yaml"
+ },
+ {
+  "name": "Utility Services Administration",
+  "words": [
+   ">Utility-Services"
+  ],
+  "source": "nuclei-templates",
+  "template": "utility-service-detect.yaml"
+ },
+ {
+  "name": "vBulletin",
+  "words": [
+   "Powered By vBulletin",
+   "content=\"vBulletin",
+   "id=\"vbulletin_css"
+  ],
+  "source": "nuclei-templates",
+  "template": "vbulletin-detect.yaml"
+ },
+ {
+  "name": "Vendure",
+  "words": [
+   "vendure-auth-token",
+   "\"data\""
+  ],
+  "source": "nuclei-templates",
+  "template": "vendure-detect.yaml"
+ },
+ {
+  "name": "Versa FlexVNF Server",
+  "words": [
+   "FlexVNF"
+  ],
+  "source": "nuclei-templates",
+  "template": "versa-flexvnf-server.yaml"
+ },
+ {
+  "name": "Versa Analytics Serverion",
+  "words": [
+   "Versa-Analytics-Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "versa/versa-analytics-server.yaml"
+ },
+ {
+  "name": "Vespa",
+  "words": [
+   "\"vespa\"",
+   "\"version\""
+  ],
+  "source": "nuclei-templates",
+  "template": "vespa-detect.yaml"
+ },
+ {
+  "name": "Virto Commerce",
+  "words": [
+   "/modules/$(VirtoCommerce.",
+   "VirtoCommerce Manager"
+  ],
+  "source": "nuclei-templates",
+  "template": "virto-commerce-detect.yaml"
+ },
+ {
+  "name": "VMwareion",
+  "words": [
+   "ha-folder-root",
+   "RetrieveServiceContentResponse",
+   "text/xml"
+  ],
+  "source": "nuclei-templates",
+  "template": "vmware/vmware-detect.yaml"
+ },
+ {
+  "name": "Volumio",
+  "words": [
+   "ng-app=\"volumio\""
+  ],
+  "source": "nuclei-templates",
+  "template": "volumio-detect.yaml"
+ },
+ {
+  "name": "Vouch Proxy",
+  "words": [
+   "vouch-failcount=",
+   "X-Vouch-Token="
+  ],
+  "source": "nuclei-templates",
+  "template": "vouch-proxy-detect.yaml"
+ },
+ {
+  "name": "WAFion",
+  "words": [
+   "safe3 Web Firewall",
+   "X-Safe-Firewall",
+   "safedog-flow",
+   "Squarespace",
+   "Firewall_action",
+   "yunsuologo",
+   "GoDaddy Security",
+   "seal.godaddy.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "waf-detect.yaml"
+ },
+ {
+  "name": "WatchYourLAN",
+  "words": [
+   "/fs/public/"
+  ],
+  "source": "nuclei-templates",
+  "template": "watchyourlan-detect.yaml"
+ },
+ {
+  "name": "Web FTPion",
+  "words": [
+   "Web-FTP",
+   "square login"
+  ],
+  "source": "nuclei-templates",
+  "template": "web-ftp-detect.yaml"
+ },
+ {
+  "name": "Web Suite",
+  "words": [
+   "www.bqe.com\">BQE Software Inc.</a>",
+   "Web Suite"
+  ],
+  "source": "nuclei-templates",
+  "template": "web-suite-detect.yaml"
+ },
+ {
+  "name": "webERP",
+  "words": [
+   "name=\"CompanyNameField\"",
+   "name=\"UserNameEntryField\""
+  ],
+  "source": "nuclei-templates",
+  "template": "weberp-detect.yaml"
+ },
+ {
+  "name": "Detect Weblogic",
+  "words": [
+   "From RFC 2068",
+   "Error 404--Not Found"
+  ],
+  "source": "nuclei-templates",
+  "template": "weblogic-detect.yaml"
+ },
+ {
+  "name": "WebSwing REST API Versionion",
+  "words": [
+   "webswing.org"
+  ],
+  "source": "nuclei-templates",
+  "template": "webswing-api-version-detect.yaml"
+ },
+ {
+  "name": "WebVirtCloud",
+  "words": [
+   "WebVirtCloud",
+   "/static/css/signin.css"
+  ],
+  "source": "nuclei-templates",
+  "template": "webvirtcloud-detect.yaml"
+ },
+ {
+  "name": "Weeblyion",
+  "words": [
+   "Powered by Weebly",
+   "weebly.com",
+   "X-Powered-By-Weebly"
+  ],
+  "source": "nuclei-templates",
+  "template": "weebly-detect.yaml"
+ },
+ {
+  "name": "Wekan",
+  "words": [
+   "/packages/wekan-"
+  ],
+  "source": "nuclei-templates",
+  "template": "wekan-detect.yaml"
+ },
+ {
+  "name": "Werkzeug debugger console",
+  "words": [
+   "<h1>Interactive Console</h1>"
+  ],
+  "source": "nuclei-templates",
+  "template": "werkzeug-debugger-detect.yaml"
+ },
+ {
+  "name": "WhoDB",
+  "words": [
+   "content=\"WhoDB is the next-generation database explorer\""
+  ],
+  "source": "nuclei-templates",
+  "template": "whodb-detect.yaml"
+ },
+ {
+  "name": "Windows Communication Foundation",
+  "words": [
+   "Endpoint not found.",
+   "class=\"heading1\">Service",
+   "This is a Windows&#169; Communication Foundation service."
+  ],
+  "source": "nuclei-templates",
+  "template": "windows-communication-foundation-detect.yaml"
+ },
+ {
+  "name": "Wing FTP Service",
+  "words": [
+   "Wing FTP Server"
+  ],
+  "source": "nuclei-templates",
+  "template": "wing-ftp-service-detect.yaml"
+ },
+ {
+  "name": "Windows Remote Managemention",
+  "words": [
+   "Www-Authenticate: NTLM",
+   "Www-Authenticate: Negotiate"
+  ],
+  "source": "nuclei-templates",
+  "template": "winrm-detect.yaml"
+ },
+ {
+  "name": "Winter CMS",
+  "words": [
+   "/themes/"
+  ],
+  "source": "nuclei-templates",
+  "template": "winter-cms-detect.yaml"
+ },
+ {
+  "name": "Wixion",
+  "words": [
+   "Powered by Wix",
+   "X-Wix-Request-Id",
+   "Wix Static Site",
+   "wixsite.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "wix-detect.yaml"
+ },
+ {
+  "name": "Wms-Server detect",
+  "words": [
+   "WMSServer/"
+  ],
+  "source": "nuclei-templates",
+  "template": "wms-server-detect.yaml"
+ },
+ {
+  "name": "WonderCMS",
+  "words": [
+   "Set-Cookie: wondercms_",
+   "Powered by WonderCMS",
+   "https://www.wondercms.com"
+  ],
+  "source": "nuclei-templates",
+  "template": "wondercms-detect.yaml"
+ },
+ {
+  "name": "Divi Form Builder",
+  "words": [
+   "wp-content/plugins/divi-form-builder"
+  ],
+  "source": "nuclei-templates",
+  "template": "wordpress/plugins/divi-form-builder-detect.yaml"
+ },
+ {
+  "name": "WordPress User Registration & Membership Pluginion",
+  "words": [
+   "User Registration"
+  ],
+  "source": "nuclei-templates",
+  "template": "wordpress/plugins/user-registration.yaml"
+ },
+ {
+  "name": "WordPress Bricks Builder Theme Version",
+  "words": [
+   "Bricks - Visual Website Builder"
+  ],
+  "source": "nuclei-templates",
+  "template": "wordpress/themes/wp-bricks-builder-theme.yaml"
+ },
+ {
+  "name": "Workerman Websocketion",
+  "words": [
+   "workerman/"
+  ],
+  "source": "nuclei-templates",
+  "template": "workerman-websocket-detect.yaml"
+ },
+ {
+  "name": "Writebook",
+  "words": [
+   "Set-Cookie: _writebook_session",
+   "Made with Writebook",
+   "Writebook</h1>"
+  ],
+  "source": "nuclei-templates",
+  "template": "writebook-detect.yaml"
+ },
+ {
+  "name": "WSO2 Products",
+  "words": [
+   "version.services.core.carbon.wso2.org"
+  ],
+  "source": "nuclei-templates",
+  "template": "wso2-products-detect.yaml"
+ },
+ {
+  "name": "Wuzhicmsed",
+  "words": [
+   "Powered by wuzhicms",
+   "五指CMS"
+  ],
+  "source": "nuclei-templates",
+  "template": "wuzhicms-detect.yaml"
+ },
+ {
+  "name": "Xalgorix",
+  "words": [
+   "Xalgorix"
+  ],
+  "source": "nuclei-templates",
+  "template": "xalgorix-detect.yaml"
+ },
+ {
+  "name": "Xerox Workcentre",
+  "words": [
+   "XEROX WORKCENTRE",
+   "/header.php?tab=status"
+  ],
+  "source": "nuclei-templates",
+  "template": "xerox-workcentre-detect.yaml"
+ },
+ {
+  "name": "Xinference",
+  "words": [
+   "\"object\":\"list\"",
+   "\"data\":"
+  ],
+  "source": "nuclei-templates",
+  "template": "xinference-detect.yaml"
+ },
+ {
+  "name": "Yaade",
+  "words": [
+   "rel=\"modulepreload\" href=\"./assets/vendor.",
+   "set-cookie: vertx-web.session="
+  ],
+  "source": "nuclei-templates",
+  "template": "yaade-detect.yaml"
+ },
+ {
+  "name": "YesWiki Panel",
+  "words": [
+   "yeswiki-search",
+   "yeswiki-base"
+  ],
+  "source": "nuclei-templates",
+  "template": "yeswiki-detect.yaml"
+ },
+ {
+  "name": "Ymhome-detect",
+  "words": [
+   "yimioa.apk",
+   "isSavePwd:"
+  ],
+  "source": "nuclei-templates",
+  "template": "ymhome-detect.yaml"
+ },
+ {
+  "name": "YOURLSion",
+  "words": [
+   "content=\"YOURLS",
+   "alt=\"YOURLS",
+   "/yourls-logo"
+  ],
+  "source": "nuclei-templates",
+  "template": "yourls-detect.yaml"
+ },
+ {
+  "name": "YugabyteDB",
+  "words": [
+   "href='/yb.css'",
+   "YugabyteDB Version"
+  ],
+  "source": "nuclei-templates",
+  "template": "yugabytedb-detect.yaml"
+ },
+ {
+  "name": "ZAP Rest API Server Running",
+  "words": [
+   "Welcome to the OWASP Zed Attack Proxy (ZAP)",
+   "Access-Control-Allow-Headers: ZAP-Header"
+  ],
+  "source": "nuclei-templates",
+  "template": "zap-api-detect.yaml"
+ },
+ {
+  "name": "Zenko CloudServer",
+  "words": [
+   "X-Scal-Request-Id:",
+   "\"code\":\"InvalidParameterValue\"",
+   "\"message\":\"An invalid or out-of-range value was supplied for the input parameter.\""
+  ],
+  "source": "nuclei-templates",
+  "template": "zenko-cloudserver-detect.yaml"
+ },
+ {
+  "name": "Zimbra",
+  "words": [
+   "Zimbra Collaboration Suite Web Client",
+   "application/x-javascript"
+  ],
+  "source": "nuclei-templates",
+  "template": "zimbra-detect.yaml"
+ },
+ {
+  "name": "ZK Framework",
+  "words": [
+   "ZK Framework",
+   "zk.wpd",
+   "zkau/web",
+   "zkau/zkau",
+   "zkau/web/js/zk/zk.wpd"
+  ],
+  "source": "nuclei-templates",
+  "template": "zk-framework-detect.yaml"
+ },
+ {
+  "name": "Zope Quick Start",
+  "words": [
+   "Zope/"
+  ],
+  "source": "nuclei-templates",
+  "template": "zope-detect.yaml"
+ }
+]

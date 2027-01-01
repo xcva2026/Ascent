@@ -1,0 +1,282 @@
+{
+ "generated_at": "2026-12-12T08:02:07+08:00",
+ "generator": "tools/fetch_kb.py",
+ "sources": {
+  "nuclei": {
+   "url": "https://codeload.github.com/projectdiscovery/nuclei-templates/tar.gz/refs/heads/main",
+   "file": "nuclei-templates.tar.gz",
+   "licence": "MIT",
+   "project": "projectdiscovery/nuclei-templates"
+  },
+  "wafw00f": {
+   "url": "https://codeload.github.com/EnableSecurity/wafw00f/tar.gz/refs/heads/master",
+   "file": "wafw00f.tar.gz",
+   "licence": "BSD-3-Clause",
+   "project": "EnableSecurity/wafw00f"
+  },
+  "payloads": {
+   "url": "https://codeload.github.com/swisskyrepo/PayloadsAllTheThings/tar.gz/refs/heads/master",
+   "file": "payloads.tar.gz",
+   "licence": "MIT",
+   "project": "swisskyrepo/PayloadsAllTheThings"
+  },
+  "kev": {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "file": "kev.json",
+   "licence": "public-domain",
+   "project": "CISA KEV"
+  },
+  "dirs-common": {
+   "url": "https://wordlists-cdn.assetnote.io/data/manual/raft-large-directories.txt",
+   "file": "assetnote-raft-large.txt",
+   "licence": "Apache-2.0",
+   "project": "assetnote/wordlists"
+  },
+  "dirs-large": {
+   "url": "https://wordlists-cdn.assetnote.io/data/automated/httparchive_directories_1m_2023_08_28.txt",
+   "file": "assetnote-1m.txt",
+   "licence": "Apache-2.0",
+   "project": "assetnote/wordlists"
+  },
+  "subdomains": {
+   "url": "https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt",
+   "file": "assetnote-dns.txt",
+   "licence": "Apache-2.0",
+   "project": "assetnote/wordlists"
+  }
+ },
+ "files": {
+  "cpe-index.json": {
+   "sha256": "361ae8263b106421c47598b424b57886ef39a2052215db3085a020abbcd19216",
+   "bytes": 464235,
+   "source": "nuclei",
+   "licence": "MIT"
+  },
+  "cve.json": {
+   "sha256": "76a67f64df89d2c16af2aaea3b96bf4ccc87a0bc92410506b6371751bb7b66cd",
+   "bytes": 1042880,
+   "source": "nuclei",
+   "licence": "MIT"
+  },
+  "dicts/dirs-common.txt": {
+   "sha256": "bd6458f5182f1de9ac9afc3e8e5acba8d694c4f2e4c2ad5f859a6968d40b749a",
+   "bytes": 604232,
+   "source": "dirs-common",
+   "licence": "Apache-2.0"
+  },
+  "dicts/dirs-large.txt": {
+   "sha256": "03afe4ee52338e2a3f89bbbf8d1d94006380b7fc013985dd35a6c92d4d5421ec",
+   "bytes": 5554516,
+   "source": "dirs-large",
+   "licence": "Apache-2.0"
+  },
+  "dicts/dirs-names.txt": {
+   "sha256": "f35e196cce479780f8c228100c2642f2e19d4ab61b00e6c491f098bcdfc61869",
+   "bytes": 223345,
+   "source": "dirs-large",
+   "licence": "Apache-2.0"
+  },
+  "dicts/jwt-secrets.txt": {
+   "sha256": "b12b50103c5ab5aa0c703f7808357efecc243fec3ce4806e40d9b004ed317d9e",
+   "bytes": 220,
+   "source": "dirs-common",
+   "licence": "Apache-2.0"
+  },
+  "dicts/params.txt": {
+   "sha256": "8ba6bde99e8cbeaf82536118e482deae0db96a8d938df27013aa9f6863fc1065",
+   "bytes": 553,
+   "source": "dirs-common",
+   "licence": "Apache-2.0"
+  },
+  "dicts/passwords.txt": {
+   "sha256": "eeb5042d39e2f011874d95cb76ce964db17680bc3ac93184f9be2b5ff393b8e6",
+   "bytes": 169,
+   "source": "dirs-common",
+   "licence": "Apache-2.0"
+  },
+  "dicts/subdomains.txt": {
+   "sha256": "3c0aeda204e96a54a6721029cc31f62751f8f3d821d202cf9b646ed42626b1cb",
+   "bytes": 859498,
+   "source": "subdomains",
+   "licence": "Apache-2.0"
+  },
+  "dicts/usernames.txt": {
+   "sha256": "aa7297d2f6aa0047e5fda9234239530ca842f8d6b45a650bd29eca34b995a0c7",
+   "bytes": 108,
+   "source": "dirs-large",
+   "licence": "Apache-2.0"
+  },
+  "errors.json": {
+   "sha256": "9919d0b3d62a75918a303d4144c25822bb8d925a9da3d7b0903ff87c5be7fb6f",
+   "bytes": 2453,
+   "source": "lowhunt",
+   "licence": "MIT"
+  },
+  "kev.json": {
+   "sha256": "b5073c94754a741ecffe4e1049db26b1b1b995ed45fbfa9fca6c06f432217404",
+   "bytes": 407679,
+   "source": "kev",
+   "licence": "public-domain"
+  },
+  "LICENSE-THIRD-PARTY.md": {
+   "sha256": "97cf2dddd9fa78cbed9f1720a400d10eef8ee4722913c40f975e262e907efd2e",
+   "bytes": 1935,
+   "source": "lowhunt",
+   "licence": "MIT"
+  },
+  "logins.json": {
+   "sha256": "025795a3898ec84ed2a2e1ccf8436ce1a7864e897fae997402e9665b21f39e52",
+   "bytes": 38775,
+   "source": "nuclei",
+   "licence": "MIT"
+  },
+  "payloads/cmdi.json": {
+   "sha256": "dc1d47f4290b78fb7f2cf2f5679d0a87fc4994dcdd7f55644dec687b036a6611",
+   "bytes": 6913,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/crlf.json": {
+   "sha256": "521ff610dff000fb2b01bf599e5b58f7e1370822be50569a1673c6a8f5ec0c54",
+   "bytes": 1192,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/deser.json": {
+   "sha256": "5a2d43b7cc0aa20fa25a63b30bffdcd8b7a009ccca13b16dfb6cf1cf460bccf1",
+   "bytes": 6148,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/hpp.json": {
+   "sha256": "8a2aed27d904ce0617af658d9f91bd854fdd11af4a1d824b13f353b8b0c2588b",
+   "bytes": 1981,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/jwt.json": {
+   "sha256": "4d1cee50dac2afb1759754e20bf301d3f59170367ed90d020b0027f61754a000",
+   "bytes": 5284,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/ldap.json": {
+   "sha256": "9401a121df8a67fd08ee76efeca218a8f0b13f0e253351a565f7129efe4259ad",
+   "bytes": 3345,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/lfi.json": {
+   "sha256": "08119e543fc58f7d7515f561bd3481898b34c73742b9e95f8c90ebfe1d8bab02",
+   "bytes": 7421,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/mass.json": {
+   "sha256": "6a64fff62a21cf4c96c3e7267ecf51d84e4ff0be1979f3f3e0aba8f94ac24349",
+   "bytes": 701,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/nosql.json": {
+   "sha256": "627df30b8c7a657a83b853ffee36f03f732055bdb2c00e3d1608a7ed0ce56dd7",
+   "bytes": 4884,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/redirect.json": {
+   "sha256": "8bf3d649dd6973729a45f335bfd4ed07d9d809d631f1a92727e32905f92bda36",
+   "bytes": 2843,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/sqli.json": {
+   "sha256": "5885b0492805da636651194954d3522e02e0e1d42de2e5d6fdad95d360ee261b",
+   "bytes": 65210,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/ssrf.json": {
+   "sha256": "9e703b53b8b628a9e8c1b4194802d3a891f22424a6d7f68e2d2d76831381ef34",
+   "bytes": 24099,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/ssti.json": {
+   "sha256": "e8a9ea1587f53c6c670cd212bc74e91cd3bfd11c9d66e2a0af7fa28a0de5e390",
+   "bytes": 39397,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/xpath.json": {
+   "sha256": "37b575c5010a030857c2df1b36ed78584bcd34c20c119364ab8d758420e03017",
+   "bytes": 2434,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/xss.json": {
+   "sha256": "99ba9406659c1e157f44559526ac984dd3f433453e45cb2bafdaa0384bac6025",
+   "bytes": 32983,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "payloads/xxe.json": {
+   "sha256": "c6ea9b6c321149424ffea7792983f06c6dc4e7e4ec019bd9df6fae9c07aee47d",
+   "bytes": 7708,
+   "source": "payloads",
+   "licence": "MIT"
+  },
+  "priority.json": {
+   "sha256": "b1408a4712b7ad940233f4a576ea66b14a5f78176b89349658d9689ddb37dd88",
+   "bytes": 224953,
+   "source": "kev",
+   "licence": "public-domain"
+  },
+  "takeover.json": {
+   "sha256": "c1db59b0c3b58e920b2745671d9f64351ed51e73050814781d0c368b92de40e3",
+   "bytes": 913,
+   "source": "lowhunt",
+   "licence": "MIT"
+  },
+  "tech.json": {
+   "sha256": "a1fa44af2abef12ca375d83019b877d51c894ef618488da54554b49011969248",
+   "bytes": 107600,
+   "source": "nuclei",
+   "licence": "MIT"
+  },
+  "waf.json": {
+   "sha256": "760eebb65355ec3c73c2b9b0e9e4c11bc0f935da0c514f0f4c8dfeadb4b0e1cb",
+   "bytes": 27842,
+   "source": "wafw00f",
+   "licence": "BSD-3-Clause"
+  }
+ },
+ "counts": {
+  "tech": 571,
+  "cve": 4715,
+  "cpe_products": 2165,
+  "kev": 1825,
+  "priority": 523,
+  "priority_tiers": {
+   "tier1_verified_with_cpe": 166,
+   "tier2_cpe_only": 198,
+   "tier3_no_cpe": 159
+  },
+  "logins": 238,
+  "waf": 117,
+  "payload_rows": 1241,
+  "payload_families": 16,
+  "dicts": {
+   "dirs-common": 62274,
+   "dirs-large": 200000,
+   "subdomains": 100000,
+   "dirs-names": 20000,
+   "params": 75,
+   "usernames": 13,
+   "passwords": 20,
+   "jwt-secrets": 24
+  },
+  "errors_dbms": 10,
+  "takeover": 27
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "lowhunt-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron shell around the local lowhunt console",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "license": "MIT"
+}
