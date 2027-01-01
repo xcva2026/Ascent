@@ -55,7 +55,7 @@ class SarifReporter(Reporter):
                 "tool": {
                     "driver": {
                         "name": "lowhunt",
-                        "informationUri": "https://github.com/lowhunt/lowhunt",
+                        "informationUri": "https://github.com/xcva2026/Ascent",
                         "version": result.version,
                         "rules": list(rules.values()),
                     },
