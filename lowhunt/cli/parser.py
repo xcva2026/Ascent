@@ -98,6 +98,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_rulehealth(sub)
     _add_desktop(sub)
     _add_ui(sub)
+    _add_mcp(sub)
     return parser
 
 
@@ -428,6 +429,22 @@ def _add_ui(sub) -> None:
                     help="do not open a browser tab")
     ui.add_argument("--lang", default="zh", choices=["en", "zh", "ja"],
                     help="check names and labels language")
+
+
+def _add_mcp(sub) -> None:
+    mcp = sub.add_parser("mcp",
+                         help="serve the scanner to AI agents (Model Context Protocol)")
+    mcp.add_argument("--allow-target", action="append", default=[], metavar="SPEC",
+                     help="target an agent may scan: host glob (*.staging.example.com) "
+                          "or CIDR (10.0.0.0/24); repeatable. Without it only "
+                          "loopback is allowed")
+    mcp.add_argument("--max-profile", default="standard",
+                     choices=["quick", "standard", "full"],
+                     help="highest profile an agent may request (default: standard)")
+    mcp.add_argument("--max-pages-cap", type=int, default=25, metavar="N",
+                     help="ceiling on the max_pages an agent may request (default: 25)")
+    mcp.add_argument("-o", "--output", default="reports", metavar="DIR",
+                     help="where agent scan reports are written")
 
 
 __all__ = ["DEFAULT_CONFIG_YAML", "build_parser"]

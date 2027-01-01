@@ -28,10 +28,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "h2>=4.0", "cryptography>=3.4"]
 # The TLS lab (tools/lab/run.py --tls) builds a throwaway self-signed
 # certificate, which needs cryptography; the scanner itself never does.
 lab = ["cryptography>=3.4"]
+# `lowhunt mcp` speaks the Model Context Protocol so AI agents can run scans.
+# The serve() import targets the v1 API (mcp.server.fastmcp.FastMCP); 2.x
+# renamed it to MCPServer, and the wider client ecosystem still speaks v1.
+mcp = ["mcp>=1.2,<2"]
 
 [project.scripts]
 lowhunt = "lowhunt.cli:main"

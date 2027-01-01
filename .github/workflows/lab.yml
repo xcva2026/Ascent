@@ -23,6 +23,7 @@ jobs:
         run: |
           lowhunt --version
           lowhunt list-checks > /dev/null
+          lowhunt mcp --help > /dev/null
       - name: static checks
         run: python tools/lint.py
       - name: every WSTG family must stay at 100%

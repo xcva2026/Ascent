@@ -606,6 +606,18 @@ def cmd_kb(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mcp(args: argparse.Namespace) -> int:
+    """Serve the scanner to AI agents over MCP (stdio)."""
+    from lowhunt import mcpserver
+
+    return mcpserver.serve(
+        allow_targets=list(getattr(args, "allow_target", None) or []),
+        max_profile=getattr(args, "max_profile", "standard"),
+        max_pages_cap=int(getattr(args, "max_pages_cap", 25)),
+        output_dir=getattr(args, "output", "reports"),
+    )
+
+
 def cmd_list_checks(args: argparse.Namespace) -> int:
     discover()
     print(describe_checks())

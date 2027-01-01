@@ -97,9 +97,21 @@ lowhunt history
 python -m lowhunt scan -u https://spa.example --render --profile quick
 python -m lowhunt ui --no-open --port 8808
 lowhunt desktop
+lowhunt mcp --allow-target '*.staging.example.com'
 ```
 
 带 `examples/` 路径的示例需要在仓库根目录下执行。
+
+## 给 AI agent
+
+`lowhunt mcp` 通过 Model Context Protocol 把扫描器交给 Claude Code、Cursor 这类 AI agent：agent 能列检查、解释检查、跑一次扫描并拿到结果摘要与报告路径。
+
+```bash
+pip install 'ascent-b3[mcp]'
+claude mcp add lowhunt -- lowhunt mcp --allow-target '*.staging.example.com'
+```
+
+两条硬栏杆在服务启动时定死，agent 自己改不了：**没有 `--allow-target` 时只许扫本机回环**（127.0.0.1 / localhost）；**`--max-profile`（默认 `standard`）封顶 agent 能跑的档位**。目标白名单之外的请求会被拒绝并说明原因。
 
 ## 配置
 

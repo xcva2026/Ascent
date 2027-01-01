@@ -112,6 +112,8 @@ lowhunt ask -r report.json -q "which finding should I fix first?"
 
 默认模型 `qwen2.5:7b`，可用 `--model` 换成本机已装的其他模型。没有 Ollama 时工具一切功能可用，只是没有 AI 摘要/裁决。
 
+此外 `lowhunt mcp` 把扫描器作为 MCP 工具交给 Claude Code 这类 AI agent：agent 能列检查、跑扫描、读结果摘要。两条硬栏杆（`--allow-target` 默认只许扫本机回环；`--max-profile` 默认封顶 `standard`）在启动时定死，agent 改不了。需要先装可选依赖：`pip install 'ascent-b3[mcp]'`。
+
 ## 7. 配置文件
 
 ```bash
