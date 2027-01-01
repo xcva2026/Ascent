@@ -7,8 +7,11 @@
 - **双层检查体系**——数百条手写检查叠在一个大型精选目录之上，从响应头、TLS 到 JWT 的常见暴露面都有人盯
 - **多格式报告**——一次扫描同时产出 JSON / SARIF / HTML / Markdown，中文标题可开
 - **大目标友好**——限速、并发、断点续跑（`--deadline` / `--resume`）都是一等公民，跑一半也能接着来
-- **回归可对比**——本地历史库加 `lowhunt diff`，两次扫描的差异一目了然
-- **AI 可选**——本机 Ollama 提供摘要与裁决，不装也不影响扫描
+- **回归可对比**——本地历史库加 `lowhunt diff`，两次扫描的差异一目了然；带过期时间的基线让 CI 只对新增问题报警
+- **合规视角**——把发现映射到 WSTG / CWE / OWASP，并给出修复建议覆盖率
+- **侵入性可控**——`passive / safe / intrusive / dangerous` 四级阶梯，生产环境与 AI agent 各有自己的天花板
+- **密码学清单**——`lowhunt cbom` 从一次真实 TLS 握手导出 CycloneDX CBOM，标出过时算法与短密钥
+- **AI 可选**——本机 Ollama 提供摘要与裁决，也支持通过 MCP 把扫描器交给 AI agent；不装也不影响扫描
 - **覆盖防腐**——仓库自带一条召回率门禁，每个检查族都必须全数命中，覆盖不会悄悄烂掉
 
 Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconfigurations, information disclosure and missing security controls: hundreds of handwritten checks backed by a large curated catalogue keep watch over the common exposure surface, from response headers to TLS to JWT, and every finding attaches replayable request/response evidence. A single scan produces reports in JSON, SARIF, HTML and Markdown, optional local AI triage (via Ollama) is there when you want it, and an in-repo recall gate requires every check family to stay at full recall, so coverage cannot rot silently.
@@ -111,7 +114,22 @@ pip install 'ascent-b3[mcp]'
 claude mcp add lowhunt -- lowhunt mcp --allow-target '*.staging.example.com'
 ```
 
-两条硬栏杆在服务启动时定死，agent 自己改不了：**没有 `--allow-target` 时只许扫本机回环**（127.0.0.1 / localhost）；**`--max-profile`（默认 `standard`）封顶 agent 能跑的档位**。目标白名单之外的请求会被拒绝并说明原因。
+四条硬栏杆在服务启动时定死，agent 自己改不了：**没有 `--allow-target` 时只许扫本机回环**（127.0.0.1 / localhost）；**`--max-profile`（默认 `standard`）**封顶档位；**`--max-safety-level`（默认 `safe`）**挡住侵入性检查；**`--max-pages-cap`** 限制抓取页数。目标白名单之外的请求会被拒绝并说明原因。
+
+## 合规、基线与安全边界
+
+```bash
+lowhunt compliance reports/lowhunt-....json     # WSTG / CWE / OWASP 汇总
+lowhunt scan -u https://site --compliance        # 扫描时顺带产出合规摘要
+lowhunt baseline create reports/....json -o baseline.json --ttl-days 30
+lowhunt scan -u https://site --baseline baseline.json
+lowhunt baseline check reports/....json --baseline baseline.json --fail-on-new medium
+lowhunt safety                                   # 侵入性四级阶梯与检查分布
+lowhunt scan -u https://site --safety-level passive
+lowhunt cbom https://site                        # CycloneDX CBOM
+```
+
+基线里的每条忽略规则都有过期时间；过期后不再抑制，并明确提示复核。
 
 ## 配置
 

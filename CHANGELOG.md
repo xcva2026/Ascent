@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `lowhunt compliance`: map a report (or a live scan with `--compliance`) to
+  WSTG / CWE / OWASP chapters with remediation coverage.
+- `lowhunt baseline`: expiring ignore rules (`create` / `check` / `list`, plus
+  `scan --baseline`) so CI fails only on new findings and accepted risks cannot
+  become permanent blind spots.
+- Safety ladder: `--safety-level passive|safe|intrusive|dangerous`, `lowhunt
+  safety`, and an `--max-safety-level` rail on the MCP server (default `safe`).
+- `lowhunt cbom`: live TLS handshake to a CycloneDX 1.6 cryptographic bill of
+  materials, flagging deprecated protocols, weak ciphers and short keys.
 - `lowhunt mcp`: serve the scanner to AI agents over the Model Context Protocol
   (stdio). Three tools (list checks, explain a check, run one scan); two rails
   set once at startup and not per call: `--allow-target` (default: loopback only)

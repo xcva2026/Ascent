@@ -112,7 +112,22 @@ lowhunt ask -r report.json -q "which finding should I fix first?"
 
 默认模型 `qwen2.5:7b`，可用 `--model` 换成本机已装的其他模型。没有 Ollama 时工具一切功能可用，只是没有 AI 摘要/裁决。
 
-此外 `lowhunt mcp` 把扫描器作为 MCP 工具交给 Claude Code 这类 AI agent：agent 能列检查、跑扫描、读结果摘要。两条硬栏杆（`--allow-target` 默认只许扫本机回环；`--max-profile` 默认封顶 `standard`）在启动时定死，agent 改不了。需要先装可选依赖：`pip install 'ascent-b3[mcp]'`。
+此外 `lowhunt mcp` 把扫描器作为 MCP 工具交给 Claude Code 这类 AI agent：agent 能列检查、解释检查、跑扫描、读摘要与合规视图。四条硬栏杆（`--allow-target` 默认只许扫本机回环；`--max-profile` 默认封顶 `standard`；`--max-safety-level` 默认 `safe`；`--max-pages-cap` 限制页数）在启动时定死，agent 改不了。需要先装可选依赖：`pip install 'ascent-b3[mcp]'`。
+
+## 6.1 合规、基线与侵入性边界
+
+```bash
+lowhunt compliance reports/lowhunt-....json     # 按 WSTG / CWE / OWASP 汇总
+lowhunt scan -u https://site --compliance        # 扫描时顺带写合规摘要
+lowhunt baseline create reports/....json -o baseline.json --ttl-days 30
+lowhunt scan -u https://site --baseline baseline.json
+lowhunt baseline check reports/....json --baseline baseline.json --fail-on-new medium
+lowhunt safety                                   # 看四级阶梯与各类检查数量
+lowhunt scan -u https://site --safety-level passive
+lowhunt cbom https://site                        # 导出 CycloneDX CBOM
+```
+
+基线规则默认 30 天过期，过期后不会再抑制对应发现，并提示复核。对生产目标建议 `--safety-level passive` 或 `safe`，把会写状态、发攻击载荷的检查挡在门外。
 
 ## 7. 配置文件
 

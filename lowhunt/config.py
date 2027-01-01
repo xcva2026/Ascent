@@ -133,6 +133,10 @@ class ScanConfig:
     tags: list[str] = field(default_factory=list)
     #: enables state-changing verbs (PUT/DELETE) in the method probe
     aggressive: bool = False
+    #: intrusiveness ceiling: passive | safe | intrusive | dangerous.
+    #: Default dangerous keeps existing CLI behaviour; lower it for production
+    #: or let the MCP server cap it for AI agents.
+    safety_level: str = "dangerous"
     #: concurrency follows observed backpressure. On by default in the shrink-only
     #: direction: a target that starts answering 429/503 must be given less
     #: parallelism, and that can only make a scan quieter. Growth beyond the
@@ -306,6 +310,12 @@ class ScanConfig:
         for fmt in self.formats:
             if fmt not in SUPPORTED_FORMATS:
                 problems.append(f"unknown output format: {fmt!r}")
+        from lowhunt.safety import SafetyLevel
+
+        try:
+            SafetyLevel.parse(self.safety_level)
+        except ValueError as exc:
+            problems.append(str(exc))
         problems.extend(auth_problems(self.auth))
         return problems
 

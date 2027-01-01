@@ -41,6 +41,10 @@ from lowhunt.cli.commands import (
     cmd_list_checks,
     cmd_scan,
     cmd_mcp,
+    cmd_compliance,
+    cmd_baseline,
+    cmd_safety,
+    cmd_cbom,
     cmd_ui,
 )
 from lowhunt.cli.parser import DEFAULT_CONFIG_YAML, build_parser
@@ -79,6 +83,10 @@ from lowhunt.utils import setup_logging
 _HANDLERS = {
     "scan": cmd_scan,
     "mcp": cmd_mcp,
+    "compliance": cmd_compliance,
+    "baseline": cmd_baseline,
+    "safety": cmd_safety,
+    "cbom": cmd_cbom,
     "list-checks": cmd_list_checks,
     "formats": cmd_formats,
     "kb": cmd_kb,

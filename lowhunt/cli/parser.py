@@ -99,6 +99,10 @@ def build_parser() -> argparse.ArgumentParser:
     _add_desktop(sub)
     _add_ui(sub)
     _add_mcp(sub)
+    _add_compliance(sub)
+    _add_baseline(sub)
+    _add_safety(sub)
+    _add_cbom(sub)
     return parser
 
 
@@ -166,6 +170,10 @@ def _add_scan(sub, parser: argparse.ArgumentParser) -> None:
                       help="only run checks carrying one of these tags")
     scan.add_argument("--aggressive", action="store_true",
                       help="allow state-changing probes (PUT/DELETE)")
+    scan.add_argument("--safety-level", default=None,
+                      choices=["passive", "safe", "intrusive", "dangerous"],
+                      help="cap how intrusive checks may be (default: dangerous; "
+                           "use passive/safe on production)")
     scan.add_argument("--timing", action="store_true",
                       help="time-based blind injection probes (slow: each waits out "
                            "a deliberate delay)")
@@ -199,6 +207,11 @@ def _add_scan(sub, parser: argparse.ArgumentParser) -> None:
                       help="how many browsers at once, process-wide (default: 2)")
     scan.add_argument("--bundle", action="store_true",
                       help="also pack reports + evidence into one zip for hand-over")
+    scan.add_argument("--compliance", action="store_true",
+                      help="also write a WSTG / CWE / OWASP compliance summary sidecar")
+    scan.add_argument("--baseline", default=None, metavar="FILE",
+                      help="suppress findings already listed in an expiring baseline "
+                           "(expired rules stop suppressing and are reported)")
     scan.add_argument("-H", "--header", action="append", default=[], metavar="K:V",
                       help="extra request header (repeatable)")
     scan.add_argument("--cookie", action="append", default=[], metavar="K=V",
@@ -441,10 +454,64 @@ def _add_mcp(sub) -> None:
     mcp.add_argument("--max-profile", default="standard",
                      choices=["quick", "standard", "full"],
                      help="highest profile an agent may request (default: standard)")
+    mcp.add_argument("--max-safety-level", default="safe",
+                     choices=["passive", "safe", "intrusive", "dangerous"],
+                     help="ceiling on check intrusiveness for agents "
+                          "(default: safe; dangerous needs an explicit pass)")
     mcp.add_argument("--max-pages-cap", type=int, default=25, metavar="N",
                      help="ceiling on the max_pages an agent may request (default: 25)")
     mcp.add_argument("-o", "--output", default="reports", metavar="DIR",
                      help="where agent scan reports are written")
+
+
+def _add_compliance(sub) -> None:
+    comp = sub.add_parser("compliance",
+                          help="map a JSON report to WSTG / CWE / OWASP")
+    comp.add_argument("report", metavar="REPORT.json",
+                      help="a JSON report produced by 'lowhunt scan'")
+    comp.add_argument("--format", default="markdown", choices=["markdown", "json"],
+                      help="output format (default: markdown)")
+    comp.add_argument("-o", "--output", default=None, metavar="FILE",
+                      help="write to this file instead of stdout")
+
+
+def _add_baseline(sub) -> None:
+    base = sub.add_parser("baseline", help="manage expiring ignore rules")
+    actions = base.add_subparsers(dest="baseline_action", required=True)
+    create = actions.add_parser("create", help="freeze a report's findings as rules")
+    create.add_argument("report", metavar="REPORT.json")
+    create.add_argument("-o", "--output", required=True, metavar="BASELINE.json")
+    create.add_argument("--ttl-days", type=int, default=30,
+                        help="rules expire after N days (0 = never; default: 30)")
+    create.add_argument("--reason", default="accepted risk",
+                        help="why these findings are accepted")
+    check = actions.add_parser("check", help="compare a report against a baseline")
+    check.add_argument("report", metavar="REPORT.json")
+    check.add_argument("--baseline", required=True, metavar="BASELINE.json")
+    check.add_argument("--fail-on-new", default="none",
+                       choices=["none", "info", "low", "medium", "high", "critical"],
+                       help="exit 1 when a new active finding reaches this severity")
+    check.add_argument("--format", default="console", choices=["console", "json", "markdown"])
+    listing = actions.add_parser("list", help="show the rules in a baseline")
+    listing.add_argument("baseline", metavar="BASELINE.json")
+    listing.add_argument("--format", default="markdown", choices=["markdown", "json"])
+
+
+def _add_safety(sub) -> None:
+    safe = sub.add_parser("safety",
+                          help="show the intrusiveness ladder and check counts")
+    safe.add_argument("--format", default="markdown", choices=["markdown", "json"])
+
+
+def _add_cbom(sub) -> None:
+    cbom = sub.add_parser("cbom",
+                          help="emit a CycloneDX CBOM from a live TLS handshake")
+    cbom.add_argument("target", metavar="HOST[:PORT]|URL",
+                      help="TLS service to inspect")
+    cbom.add_argument("--format", default="json", choices=["json", "markdown"])
+    cbom.add_argument("--timeout", type=float, default=8.0)
+    cbom.add_argument("-o", "--output", default=None, metavar="FILE",
+                      help="write to this file instead of stdout")
 
 
 __all__ = ["DEFAULT_CONFIG_YAML", "build_parser"]

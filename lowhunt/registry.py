@@ -179,6 +179,13 @@ def select(
         if meta.aggressive and not config.aggressive:
             LOG.debug("skipping aggressive check %s (use --aggressive)", meta.id)
             continue
+        from lowhunt.safety import SafetyLevel, classify_check
+
+        ceiling = SafetyLevel.parse(getattr(config, "safety_level", "dangerous"))
+        level = classify_check(meta)
+        if level > ceiling:
+            LOG.debug("skipping check %s (safety %s > %s)", meta.id, level.label, ceiling.label)
+            continue
         try:
             out.append(cls())
         except Exception as exc:  # pragma: no cover - defensive

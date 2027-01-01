@@ -35,6 +35,7 @@ from urllib.parse import urlsplit
 
 from lowhunt.config import ScanConfig
 from lowhunt.registry import discover, select
+from lowhunt.safety import SafetyLevel
 from lowhunt.utils import slugify
 
 #: Hosts that cannot belong to anybody else: scanning them cannot annoy a
@@ -67,6 +68,7 @@ class Rails:
     globs: tuple[str, ...]
     max_profile: str
     max_pages: int
+    max_safety: SafetyLevel
     output_dir: str
 
     def host_allowed(self, host: str) -> bool:
@@ -102,6 +104,7 @@ def parse_rails(
     max_profile: str = "standard",
     max_pages_cap: int = 25,
     output_dir: str = "reports",
+    max_safety_level: str = "safe",
 ) -> Rails:
     """Turn CLI strings into a Rails; a bad entry is a usage error, not a warning."""
     if max_profile not in PROFILE_RANK:
@@ -109,6 +112,10 @@ def parse_rails(
             "unknown --max-profile %r (choose from %s)"
             % (max_profile, ", ".join(PROFILE_RANK))
         )
+    try:
+        max_safety = SafetyLevel.parse(max_safety_level)
+    except ValueError as exc:
+        raise ValueError(f"bad --max-safety-level: {exc}") from exc
     networks: list[ipaddress.ip_network] = []
     globs: list[str] = []
     for raw in allow_targets or []:
@@ -129,6 +136,7 @@ def parse_rails(
         globs=tuple(globs),
         max_profile=max_profile,
         max_pages=int(max_pages_cap),
+        max_safety=max_safety,
         output_dir=output_dir,
     )
 
@@ -165,10 +173,13 @@ def serve(
     max_profile: str = "standard",
     max_pages_cap: int = 25,
     output_dir: str = "reports",
+    max_safety_level: str = "safe",
 ) -> int:
     """Build the FastMCP app with the rails baked in, then serve stdio."""
     try:
-        rails = parse_rails(allow_targets, max_profile, max_pages_cap, output_dir)
+        rails = parse_rails(
+            allow_targets, max_profile, max_pages_cap, output_dir, max_safety_level
+        )
     except ValueError as exc:
         print(f"error: {exc}")
         return 2
@@ -230,6 +241,8 @@ def serve(
         profile: str = "quick",
         max_pages: int = 15,
         checks: list[str] | None = None,
+        compliance: bool = False,
+        cbom: bool = False,
     ) -> dict:
         """Scan one http(s) target and return a finding summary + report paths."""
         from lowhunt.engine import ScanEngine
@@ -266,6 +279,7 @@ def serve(
                     "max_pages": rails.cap_pages(max_pages),
                     "formats": ["json"],
                     "output_dir": rails.output_dir,
+                    "safety_level": rails.max_safety.label,
                 },
             ),
             rails,
@@ -315,7 +329,7 @@ def serve(
                 key=lambda f: -getattr(f.severity, "rank", 0),
             )[:10]
         ]
-        return {
+        payload = {
             "target": result.target.url,
             "profile": profile,
             "findings_total": len(result.findings),
@@ -324,6 +338,24 @@ def serve(
             "reports": written,
             "note": "full evidence lives in the JSON report",
         }
+        if compliance:
+            from lowhunt.compliance import compliance_summary
+
+            payload["compliance"] = compliance_summary(
+                result.findings, checks_run=[c.id for c in selected]
+            )
+        if cbom and parts.scheme == "https":
+            from lowhunt import cbom as cbom_mod
+
+            try:
+                document = await cbom_mod.collect_async(url.strip())
+                payload["cbom"] = {
+                    "components": len(document.get("components", [])),
+                    "posture": document.get("posture", {}),
+                }
+            except Exception as exc:  # noqa: BLE001
+                payload["cbom"] = {"error": f"{type(exc).__name__}: {exc}"}
+        return payload
 
     mcp.run(transport="stdio")
     return 0

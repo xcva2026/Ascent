@@ -206,6 +206,7 @@ def _apply_overrides(config: ScanConfig, args: argparse.Namespace) -> ScanConfig
         # shrinking under backpressure is the default and needs no flag.
         "autoscale_growth": getattr(args, "autoscale", None),
         "profile": getattr(args, "profile", None),
+        "safety_level": getattr(args, "safety_level", None),
         "transport": getattr(args, "transport", None),
         "output_dir": args.output,
         "concurrency": args.concurrency,
@@ -309,6 +310,7 @@ async def _run_sequential(config: ScanConfig, checks, args: argparse.Namespace) 
             if progress:
                 progress.stop()
 
+        _apply_baseline(result, args)
         results.append(result)
         exit_code = max(exit_code, _publish(result, config, console, args, write_console))
         if _nothing_fetched(result):
@@ -352,6 +354,7 @@ async def _run_batch(
                     state["exit"] = 2
                 return
         async with output_lock:
+            _apply_baseline(result, args)
             results.append(result)
             if write_console:
                 console.print_result(result)
@@ -367,6 +370,27 @@ async def _run_batch(
     if not args.quiet:
         _print_batch_summary(results)
     return state["exit"]
+
+
+def _apply_baseline(result: ScanResult, args: argparse.Namespace) -> None:
+    """Suppress known findings; expired rules resurface and are announced."""
+    path = getattr(args, "baseline", None)
+    if not path:
+        return
+    from lowhunt import baseline as baseline_mod
+
+    try:
+        base = baseline_mod.Baseline.load(path)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: baseline {path}: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    expired, suppressed = baseline_mod.apply_to_result(result, base)
+    if not getattr(args, "quiet", False):
+        if suppressed:
+            print(f"baseline: suppressed {suppressed} known finding(s)", file=sys.stderr)
+        for rule in expired:
+            print(f"baseline: rule {rule.fingerprint} expired "
+                  f"({rule.expires_at}); finding is active again", file=sys.stderr)
 
 
 def _publish(
@@ -422,6 +446,21 @@ def _publish(
     if written and not args.quiet:
         for path in written:
             print(f"report: {path}", file=sys.stderr)
+    if getattr(args, "compliance", False):
+        from lowhunt import compliance
+
+        summary = compliance.compliance_summary(
+            result.findings, checks_run=[f.check_id for f in result.findings]
+        )
+        sidecar = os.path.join(config.output_dir, f"{stem}.compliance.json")
+        try:
+            with open(sidecar, "w", encoding="utf-8") as fh:
+                json.dump(summary, fh, indent=2, ensure_ascii=False)
+        except OSError as exc:
+            print(f"warning: could not write compliance summary: {exc}", file=sys.stderr)
+        else:
+            if not args.quiet:
+                print(f"compliance: {sidecar}", file=sys.stderr)
     return 0
 
 
@@ -615,6 +654,7 @@ def cmd_mcp(args: argparse.Namespace) -> int:
         max_profile=getattr(args, "max_profile", "standard"),
         max_pages_cap=int(getattr(args, "max_pages_cap", 25)),
         output_dir=getattr(args, "output", "reports"),
+        max_safety_level=getattr(args, "max_safety_level", "safe"),
     )
 
 
@@ -1168,6 +1208,126 @@ def cmd_ports(args: argparse.Namespace) -> int:
             print("       " + probe.banner.replace("\n", " ")[:100])
     print("%d open of %d probed" % (len(found), len(wanted)))
     return 0
+
+
+def cmd_compliance(args: argparse.Namespace) -> int:
+    from lowhunt import compliance
+
+    try:
+        data = compliance.load_report(args.report)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    findings = compliance.findings_from_report(data)
+    checks_run = [f.check_id for f in findings]
+    summary = compliance.compliance_summary(findings, checks_run=checks_run)
+    text = (json.dumps(summary, indent=2, ensure_ascii=False)
+            if args.format == "json" else compliance.render_markdown(summary))
+    if args.output:
+        try:
+            with open(args.output, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        except OSError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(f"compliance written to {args.output}", file=sys.stderr)
+    else:
+        print(text)
+    return 0
+
+
+def cmd_cbom(args: argparse.Namespace) -> int:
+    from lowhunt import cbom
+
+    try:
+        doc = cbom.collect(args.target, timeout=args.timeout)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    text = (json.dumps(doc, indent=2, ensure_ascii=False)
+            if args.format == "json" else cbom.render_markdown(doc))
+    if args.output:
+        try:
+            with open(args.output, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        except OSError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(f"cbom written to {args.output}", file=sys.stderr)
+    else:
+        print(text)
+    return 0
+
+
+def cmd_safety(args: argparse.Namespace) -> int:
+    from lowhunt import safety
+    from lowhunt.registry import discover
+
+    counts = safety.distribution(discover())
+    if args.format == "json":
+        print(json.dumps(counts, indent=2))
+    else:
+        print(safety.render_report(discover()))
+    return 0
+
+
+def cmd_baseline(args: argparse.Namespace) -> int:
+    from lowhunt import baseline as baseline_mod
+    from lowhunt.compliance import findings_from_report, load_report
+
+    action = args.baseline_action
+    try:
+        if action == "create":
+            base = baseline_mod.create_from_report(
+                args.report, args.output, ttl_days=args.ttl_days, reason=args.reason
+            )
+            print(f"baseline: {len(base.rules)} rule(s) written to {args.output}"
+                  f"{' (expire in %d days)' % args.ttl_days if args.ttl_days > 0 else ''}")
+            return 0
+        if action == "list":
+            base = baseline_mod.Baseline.load(args.baseline)
+            if args.format == "json":
+                print(json.dumps(base.as_dict(), indent=2, ensure_ascii=False))
+            else:
+                print(baseline_mod.render_markdown(base))
+            return 0
+        if action == "check":
+            data = load_report(args.report)
+            base = baseline_mod.Baseline.load(args.baseline)
+            findings = findings_from_report(data)
+            active, suppressed, expired = baseline_mod.partition(findings, base)
+            payload = {
+                "active": len(active),
+                "suppressed": len(suppressed),
+                "expired_rules": [r.fingerprint for r in expired],
+                "active_findings": [f.as_dict(include_evidence=False) for f in active],
+            }
+            if args.format == "json":
+                print(json.dumps(payload, indent=2, ensure_ascii=False))
+            elif args.format == "markdown":
+                lines = [
+                    "# Baseline check",
+                    "",
+                    f"Active: **{len(active)}** · Suppressed: **{len(suppressed)}** · "
+                    f"Expired rules: **{len(expired)}**",
+                ]
+                for f in active:
+                    lines.append(f"- `{f.fingerprint}` {f.check_id} [{f.severity.name.lower()}] {f.url}")
+                print("\n".join(lines))
+            else:
+                print(f"active: {len(active)} · suppressed: {len(suppressed)} · "
+                      f"expired rules: {len(expired)}")
+                for rule in expired:
+                    print(f"  expired: {rule.fingerprint} ({rule.expires_at})")
+                for f in active:
+                    print(f"  new/active: {f.check_id} [{f.severity.name.lower()}] {f.url}")
+            threshold = (Severity.parse(args.fail_on_new)
+                         if args.fail_on_new != "none" else None)
+            return 1 if baseline_mod.exceeds(threshold, active) else 0
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 2
 
 
 def cmd_diff(args: argparse.Namespace) -> int:

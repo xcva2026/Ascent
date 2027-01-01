@@ -24,6 +24,10 @@ jobs:
           lowhunt --version
           lowhunt list-checks > /dev/null
           lowhunt mcp --help > /dev/null
+          lowhunt compliance --help > /dev/null
+          lowhunt baseline --help > /dev/null
+          lowhunt safety --format json > /dev/null
+          lowhunt cbom --help > /dev/null
       - name: static checks
         run: python tools/lint.py
       - name: every WSTG family must stay at 100%
