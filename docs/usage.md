@@ -1,10 +1,142 @@
-# 用法
+# 使用指南
 
-来源：README「快速开始」「检查分档」「控制台」。
+第一次拿到这个工具？照这篇走，五分钟出第一份报告。
 
-## 待迁移内容
+所有示例命令都已随仓库验证过；看不懂的概念先用默认值，别改。
 
-- `scan` / `ui` / `diff` / `triage` / `list-checks` / `explain` 六个子命令
-- `--profile quick|standard|full`（180 / 411 / 8,363）
-- 报告七种格式与 `--no-evidence`
-- 控制台五页与 token
+## 0. 准备
+
+- Python **3.10+**（Windows 安装时勾选 *Add python.exe to PATH*）。
+- 安装（二选一）：
+
+  ```bash
+  pip install git+https://github.com/xcva2026/Ascent   # 远程装
+  # 或
+  git clone https://github.com/xcva2026/Ascent && cd Ascent && pip install -e .
+  ```
+
+- 验证安装：
+
+  ```bash
+  lowhunt --version
+  ```
+
+  报缺依赖时补一句 `pip install httpx rich PyYAML` 即可。
+
+## 1. 第一次跑：先打自带的演示靶场
+
+仓库自带一个只监听本机的漏洞演示站，**不碰任何真实目标**。开两个终端：
+
+```bash
+# 终端 A（在仓库根目录）
+python examples/vulnerable_site.py --port 8900
+
+# 终端 B
+python -m lowhunt scan -u http://127.0.0.1:8900 --profile quick -o reports/demo
+```
+
+十几秒后终端 B 打印结果，`reports/demo/` 里落好 JSON / SARIF / Markdown / HTML 四份报告。
+
+中文交互版一键脚本（起靶场 → 扫描 → 出报告，全程问答式）也可以直接用：
+
+```bash
+python 扫描.py
+```
+
+## 2. 怎么看报告
+
+- **控制台输出**：扫描结束直接读，每条结论带复现用的请求/响应证据。
+- **JSON / SARIF / Markdown**：纯文件，编辑器或 CI 里直接用。
+- **HTML / 交互界面**：双击 `index.html` 白屏是浏览器安全限制，不是坏了；改用本地界面看：
+
+  ```bash
+  python -m lowhunt ui        # 仓库内；安装后可直接 lowhunt ui
+  ```
+
+## 3. 扫真实目标（必须是你有授权的）
+
+```bash
+lowhunt scan -u https://target --profile quick -o reports/site
+```
+
+常用的收紧手段：
+
+```bash
+--format sarif,json --min-severity low --fail-on medium   # CI 友好：中危以上退出非零
+-f targets.txt --concurrency 8 --rate 20                  # 批量目标 + 限速
+--max-pages 14 --max-depth 3                              # 限制抓取范围
+--tags cors,headers                                       # 只跑某类检查
+--check LH-FIL-001                                        # 只跑某一个检查
+--lang zh                                                 # 报告标题/标签用中文
+--deadline 30m                                            # 定时停，配合 --resume 续跑
+```
+
+每条结论都自带证据；要把证据单独打包给别人看：
+
+```bash
+lowhunt pack -r reports/site/report.json -o evidence/
+```
+
+## 4. 档位怎么选
+
+| 档位 | 范围 | 适合 |
+|---|---|---|
+| `quick` | 手写检查 | 第一次试跑、快速复查 |
+| `standard` | 手写检查 + 带数据信号的模板 | 日常扫描 |
+| `full`（默认） | 全部已注册检查 | 完整评估，**耗时明显更长** |
+
+原则：先 `quick` 看地形，再决定要不要上 `full`。`full` 挂一晚上是正常的，配 `--deadline` 更稳。
+
+## 5. 报告之后
+
+```bash
+lowhunt explain LH-COR-001                                  # 某个检查是什么、怎么判
+lowhunt diff reports/old.json reports/new.json --fail-on-new medium   # 两次扫描对比
+lowhunt list-checks                                          # 全部检查清单
+lowhunt formats                                              # 全部输出格式
+lowhunt cve --tech tomcat/7.0                                # 已知 CVE 对号
+lowhunt footprint -r report.json                             # 目标技术栈画像
+lowhunt history                                              # 历史扫描（本地库）
+```
+
+更多外围能力（子域、端口、服务识别、截图、APK、证据复核、AI 摘要）见 README「更多命令」一节。
+
+## 6. 本地 AI（可选，不装不影响扫描）
+
+摘要/裁决走本机 [Ollama](https://ollama.com)：
+
+```bash
+lowhunt triage -r report.json          # AI 复核报告，默认模型 llama3.1
+lowhunt ask -r report.json -q "which finding should I fix first?"
+```
+
+默认模型 `qwen2.5:7b`，可用 `--model` 换成本机已装的其他模型。没有 Ollama 时工具一切功能可用，只是没有 AI 摘要/裁决。
+
+## 7. 配置文件
+
+```bash
+lowhunt init-config > lowhunt.yaml
+```
+
+同目录下的 `lowhunt.yaml` 扫描时自动读取，不写配置也能跑。可改并发、限速、抓取范围、检查过滤、输出格式等。
+
+> **Windows PowerShell 坑**：`>` 重定向默认写出 UTF-16，会报编码错误。请用
+> `lowhunt init-config | Out-File -Encoding utf8 lowhunt.yaml`，确保文件是 UTF-8。
+
+## 8. 常见问题
+
+| 现象 | 处理 |
+|---|---|
+| 控制台/HTML 打开白屏 | 别双击文件，跑 `python -m lowhunt ui` 起本地界面 |
+| 扫描很久没结果 | 用 `--profile quick`；全量检查很多，慢站会更久 |
+| 报告里没有中文 | 加 `--lang zh`（默认英文） |
+| `lowhunt` 命令不存在 | 没装成功：`pip install .` 后重开终端 |
+| 缺依赖报错 | `pip install httpx rich PyYAML` |
+| 配置文件编码报错 | 见第 7 节 PowerShell 坑 |
+
+## 9. 边界与许可
+
+- **只对你有授权的目标使用**；`exploit` 类动作默认 dry-run，需要显式 `own_target` 才发送。
+- 这是面向批量交付的暴露面扫描器：不做 RCE 利用，不覆盖业务逻辑与深度越权。
+- `--transport go` 的 Go 侧车需要自行编译，源码包不含预编译文件。
+- 许可：MIT，见 `LICENSE`。

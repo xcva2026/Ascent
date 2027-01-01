@@ -6,6 +6,8 @@ Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconf
 
 命令行入口为 `lowhunt`。
 
+**第一次用？** 照 [docs/usage.md](docs/usage.md) 的使用指南走一遍，五分钟出第一份报告。
+
 ## 安装
 
 需要 Python 3.10+。
