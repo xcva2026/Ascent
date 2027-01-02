@@ -70,6 +70,11 @@ HOME = """<html><body><h1>configuration lab</h1>
 <li><a href="/te-cl">proxy</a></li>
 <li><a href="/cache-login">portal</a></li>
 <li><a href="/swagger-blocked">api</a></li>
+<li><a href="/oauth/authorize?response_type=token&client_id=web&redirect_uri=/cb&state=1">implicit</a></li>
+<li><a href="/oauth/authorize?response_type=code&client_id=web&redirect_uri=/cb&state=1">code</a></li>
+<li><a href="/uploads/">uploads</a></li>
+<li><a href="/csp-nonce-a">nonce a</a></li>
+<li><a href="/csp-nonce-b">nonce b</a></li>
 </ul></body></html>"""
 
 STATEMENT = """<html><body><h1>invoice 2026-114</h1>
@@ -398,6 +403,38 @@ DEFECTS: tuple[Defect, ...] = (
         summary="Set-Cookie on a publicly cacheable response",
         milestone="seeded",
     ),
+    Defect(
+        id="LAB-CONF-039",
+        family="WSTG-CONF",
+        path="/oauth/authorize?response_type=token",
+        expects=("LH-OAU-003",),
+        summary="OAuth implicit flow returns tokens in the browser URL",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CONF-040",
+        family="WSTG-CONF",
+        path="/oauth/authorize?response_type=code",
+        expects=("LH-OAU-004",),
+        summary="OAuth authorization code request without PKCE",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CONF-041",
+        family="WSTG-CONF",
+        path="/uploads/",
+        expects=("LH-EXPO-001",),
+        summary="directory listing exposes files by name",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CONF-042",
+        family="WSTG-CONF",
+        path="/csp-nonce-b",
+        expects=("LH-HDR-025",),
+        summary="the same CSP nonce is reused on two different responses",
+        milestone="seeded",
+    ),
 )
 
 ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
@@ -576,6 +613,29 @@ ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
         BASE + (("Transfer-Encoding", "identity"),),
     ),
     "/swagger-blocked": (200, "<html><body>api</body></html>", BASE),
+    "/oauth/authorize": (200, "<html><body>authorization endpoint</body></html>", BASE),
+    "/uploads/": (
+        200,
+        ("<html><head><title>Index of /uploads/</title></head><body>"
+         "<h1>Index of /uploads/</h1>"
+         '<a href="backup.zip">backup.zip</a> <a href="notes.txt">notes.txt</a>'
+         "</body></html>"),
+        BASE,
+    ),
+    "/csp-nonce-a": (
+        200,
+        "<html><body><h1>nonce a</h1></body></html>",
+        tuple((k, v) for k, v in BASE if k.lower() != "content-security-policy")
+        + (("Content-Security-Policy",
+            "default-src 'self'; script-src 'nonce-LabStaticNonce2026'"),),
+    ),
+    "/csp-nonce-b": (
+        200,
+        "<html><body><h1>nonce b</h1></body></html>",
+        tuple((k, v) for k, v in BASE if k.lower() != "content-security-policy")
+        + (("Content-Security-Policy",
+            "default-src 'self'; script-src 'nonce-LabStaticNonce2026'"),),
+    ),
 }
 
 #: MTD-001 asks OPTIONS on the root; MTD-002 asks TRACE there as well.

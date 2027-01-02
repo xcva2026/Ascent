@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Deeper detection rules across API, client-side and deployment surfaces:
+  OAuth implicit flow and missing PKCE, GraphQL batching and GET mutations,
+  method-override and Content-Type parser differentials, reverse tabnabbing,
+  wildcard `postMessage`, DOM clobbering, unsafe `data:` / `javascript:` URIs,
+  `document.domain` relaxation, exposed directory indexes, unthrottled login
+  and user enumeration, reused CSP nonces, debug switches and credential
+  autocomplete. Every new rule carries a planted fixture in the recall lab.
 - `lowhunt compliance`: map a report (or a live scan with `--compliance`) to
   WSTG / CWE / OWASP chapters with remediation coverage.
 - `lowhunt baseline`: expiring ignore rules (`create` / `check` / `list`, plus

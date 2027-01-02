@@ -45,6 +45,9 @@ def handle(path: str, query: dict[str, list[str]], headers: dict[str, str]):
     if path != "/graphql":
         return None
     text = (query.get("query") or [""])[0]
+    if "mutation" in text:
+        return 200, '{"data": {"deleteUser": {"ok": true}}}', (
+            ("Content-Type", "application/json"),)
     if "__typename" in text:
         return 200, TYPENAME, (("Content-Type", "application/json"),)
     if "nosuchfield" in text:
@@ -54,10 +57,19 @@ def handle(path: str, query: dict[str, list[str]], headers: dict[str, str]):
     return 200, '{"data": {"ok": true}}', (("Content-Type", "application/json"),)
 
 
-def handle_post(path: str, form: dict[str, list[str]]):
-    """The introspection call arrives as a JSON body; the query text is irrelevant."""
+def handle_post(path: str, form: dict[str, list[str]], raw: str = "",
+                headers: dict[str, str] = None):
+    """The introspection call arrives as a JSON body; batching answers an array."""
     if path != "/graphql":
         return None
+    import json as _json
+    try:
+        parsed = _json.loads(raw or "")
+    except ValueError:
+        parsed = None
+    if isinstance(parsed, list) and len(parsed) >= 2:
+        return 200, '[{"data": {"__typename": "Query"}}, {"data": {"__typename": "Query"}}]', (
+            ("Content-Type", "application/json"),)
     return 200, INTROSPECTION, (("Content-Type", "application/json"),)
 
 
@@ -92,6 +104,22 @@ DEFECTS: tuple[Defect, ...] = (
         path="/graphql?query=__type",
         expects=("LH-GQL-004",),
         summary="__type answers while introspection is nominally off",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-GQL-005",
+        family="WSTG-APIT",
+        path="/graphql",
+        expects=("LH-GQL-005",),
+        summary="a JSON array of operations is answered in one request",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-GQL-006",
+        family="WSTG-APIT",
+        path="/graphql?query=mutation",
+        expects=("LH-GQL-006",),
+        summary="a mutation executes from a GET query string",
         milestone="seeded",
     ),
 )

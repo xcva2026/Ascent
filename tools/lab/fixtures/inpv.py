@@ -44,6 +44,8 @@ HOME = """<html><body><h1>injection lab</h1>
 <li><a href="/crumb?next=/safe">crumb</a></li>
 <li><a href="/go?next=/home">go</a></li>
 <li><a href="/jump?to=/safe">jump</a></li>
+<li><a href="/api/override">override</a></li>
+<li><a href="/api/ct-diff">ct diff</a></li>
 </ul></body></html>"""
 
 SQL_ERROR = (
@@ -95,13 +97,29 @@ MASS_FORM = (
 )
 
 
-def handle_post(path: str, form: dict[str, list[str]]):
-    """Echo every field back, which is what an allowlist-free binding does."""
-    if path != "/profile":
-        return None
-    fields = {name: values[-1] for name, values in form.items()}
-    import json as _json
-    return 200, _json.dumps(fields), (("Content-Type", "application/json"),)
+def handle_post(path: str, form: dict[str, list[str]], raw: str = "",
+                headers: dict[str, str] = None):
+    """Echo fields, and plant two protocol-level parser differentials."""
+    if path == "/profile":
+        fields = {name: values[-1] for name, values in form.items()}
+        import json as _json
+        return 200, _json.dumps(fields), (("Content-Type", "application/json"),)
+    lower = {k.lower(): v for k, v in (headers or {}).items()}
+    if path == "/api/override":
+        #: The framework honours the override header and performs the write.
+        if lower.get("x-http-method-override", "").upper() == "DELETE":
+            return 200, '{"method":"DELETE","deleted":true}', (
+                ("Content-Type", "application/json"),)
+        return 405, '{"method":"POST","allowed":false}', (
+            ("Content-Type", "application/json"),)
+    if path == "/api/ct-diff":
+        #: The WAF parses the form encoding, the app parses JSON, and only the
+        #: JSON path reads the role field - a real parser differential.
+        granted = "json" in lower.get("content-type", "") and '"role":"admin"' in (raw or "")
+        return 200, ('{"admin":true,"role":"admin"}' if granted
+                     else '{"admin":false,"role":"guest"}'), (
+            ("Content-Type", "application/json"),)
+    return None
 
 
 def handle(path: str, query: dict[str, list[str]]):
@@ -420,6 +438,22 @@ DEFECTS: tuple[Defect, ...] = (
         expects=("LH-SMGL-001",),
         summary="a message with both framings is answered twice, which is the only "
                 "observable that proves the two hops disagreed",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INPV-024",
+        family="WSTG-INPV",
+        path="/api/override",
+        expects=("LH-API-002",),
+        summary="X-HTTP-Method-Override turns a POST into a DELETE",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INPV-025",
+        family="WSTG-INPV",
+        path="/api/ct-diff",
+        expects=("LH-API-003",),
+        summary="the same body grants admin as JSON but not as form-encoded",
         milestone="seeded",
     ),
 )

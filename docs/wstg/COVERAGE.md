@@ -1,5 +1,16 @@
 # WSTG 覆盖矩阵
 
+> ## 2027-01-02 复核（最新；下方 12-06 / 12-05 均为历史快照）
+>
+> ```
+> 手写检查        200 条（182 + 本轮 API / 客户端 / 服务端深度规则 18 条）
+> 分族实验室      12 族 · 196 行（195 seeded + 1 demoted）
+> 手写规则覆盖    149 in lab · 6 not applicable · 45 dynamic · 0 uncovered
+> 召回门禁        12/12 家族 100%
+> ```
+>
+> 本轮新增的检查均带独立 planted fixture，进 `tools/lab/gate.py` 门禁。
+
 > ## 2026-12-06 复核（本节为准，下方表格是 12-05 的快照，未逐行更新）
 >
 > 从代码直接数出来（`registry.discover()` + `lab.fixtures.all_defects()`）：

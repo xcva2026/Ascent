@@ -118,6 +118,9 @@ def handle_post(path: str, form: dict[str, list[str]], raw: bytes = b"",
         return 200, SIGNED_IN, ((
             "Set-Cookie",
             "session=" + presented + "; Path=/; HttpOnly; SameSite=Lax"),)
+    #: User enumeration: the login tells the caller whether the account exists.
+    if user != "alice":
+        return 401, "<html><body>unknown user</body></html>", BASE
     return 401, "<html><body>bad credentials</body></html>", BASE
 
 
@@ -192,6 +195,22 @@ DEFECTS: tuple[Defect, ...] = (
         path="/weak-jwt",
         expects=("LH-TOK-004",),
         summary="the page carries a JWT signed with the key changeme",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-ATHN-013",
+        family="WSTG-ATHN",
+        path="/login",
+        expects=("LH-ATH-001",),
+        summary="five failed logins return identical responses with no throttling",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-ATHN-014",
+        family="WSTG-ATHN",
+        path="/login",
+        expects=("LH-ATH-002",),
+        summary="a real username and a nonexistent one get different error messages",
         milestone="seeded",
     ),
 )

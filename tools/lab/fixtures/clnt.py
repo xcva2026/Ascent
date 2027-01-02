@@ -35,6 +35,13 @@ HOME = """<html><body><h1>client lab</h1>
 <li><a href="/third-party">vendor</a></li>
 <li><a href="/url-token?token=abc123">share</a></li>
 <li><a href="/local-storage">settings</a></li>
+<li><a href="/tabnabbing">partner</a></li>
+<li><a href="/postmessage">frame</a></li>
+<li><a href="/clobber">config</a></li>
+<li><a href="/data-uri">viewer</a></li>
+<li><a href="/domain">sso</a></li>
+<li><a href="/js-uri">action</a></li>
+<li><a href="/autocomplete">sign in</a></li>
 </ul></body></html>"""
 
 #: eval on a value the page itself built: the classic sink that turns a string bug
@@ -135,6 +142,62 @@ DEFECTS: tuple[Defect, ...] = (
         summary="cross-origin script and stylesheet without integrity",
         milestone="seeded",
     ),
+    Defect(
+        id="LAB-CLNT-011",
+        family="WSTG-CLNT",
+        path="/tabnabbing",
+        expects=("LH-CLT-001",),
+        summary="a _blank link without rel=noopener",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-012",
+        family="WSTG-CLNT",
+        path="/postmessage",
+        expects=("LH-CLT-002",),
+        summary="postMessage broadcasts to '*'",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-013",
+        family="WSTG-CLNT",
+        path="/clobber",
+        expects=("LH-CLT-003",),
+        summary="a named form can shadow the global window.config",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-014",
+        family="WSTG-CLNT",
+        path="/data-uri",
+        expects=("LH-CLT-004",),
+        summary="a link loads a data:text/html document in the page origin",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-015",
+        family="WSTG-CLNT",
+        path="/domain",
+        expects=("LH-CLT-005",),
+        summary="document.domain is relaxed to the parent domain",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-016",
+        family="WSTG-CLNT",
+        path="/js-uri",
+        expects=("LH-CLT-006",),
+        summary="a link uses a javascript: URI",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-017",
+        family="WSTG-CLNT",
+        path="/autocomplete",
+        expects=("LH-FRM-004",),
+        summary="password input allows browser autocomplete",
+        milestone="seeded",
+    ),
 )
 
 #: A dashboard that writes the fragment into the DOM: the classic DOM XSS pair.
@@ -199,6 +262,52 @@ ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
         "<html><body>settings</body></html>"
         "<script>localStorage.setItem(\"access_token\", \"eyJhbGciOiJIUzI1NiJ9.abc.def\");"
         "</script>",
+        BASE,
+    ),
+    "/tabnabbing": (
+        200,
+        '<html><body><h1>partner</h1>'
+        '<a href="https://partner.example.test" target="_blank">open partner</a>'
+        '</body></html>',
+        BASE,
+    ),
+    "/postmessage": (
+        200,
+        "<html><body><h1>frame</h1>"
+        "<script>window.parent.postMessage({ok: true}, \"*\");</script>"
+        "</body></html>",
+        BASE,
+    ),
+    "/clobber": (
+        200,
+        "<html><body><h1>config</h1><form id=\"config\"></form>"
+        "<script>window.config.endpoint = \"/admin\";</script>"
+        "</body></html>",
+        BASE,
+    ),
+    "/data-uri": (
+        200,
+        '<html><body><h1>viewer</h1>'
+        '<a href="data:text/html,%3Cscript%3Ealert(1)%3C/script%3E">open</a>'
+        '</body></html>',
+        BASE,
+    ),
+    "/domain": (
+        200,
+        '<html><body><h1>sso</h1>'
+        '<script>document.domain = "example.test";</script>'
+        '</body></html>',
+        BASE,
+    ),
+    "/js-uri": (
+        200,
+        '<html><body><h1>action</h1><a href="javascript:void(0)">go</a></body></html>',
+        BASE,
+    ),
+    "/autocomplete": (
+        200,
+        '<html><body><h1>sign in</h1><form method="post" action="/login">'
+        '<input name="user"><input type="password" name="password"></form></body></html>',
         BASE,
     ),
 }

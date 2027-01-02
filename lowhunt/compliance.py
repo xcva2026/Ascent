@@ -43,7 +43,7 @@ PREFIX_TO_FAMILY: dict[str, str] = {
     "HST": "CONF", "MIX": "CONF", "SEC": "CONF", "FIX": "CONF",
     "PROTO": "CONF", "WS": "CONF", "DES": "CONF", "DS": "CONF",
     "ZIP": "CONF", "EXP": "EXP", "DMP": "CONF", "CVE": "CONF",
-    "MASS": "CONF", "RPL": "CONF", "NUC": "CONF",
+    "MASS": "CONF", "RPL": "CONF", "NUC": "CONF", "EXPO": "CONF",
     # information gathering
     "INF": "INFO", "DOC": "INFO", "GIT": "INFO", "EML": "INFO",
     "JSC": "INFO", "TAKE": "INFO", "SRI": "INFO", "FRM": "INFO",
@@ -51,14 +51,14 @@ PREFIX_TO_FAMILY: dict[str, str] = {
     "CKI": "SESS", "TOK": "SESS", "ATB": "SESS",
     # client side
     "XSS": "CLNT", "DOMX": "CLNT", "CRL": "CLNT", "SMGL": "CLNT",
-    "HPP": "CLNT",
+    "HPP": "CLNT", "CLT": "CLNT",
     # input validation
     "SQL": "INPV", "LFI": "INPV", "SST": "INPV", "SRF": "INPV",
     "XXE": "INPV", "CMDI": "INPV", "LDAP": "INPV", "NOSQL": "INPV",
     "DESER": "INPV", "XPT": "INPV", "RDR": "INPV", "UPL": "INPV",
     "FIL": "INPV", "IDR": "ATHZ", "CSR": "ATHZ",
     # authentication
-    "AUT": "ATHN", "OAU": "ATHN",
+    "AUT": "ATHN", "OAU": "ATHN", "ATH": "ATHN",
     # business logic
     "BUSL": "BUSL", "RACE": "BUSL",
     # API

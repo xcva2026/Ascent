@@ -19,6 +19,7 @@ HOME = """<html><body><h1>error lab</h1>
 <li><a href="/err-trace">orders</a></li>
 <li><a href="/err-path">deploy notes</a></li>
 <li><a href="/backup.php">legacy source</a></li>
+<li><a href="/debug-page">diagnostics</a></li>
 </ul></body></html>"""
 
 #: A framework answering with its own innards. No absolute paths on purpose.
@@ -69,6 +70,14 @@ DEFECTS: tuple[Defect, ...] = (
         summary=".php served as text: the source, not its output",
         milestone="seeded",
     ),
+    Defect(
+        id="LAB-ERRH-004",
+        family="WSTG-ERRH",
+        path="/debug-page",
+        expects=("LH-INF-019",),
+        summary="a query flag switches on verbose diagnostics",
+        milestone="seeded",
+    ),
 )
 
 ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
@@ -80,6 +89,19 @@ ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
         SOURCE,
         (("Content-Type", "text/plain; charset=utf-8"), ("Cache-Control", "no-store")),
     ),
+    "/debug-page": (200, "<html><body><h1>diagnostics</h1><p>off</p></body></html>", BASE),
 }
 
-__all__ = ["DEFECTS", "ROUTES"]
+
+def handle(path: str, query: dict[str, list[str]]):
+    """A production debug switch gated by a query parameter."""
+    if path == "/debug-page" and any(k.lower() in ("debug", "_debug") for k in query):
+        return (200,
+                "<html><body><h1>diagnostics</h1><p>Traceback (most recent call last):"
+                ' File "/srv/app/db.py", line 42, in load'
+                " SELECT * FROM users WHERE id=1</p></body></html>",
+                BASE)
+    return None
+
+
+__all__ = ["DEFECTS", "ROUTES", "handle"]
