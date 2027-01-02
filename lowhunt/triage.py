@@ -18,13 +18,26 @@ from typing import Any
 
 DEFAULT_BASE = "http://127.0.0.1:11434"
 
+#: Answer bounds for /api/generate. A small local model can slip into a
+#: repetition loop and keep generating until the whole context is full - on CPU
+#: that reads as a hang, trips the caller's timeout, and keeps the model busy for
+#: every later request. 1024 tokens still covers a full summary/explanation.
+GENERATE_OPTIONS = {"num_predict": 1024, "temperature": 0.2}
+
+
+def bounded_payload(path: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Add answer bounds to a generate request unless the caller set options."""
+    if path == "/api/generate" and "options" not in payload:
+        return {**payload, "options": dict(GENERATE_OPTIONS)}
+    return payload
+
 
 class TriageUnavailable(RuntimeError):
     """Ollama is not reachable, or returned no text."""
 
 
 def _post(base: str, path: str, payload: dict[str, Any], timeout: float) -> dict[str, Any]:
-    data = json.dumps(payload).encode("utf-8")
+    data = json.dumps(bounded_payload(path, payload)).encode("utf-8")
     request = urllib.request.Request(
         base.rstrip("/") + path, data=data,
         headers={"Content-Type": "application/json"}, method="POST",
@@ -128,5 +141,5 @@ def triage(report: dict[str, Any], model: str, base: str = DEFAULT_BASE,
     return text
 
 
-__all__ = ["DEFAULT_BASE", "TriageUnavailable", "build_finding_prompt", "build_prompt",
-           "explain", "models", "triage"]
+__all__ = ["DEFAULT_BASE", "GENERATE_OPTIONS", "TriageUnavailable", "bounded_payload",
+           "build_finding_prompt", "build_prompt", "explain", "models", "triage"]

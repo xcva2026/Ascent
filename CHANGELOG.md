@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Local-model calls now bound `/api/generate` with `options.num_predict` (1024)
+  and a low temperature unless the caller supplies their own options. A small
+  model could fall into a repetition loop and keep generating until the context
+  filled; on CPU that showed up as the console's AI summary sitting on
+  "生成中…" for minutes and kept the Ollama runner busy for every later request.
 - Console race fixes found by a browser click-through: cancelling a scan and
   starting a new one used to let the empty run's async "restore latest" history
   load overwrite the new job id, so the fresh run showed as stopped with the old

@@ -88,3 +88,25 @@ def test_triage_returns_model_text_and_sends_the_prompt():
 def test_unreachable_ollama_raises_instead_of_pretending():
     with pytest.raises(triage.TriageUnavailable):
         triage.models("http://127.0.0.1:9", timeout=0.4)
+
+
+def test_generate_requests_cap_the_answer_length():
+    """A small model without num_predict can loop until the context fills, which
+    used to hang the console's AI summary and block every later Ollama call."""
+    _Handler.captured.clear()
+    server = _serve()
+    try:
+        base = "http://127.0.0.1:" + str(server.server_address[1])
+        triage.triage(REPORT, "llama3.1:8b", base=base)
+        options = _Handler.captured[0].get("options") or {}
+        assert 0 < options.get("num_predict", 0) <= 2048
+        assert "temperature" in options
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_caller_supplied_options_are_not_overwritten():
+    payload = triage.bounded_payload("/api/generate", {"options": {"num_predict": 5}})
+    assert payload["options"] == {"num_predict": 5}
+    assert "options" not in triage.bounded_payload("/api/tags", {"model": "x"})
