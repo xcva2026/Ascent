@@ -8340,8 +8340,10 @@
   "LH-ZIP-001": "Zip スリップ（展開先ディレクトリ外への書き込み）"
  },
  "ui": {
+  "affected": "該当箇所",
   "all": "すべて",
   "check": "チェック",
+  "check_errors": "チェックエラー",
   "col_conf": "信頼度",
   "col_hits": "件数",
   "col_id": "ID",
@@ -8353,11 +8355,18 @@
   "elapsed": "所要",
   "endpoints": "エンドポイント",
   "errors": "エラー",
+  "evidence": "証拠",
   "findings": "検出",
+  "fix_first": "まず修正",
   "grade": "評価",
+  "more": "他",
   "no_findings": "しきい値以上の検出はありません。",
+  "peak": "ピーク",
+  "priority": "優先度",
+  "remediation": "修正案",
   "report_title": "lowhunt レポート",
   "reports": "レポート",
+  "reproduce": "再現",
   "requests": "リクエスト",
   "risk": "リスク",
   "saved": "節約",
@@ -8366,6 +8375,7 @@
   "stack": "技術",
   "summary": "概要",
   "target": "対象",
+  "why": "理由",
   "window": "期間"
  }
 }

@@ -67,3 +67,16 @@ def test_markdown_renders_a_fix_first_block(tmp_path):
     text = MarkdownReporter(include_evidence=False).render(result)
     assert "## Fix first" in text
     assert "readily exploited" in text
+
+
+def test_html_renders_a_fix_first_block():
+    from lowhunt.report.html import HtmlReporter
+
+    result = ScanResult(
+        target=Target.parse("https://example.test"),
+        findings=[make("LH-A-001", Severity.HIGH, Confidence.CONFIRMED, cwe=("CWE-89",))],
+    )
+    text = HtmlReporter(include_evidence=False).render(result)
+    assert "Fix first" in text
+    assert "readily exploited" in text
+    assert "LH-A-001" in text

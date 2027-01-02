@@ -16,6 +16,9 @@ var state = {
   findings: [],
   checks: [],
   history: [],
+  reports: [],
+  profile: "standard",
+  pollFails: 0,
   filter: { sev: "all", conf: "all", tag: "all", q: "" },
   status: { kind: "", key: "status.idle" },
   activeCheck: null
@@ -23,6 +26,19 @@ var state = {
 
 function $(id) { return document.getElementById(id); }
 function T(key, params) { return window.LH_T ? window.LH_T(key, params) : key; }
+function uiLang() { return window.LH_LANG || "zh"; }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+/* Stored timestamps are UTC ISO strings; show them in the reader's own zone
+   instead of printing the raw UTC clock (which read as 8 hours off in CST). */
+function localTime(iso) {
+  if (!iso) return "";
+  var date = new Date(iso);
+  if (isNaN(date.getTime())) {
+    return String(iso).replace("T", " ").replace("+00:00", "");
+  }
+  return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate()) +
+    " " + pad2(date.getHours()) + ":" + pad2(date.getMinutes()) + ":" + pad2(date.getSeconds());
+}
 function localCheckName(check) {
   var lang = window.LH_LANG || "zh";
   if (lang === "zh") return check.name_zh || check.name;
@@ -94,13 +110,23 @@ function setStatus(kind, key) {
 }
 
 /* ── scan form ──────────────────────────────────────────────────────── */
+/* Each chip carries both the preset numbers and the backend profile name: the
+   profile decides which catalogue rows run, so it has to travel with the job or
+   the selector is decoration. "custom" keeps the numbers the user typed and runs
+   the full catalogue (no silent downgrade). */
 var PROFILES = {
-  quick: { concurrency: 6, rate: 8, max_pages: 25, max_depth: 2, max_requests: 800 },
-  standard: { concurrency: 10, rate: 15, max_pages: 80, max_depth: 3, max_requests: 3000 },
-  deep: { concurrency: 14, rate: 20, max_pages: 300, max_depth: 5, max_requests: 12000 }
+  quick: { backend: "quick", concurrency: 6, rate: 8, max_pages: 25, max_depth: 2, max_requests: 800 },
+  standard: { backend: "standard", concurrency: 10, rate: 15, max_pages: 80, max_depth: 3, max_requests: 3000 },
+  deep: { backend: "full", concurrency: 14, rate: 20, max_pages: 300, max_depth: 5, max_requests: 12000 }
 };
 
+function backendProfile() {
+  var preset = PROFILES[state.profile];
+  return preset ? preset.backend : "full";
+}
+
 function applyProfile(name) {
+  state.profile = name;
   document.querySelectorAll(".chip.profile").forEach(function (chip) {
     chip.classList.toggle("on", chip.dataset.profile === name);
   });
@@ -113,6 +139,12 @@ function applyProfile(name) {
   $("max_requests").value = preset.max_requests;
 }
 
+function setAdvancedLabel() {
+  var box = $("advanced");
+  var button = $("toggle-advanced");
+  if (box && button) button.textContent = T(box.hidden ? "scan.advanced" : "scan.advancedClose");
+}
+
 function scanOptions() {
   var options = buildOptions();
   return options;
@@ -120,6 +152,7 @@ function scanOptions() {
 
 function buildOptions() {
   return {
+    profile: backendProfile(),
     concurrency: Number($("concurrency").value || 10),
     rate: Number($("rate").value || 0),
     max_pages: Number($("max_pages").value || 80),
@@ -153,12 +186,16 @@ function startScan() {
   var targets = $("targets").value;
   if (!targets.trim()) { flashHint(T("scan.noTarget")); return; }
   var payload = { targets: targets, options: scanOptions() };
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
   setStatus("live", "status.starting");
   $("start").disabled = true;
   $("cancel").disabled = false;
   $("live").hidden = false;
   $("log").textContent = "";
+  state.jobId = null;
   state.next = 0;
+  state.pollFails = 0;
+  state.reports = [];
   state.startedAt = Date.now();
   api("/api/v1/jobs", {
     method: "POST",
@@ -180,10 +217,9 @@ function startScan() {
 
 function flashHint(text) {
   var hint = $("hint");
-  var original = hint.textContent;
   hint.textContent = text;
   hint.style.color = "var(--red)";
-  setTimeout(function () { hint.textContent = original; hint.style.color = ""; }, 2200);
+  setTimeout(function () { hint.textContent = T("scan.hint"); hint.style.color = ""; }, 2200);
 }
 
 function cancelScan() {
@@ -195,6 +231,7 @@ function cancelScan() {
 function poll() {
   if (!state.jobId) return;
   api("/api/v1/jobs/" + state.jobId + "?since=" + state.next).then(function (snapshot) {
+    state.pollFails = 0;
     state.next = snapshot.next || state.next;
     (snapshot.events || []).forEach(handleEvent);
     var progress = snapshot.progress || {};
@@ -211,13 +248,22 @@ function poll() {
       finish(snapshot);
     }
   }).catch(function (error) {
+    // A vanished job (server restarted) or a dropped connection should not
+    // leave the console polling forever with a disabled Start button.
+    state.pollFails = (state.pollFails || 0) + 1;
     pushLog("warn", "轮询失败: " + error.message);
+    if (state.pollFails >= 6) {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      $("cancel").disabled = true;
+      $("start").disabled = false;
+      setStatus("bad", "status.error");
+      pushLog("warn", "任务状态已不可用，已停止轮询");
+    }
   });
 }
 
 function finish(snapshot) {
-  clearInterval(state.timer);
-  state.timer = null;
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
   $("cancel").disabled = true;
   $("start").disabled = false;
   $("bar").style.width = "100%";
@@ -229,6 +275,7 @@ function finish(snapshot) {
   setStatus(snapshot.status === "done" ? "done" : "bad",
             snapshot.status === "done" ? "status.done" : "status.stopped");
   state.results = snapshot.results || [];
+  state.reports = snapshot.reports || [];
   buildFindings();
   renderResults();
   show("results", true);
@@ -252,6 +299,8 @@ function handleEvent(event) {
     pushLog("done", "完成 " + event.target + " · " + event.pages + " 页 / " + event.requests + " 请求 · 风险 " + event.risk_score);
   } else if (event.kind === "done") {
     pushLog("done", "扫描结束 · 共 " + event.findings + " 条发现");
+  } else if (event.kind === "info") {
+    pushLog("page", event.message);
   } else if (event.kind === "error") {
     pushLog("warn", event.message);
   }
@@ -270,9 +319,12 @@ function pushLog(kind, text) {
 /* ── results ────────────────────────────────────────────────────────── */
 function buildFindings() {
   var out = [];
-  state.results.forEach(function (result) {
-    (result.findings || []).forEach(function (finding) {
+  state.results.forEach(function (result, resultIndex) {
+    (result.findings || []).forEach(function (finding, index) {
       finding._target = result.target && result.target.url;
+      // The repro/explain endpoints index into the first stored JSON report, so
+      // only findings from that result can be addressed by position.
+      if (resultIndex === 0) finding._reproIndex = index;
       out.push(finding);
     });
   });
@@ -290,6 +342,8 @@ function renderResults() {
     card.appendChild(el("span", null, sevLabel(sev)));
     summary.appendChild(card);
   });
+  var aggBox = $("agg");
+  if (aggBox) { aggBox.hidden = true; aggBox.textContent = ""; }
   var targets = state.results.map(function (r) { return r.target.url; });
   $("results-sub").textContent = targets.length
     ? targets.join(" · ") + " · " + T("results.count", { n: state.findings.length })
@@ -399,18 +453,26 @@ function renderTagFilter() {
 function renderExports() {
   var box = $("exports");
   box.textContent = "";
+  var seen = {};
   var reports = [];
-  state.results.forEach(function (result) { reports = reports.concat(result._reports || []); });
+  function add(paths) {
+    (paths || []).forEach(function (path) {
+      if (path && !seen[path]) { seen[path] = true; reports.push(path); }
+    });
+  }
+  add(state.reports);
+  state.results.forEach(function (result) { add(result._reports); });
   if (!reports.length) {
     var last = state.history[0];
-    if (last && last.reports) reports = last.reports;
+    if (last && last.reports) add(last.reports);
   }
   if (!reports.length) { box.appendChild(el("span", "muted", T("results.noReports"))); return; }
   box.appendChild(el("span", "muted", T("results.reports")));
+  var suffix = API_TOKEN ? "&token=" + encodeURIComponent(API_TOKEN) : "";
   reports.forEach(function (path) {
     var ext = path.slice(path.lastIndexOf(".") + 1).toUpperCase();
     var link = el("a", "chip", ext);
-    link.href = "/api/v1/file?path=" + encodeURIComponent(path);
+    link.href = "/api/v1/file?path=" + encodeURIComponent(path) + suffix;
     link.target = "_blank";
     link.style.textDecoration = "none";
     box.appendChild(link);
@@ -465,7 +527,7 @@ function renderHistory() {
   }
   state.history.forEach(function (row) {
     var tr = el("tr");
-    tr.appendChild(el("td", "mono", (row.created || "").replace("T", " ").replace("+00:00", "")));
+    tr.appendChild(el("td", "mono", localTime(row.created)));
     tr.appendChild(el("td", "url-cell", (row.targets || []).join(", ")));
     var counts = row.counts || {};
     var badges = el("td");
@@ -489,7 +551,9 @@ function renderHistory() {
 
 function openHistory(id) {
   api("/api/v1/history/" + id).then(function (row) {
-    state.results = row.detail || [];
+    state.jobId = id;
+    state.reports = row.reports || [];
+    state.results = row.detail || row.results || [];
     buildFindings();
     renderResults();
     show("results");
@@ -502,7 +566,7 @@ function fillDiffSelects() {
     var current = select.value;
     select.textContent = "";
     state.history.forEach(function (row) {
-      var option = el("option", null, (row.created || "").slice(0, 16).replace("T", " ") + " · " + (row.targets || []).join(","));
+      var option = el("option", null, localTime(row.created).slice(0, 16) + " · " + (row.targets || []).join(","));
       option.value = row.id;
       select.appendChild(option);
     });
@@ -607,10 +671,16 @@ function boot() {
       applyProfile(chip.dataset.profile);
     });
   });
+  // Hand-tuning any numeric field means the run is no longer the preset.
+  ["concurrency", "rate", "max_pages", "max_depth", "max_requests"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      if (state.profile !== "custom") applyProfile("custom");
+    });
+  });
   $("toggle-advanced").addEventListener("click", function () {
     var box = $("advanced");
     box.hidden = !box.hidden;
-    this.textContent = box.hidden ? "高级参数 ▾" : "收起参数 ▴";
+    setAdvancedLabel();
   });
   $("start").addEventListener("click", startScan);
   $("cancel").addEventListener("click", cancelScan);
@@ -644,7 +714,7 @@ function boot() {
   if (aggRun) aggRun.addEventListener("click", function () {
     var box = $("agg");
     var groups = {};
-    state.findings.forEach(function (f) {
+    filtered().forEach(function (f) {
       var key = f.check;
       if (!groups[key]) groups[key] = { check: key, severity: f.severity, count: 0, title: f.title };
       groups[key].count += 1;
@@ -664,7 +734,7 @@ function boot() {
   var csvBtn = $("csv-export");
   if (csvBtn) csvBtn.addEventListener("click", function () {
     var rows = [["severity", "check", "confidence", "title", "url"]];
-    state.findings.forEach(function (f) {
+    filtered().forEach(function (f) {
       rows.push([f.severity, f.check, f.confidence, f.title, f.url]);
     });
     var csv = rows.map(function (row) {
@@ -685,7 +755,7 @@ function boot() {
     if (!model) { $("ai-out").textContent = T("ai.noModel"); return; }
     $("ai-out").textContent = T("ai.running");
     api("/api/v1/triage", { method: "POST", headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ model: model, lang: state.lang || "zh" }) })
+                            body: JSON.stringify({ model: model, lang: uiLang() }) })
       .then(function (data) { $("ai-out").textContent = data.summary; })
       .catch(function (error) { $("ai-out").textContent = String(error.message || error); });
   });
@@ -710,8 +780,7 @@ function boot() {
   if (reproBtn) reproBtn.addEventListener("click", function () {
     var finding = state.currentFinding;
     if (!finding || !state.jobId) return;
-    var index = state.findings.indexOf(finding);
-    if (index < 0) index = 0;
+    var index = typeof finding._reproIndex === "number" ? finding._reproIndex : 0;
     api("/api/v1/repro/" + state.jobId + "?i=" + index).then(function (data) {
       $("drawer-repro").textContent = data.command + (data.note ? "\n\n# " + data.note : "");
     }).catch(function () { $("drawer-repro").textContent = T("drawer.reproFail"); });
@@ -722,16 +791,18 @@ function boot() {
     if (!text || text === "—") return;
     if (navigator.clipboard) navigator.clipboard.writeText(text);
     copyBtn.textContent = T("drawer.copied");
+    setTimeout(function () { copyBtn.textContent = T("drawer.copy"); }, 1500);
   });
   var explainBtn = $("explain-btn");
   if (explainBtn) explainBtn.addEventListener("click", function () {
     var model = $("ai-model") ? $("ai-model").value : "";
     if (!model || !state.jobId || !state.currentFinding) return;
-    var index = Math.max(0, state.findings.indexOf(state.currentFinding));
+    var index = typeof state.currentFinding._reproIndex === "number"
+      ? state.currentFinding._reproIndex : 0;
     $("drawer-repro").textContent = T("ai.running");
     api("/api/v1/explain", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: model, job: state.jobId, index: index,
-                               lang: state.lang || "zh" }) })
+                               lang: uiLang() }) })
       .then(function (data) { $("drawer-repro").textContent = data.explanation; })
       .catch(function (error) { $("drawer-repro").textContent = String(error.message || error); });
   });
@@ -758,7 +829,12 @@ function boot() {
     if (state.status) setStatus(state.status.kind, state.status.key);
     if (state.findings.length) renderResults();
     renderHistory();
-    if (state.checks.length) renderChecks();
+    fillDiffSelects();
+    setAdvancedLabel();
+    if (state.checks.length) {
+      $("checks-sub").textContent = T("checks.count", { n: state.checks.length }) + " · " + T("checks.sub");
+      renderChecks();
+    }
     if (state.activeCheck) {
       var active = state.checks.filter(function (c) { return c.id === state.activeCheck; })[0];
       if (active) renderCheckDetail(active);
@@ -766,6 +842,7 @@ function boot() {
   };
 
   applyProfile("standard");
+  setAdvancedLabel();
   var initial = location.hash.slice(1);
   show(VIEWS.indexOf(initial) >= 0 ? initial : "scan", true);
   if (VIEWS.indexOf(initial) < 0) location.hash = "scan";

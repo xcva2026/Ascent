@@ -8407,8 +8407,10 @@
   "LH-ZIP-001": "Zip 滑移（解压写入目录之外）"
  },
  "ui": {
+  "affected": "受影响位置",
   "all": "全部",
   "check": "检查",
+  "check_errors": "检查错误",
   "col_conf": "可信度",
   "col_hits": "数量",
   "col_id": "编号",
@@ -8420,11 +8422,18 @@
   "elapsed": "耗时",
   "endpoints": "个端点",
   "errors": "错误",
+  "evidence": "证据",
   "findings": "发现",
+  "fix_first": "先修这些",
   "grade": "评级",
+  "more": "更多",
   "no_findings": "没有达到阈值的发现。",
+  "peak": "峰值",
+  "priority": "优先级",
+  "remediation": "修复建议",
   "report_title": "lowhunt 报告",
   "reports": "报告",
+  "reproduce": "复现",
   "requests": "请求",
   "risk": "风险分",
   "saved": "节省",
@@ -8433,6 +8442,7 @@
   "stack": "技术",
   "summary": "概况",
   "target": "目标",
+  "why": "理由",
   "window": "时间"
  }
 }

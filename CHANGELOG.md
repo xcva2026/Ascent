@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Web console fixes**: the advanced panel's login block now shows real labels
+  in all three languages (missing translation keys used to render as
+  `scan.auth`, `scan.loginUrl`, …), the profile chips actually reach the
+  backend (`quick` / `standard` / `full`, with hand-tuned numbers switching to
+  `custom`), switch labels no longer wrap one glyph per line, the check list
+  keeps four aligned columns, history and diff times are shown in local time,
+  export links keep the API token, opening a history row sets the job id so
+  "Build curl" / "Open HTML report" / "Explain" work there too, CSV and the
+  check grouping act on the current filter, and a vanished job stops polling
+  instead of leaving Start disabled. `tests/test_webui_assets.py` locks the
+  label coverage and layout rules.
+- **HTML report fixes**: the HTML report now carries the same ranked
+  `Fix first` table as Markdown/JSON, section headings and the rate-chart
+  labels follow the report language (they were hardcoded English), and the
+  requests/s panel is styled like the rest of the report.
 - **Fix first**: every report now opens with a ranked queue (`priority.py`),
   combining severity, confidence, proof tier and a "readily exploited class"
   bump for CWEs with ready-made exploit patterns; JSON carries `fix_first`,

@@ -24,6 +24,10 @@ h1{font-size:24px;margin:0 0 4px}
 h2{font-size:17px;margin:32px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 a{color:var(--low)}
 .meta{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;
+padding:14px 18px;margin:18px 0}
+.panel h2{margin:0 0 8px}
 .cards{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 .inventory{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;font-size:12px;color:var(--muted)}
 .inventory .chip{border:1px solid var(--border);border-radius:999px;padding:3px 10px}
@@ -131,6 +135,7 @@ class HtmlReporter(Reporter):
         body.extend(self._inventory(result, esc))
         body.extend(self._cards(result))
         body.extend(self._rate_curve(result))
+        body.extend(self._fix_first(result, esc))
         body.extend(self._summary(result, esc))
         if result.findings:
             body.extend(self._filter_bar(result))
@@ -269,13 +274,35 @@ class HtmlReporter(Reporter):
         label = i18n.t("requests") + "/s"
         return [
             "<div class='panel'><h2>%s</h2>" % label,
-            "<span class='muted'>%s</span>" % i18n.t("elapsed"),
             "<svg class='rate-curve' viewBox='0 0 %.0f %.0f' preserveAspectRatio='none' "
             "role='img' aria-label='%s'>"
             "<polyline points='%s' fill='none' stroke='currentColor' stroke-width='1.5'/>"
             "</svg>" % (width, height, label, coords),
-            "<span class='muted'>peak %.1f %s</span></div>" % (peak, label),
+            "<div class='meta'>%s %.1f %s</div></div>" % (i18n.t("peak"), peak, label),
         ]
+
+    @staticmethod
+    def _fix_first(result: ScanResult, esc) -> list[str]:
+        """The same ranked queue head the Markdown report opens with."""
+        ranked = result.fix_first(limit=5)
+        if not ranked:
+            return []
+        lines = [
+            "<h2>" + i18n.t("fix_first") + "</h2>",
+            "<table><tr><th>#</th><th>" + i18n.t("priority") + "</th><th>"
+            + i18n.t("col_id") + "</th><th>" + i18n.t("col_title") + "</th><th>"
+            + i18n.t("why") + "</th></tr>",
+        ]
+        for index, item in enumerate(ranked, 1):
+            check_id = str(item.get("check") or "")
+            title = i18n.check_title(check_id, str(item.get("title") or check_id))
+            lines.append(
+                f"<tr><td>{index}</td><td><strong>{esc(str(item.get('priority', '')))}</strong></td>"
+                f"<td><code>{esc(check_id)}</code></td>"
+                f"<td>{esc(title)}</td><td class='meta'>{esc(str(item.get('why') or ''))}</td></tr>"
+            )
+        lines.append("</table>")
+        return lines
 
     @staticmethod
     def _summary(result: ScanResult, esc) -> list[str]:
@@ -323,7 +350,7 @@ class HtmlReporter(Reporter):
             lines.append(f"<p>{esc(top.summary)}</p>")
             if top.remediation:
                 lines.append(
-                    "<details open><summary>Remediation</summary>"
+                    f"<details open><summary>{i18n.t('remediation')}</summary>"
                     f"<p>{esc(top.remediation)}</p></details>"
                 )
             refs = []
@@ -334,19 +361,19 @@ class HtmlReporter(Reporter):
             if refs:
                 lines.append(f"<div class='meta'>{' · '.join(refs)}</div>")
             lines.append(
-                f"<details><summary>Affected locations ({len(items)})</summary><ul>"
+                f"<details><summary>{i18n.t('affected')} ({len(items)})</summary><ul>"
             )
             for item in items[:80]:
                 lines.append(
                     f"<li><code>{esc(item.url)}</code> — {esc(item.summary)}</li>"
                 )
             if len(items) > 80:
-                lines.append(f"<li>… and {len(items) - 80} more</li>")
+                lines.append(f"<li>… {i18n.t('more')} {len(items) - 80}</li>")
             lines.append("</ul></details>")
             command, note = repro.for_finding(top)
             if command:
                 lines.append(
-                    "<details><summary>Reproduce</summary><pre>"
+                    f"<details><summary>{i18n.t('reproduce')}</summary><pre>"
                     + esc(command)
                     + "</pre>"
                     + (f"<p class='meta'>{esc(note)}</p>" if note else "")
@@ -361,7 +388,7 @@ class HtmlReporter(Reporter):
     def _errors(result: ScanResult, esc) -> list[str]:
         if not result.errors:
             return []
-        lines = ["<h2>Check errors</h2><ul>"]
+        lines = ["<h2>" + i18n.t("check_errors") + "</h2><ul>"]
         for err in result.errors[:50]:
             lines.append(f"<li><code>{esc(err)}</code></li>")
         lines.append("</ul>")
@@ -372,7 +399,7 @@ def _evidence(finding: Finding, esc) -> list[str]:
     evidence = finding.evidence
     if not evidence or not (evidence.request or evidence.response):
         return []
-    lines = ["<details><summary>Evidence</summary>"]
+    lines = ["<details><summary>" + i18n.t("evidence") + "</summary>"]
     if evidence.request:
         lines.append(f"<pre>{esc(evidence.request)}</pre>")
     if evidence.response:

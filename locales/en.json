@@ -1,7 +1,9 @@
 {
 "ui": {
+"affected": "Affected locations",
 "all": "All",
 "check": "check",
+"check_errors": "Check errors",
 "col_conf": "Conf",
 "col_hits": "Hits",
 "col_id": "ID",
@@ -13,11 +15,18 @@
 "elapsed": "Elapsed",
 "endpoints": "endpoints",
 "errors": "errors",
+"evidence": "Evidence",
 "findings": "Findings",
+"fix_first": "Fix first",
 "grade": "grade",
+"more": "more",
 "no_findings": "No findings at or above the configured threshold.",
+"peak": "peak",
+"priority": "Priority",
+"remediation": "Remediation",
 "report_title": "lowhunt report",
 "reports": "reports",
+"reproduce": "Reproduce",
 "requests": "Requests",
 "risk": "Risk score",
 "saved": "Saved",
@@ -26,6 +35,7 @@
 "stack": "stack",
 "summary": "summary",
 "target": "target",
+"why": "Why",
 "window": "window"
 }
 }
