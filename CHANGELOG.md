@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Quiet Windows scan logs: the Proactor event loop printed a full traceback for
+  every keep-alive socket reset while closing (`_ProactorBasePipeTransport`
+  raising `ConnectionResetError`). The engine now filters those connection
+  teardown exceptions on its loop and leaves every other loop error on the
+  default handler.
+- `scan --help` no longer hardcodes stale profile counts (it said 156 / 386 /
+  8384 while the tree held more); the levels are described in words and a test
+  pins the wording plus the progressive selection.
 - **Web console fixes**: the advanced panel's login block now shows real labels
   in all three languages (missing translation keys used to render as
   `scan.auth`, `scan.loginUrl`, …), the profile chips actually reach the

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import html
 import ipaddress
@@ -22,6 +23,35 @@ from urllib.parse import (
 )
 
 LOG = logging.getLogger("lowhunt")
+
+
+def quiet_connection_resets(loop: "asyncio.AbstractEventLoop | None" = None) -> None:
+    """Drop the Proactor loop's tracebacks for sockets reset at close time.
+
+    On Windows, asyncio's ``_ProactorBasePipeTransport._call_connection_lost``
+    raises ``ConnectionResetError`` when a peer resets a keep-alive socket - which
+    is normal scanner traffic against servers that close idle connections. The
+    loop prints a full traceback per socket, drowning the scan log. This filters
+    exactly those connection-teardown exceptions and forwards everything else to
+    the previous handler.
+    """
+    if loop is None:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+    previous = loop.get_exception_handler()
+
+    def handler(active_loop, context):
+        exc = context.get("exception")
+        if isinstance(exc, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)):
+            return
+        if previous is not None:
+            previous(active_loop, context)
+        else:
+            active_loop.default_exception_handler(context)
+
+    loop.set_exception_handler(handler)
 
 # --------------------------------------------------------------------------- #
 # Logging
@@ -317,6 +347,7 @@ __all__ = [
     "looks_like_secret",
     "one_line",
     "param_names",
+    "quiet_connection_resets",
     "rand_token",
     "setup_logging",
     "sha1",

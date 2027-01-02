@@ -202,3 +202,23 @@ def test_looks_like_secret_flags_high_entropy_literals():
 
 def test_looks_like_secret_ignores_paths():
     assert not looks_like_secret("/static/js/app.bundle.min.js")
+
+
+def test_quiet_connection_resets_filters_only_socket_teardown_noise():
+    import asyncio
+
+    from lowhunt.utils import quiet_connection_resets
+
+    loop = asyncio.new_event_loop()
+    try:
+        seen = []
+        loop.set_exception_handler(lambda _loop, ctx: seen.append(ctx.get("exception")))
+        quiet_connection_resets(loop)
+        loop.call_exception_handler({"message": "closing", "exception": ConnectionResetError()})
+        loop.call_exception_handler({"message": "closing", "exception": BrokenPipeError()})
+        assert seen == []
+        boom = RuntimeError("boom")
+        loop.call_exception_handler({"message": "other", "exception": boom})
+        assert seen == [boom]
+    finally:
+        loop.close()

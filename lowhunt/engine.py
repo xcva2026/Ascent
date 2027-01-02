@@ -54,7 +54,7 @@ from lowhunt.scope import Scope
 from lowhunt.transport import Transport
 from urllib.parse import urlsplit
 
-from lowhunt.utils import LOG
+from lowhunt.utils import LOG, quiet_connection_resets
 
 #: External scripts read per target, and how much of each. A modern bundle is
 #: routinely several megabytes; the API calls live in the first screenful, and
@@ -156,6 +156,7 @@ class ScanEngine:
 
     async def scan_target(self, target: Target) -> ScanResult:
         """Scan one target: set up, run both lanes, then finish the result."""
+        quiet_connection_resets()
         clock = time.perf_counter()
         ctx, result, tech, surface = await self._open_scan(target)
         try:

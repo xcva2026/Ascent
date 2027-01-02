@@ -119,9 +119,9 @@ def _add_scan(sub, parser: argparse.ArgumentParser) -> None:
     scan.add_argument("--lang", default="en", choices=["en", "zh", "ja"],
                       help="check names and labels language for the console output")
     scan.add_argument("--profile", default=None, choices=["quick", "standard", "full"],
-                      help="quick = hand-written checks only (156); standard = plus the "
-                           "catalogue rows whose markers look like data (386); "
-                           "full = everything (8384, default)")
+                      help="quick = hand-written checks only; standard = plus the "
+                           "catalogue rows whose markers look like data; "
+                           "full = everything (default)")
     scan.add_argument("--transport", default=None, choices=["py", "go"],
                       help="py = httpx in-process (default); go = external sidecar "
                            "(needs LOWHUNT_GOTP or lowhunt-gotp on PATH)")

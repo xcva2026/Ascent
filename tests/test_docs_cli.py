@@ -75,3 +75,28 @@ def test_documented_commands_parse(monkeypatch):
 
 def test_the_docs_mention_at_least_one_command():
     assert len(list(_examples())) > 20
+
+def test_scan_profile_help_does_not_hardcode_counts():
+    """Counts baked into --help went stale (156/386/8384 while the tree held
+    218/449/8401); the levels are described in words instead."""
+    parser = build_parser()
+    sub = next(action for action in parser._actions
+               if isinstance(action, argparse._SubParsersAction))
+    scan = sub.choices["scan"]
+    profile = next(action for action in scan._actions
+                   if "--profile" in action.option_strings)
+    text = profile.help
+    for word in ("quick", "standard", "full"):
+        assert word in text
+    assert not re.search(r"\d", text), text
+
+
+def test_doc_profiles_are_the_real_choices():
+    from lowhunt.config import ScanConfig
+    from lowhunt.registry import select
+
+    counts = [
+        len(select(ScanConfig(targets=["http://example.invalid"], profile=level)))
+        for level in ("quick", "standard", "full")
+    ]
+    assert counts[0] < counts[1] < counts[2]
