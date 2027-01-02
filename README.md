@@ -1,30 +1,47 @@
-# Ascent-1.0.0-b3
+# Ascent-1.0.0-b3-Pro
 
 [![lab](https://github.com/xcva2026/Ascent/actions/workflows/lab.yml/badge.svg)](https://github.com/xcva2026/Ascent/actions/workflows/lab.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-一个异步、插件化的 Web 暴露面扫描器，盯的是配置错误、信息泄露、缺失的安全控制这一档问题。结论不停留在口头：每一条都附上可复现的请求/响应证据。
+一个异步、插件化的 Web 暴露面扫描器：把散落在配置、协议、客户端和部署层面的风险收进同一份可复核的报告。结论不停留在口头，每条发现都带可回放的请求/响应证据，并能按证明强度、置信度与修复优先级排序。
 
-**亮点：**
-
-- **双层检查体系**——数百条手写检查叠在一个大型精选目录之上，从响应头、TLS 到 JWT 的常见暴露面都有人盯
-- **多格式报告**——一次扫描同时产出 JSON / SARIF / HTML / Markdown，中文标题可开
-- **离线重渲染**——`lowhunt report` 从已保存的 JSON 重新产出任意格式，并按严重度、置信度、证明级别过滤
-- **大目标友好**——限速、并发、断点续跑（`--deadline` / `--resume`）都是一等公民，跑一半也能接着来
-- **回归可对比**——本地历史库加 `lowhunt diff`，两次扫描的差异一目了然；带过期时间的基线让 CI 只对新增问题报警
-- **合规视角**——把发现映射到 WSTG / CWE / OWASP，并给出修复建议覆盖率
-- **侵入性可控**——`passive / safe / intrusive / dangerous` 四级阶梯，生产环境与 AI agent 各有自己的天花板
-- **密码学清单**——`lowhunt cbom` 从一次真实 TLS 握手导出 CycloneDX CBOM，标出过时算法与短密钥
-- **AI 暴露面**——覆盖 Ollama、Open WebUI、Gradio、Streamlit、vLLM、LiteLLM、MCP 端点与常见向量库的未授权暴露
-- **AI 可选**——本机 Ollama 提供摘要与裁决，也支持通过 MCP 把扫描器交给 AI agent；不装也不影响扫描
-- **覆盖防腐**——仓库自带一条召回率门禁，每个检查族都必须全数命中，覆盖不会悄悄烂掉
-
-Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconfigurations, information disclosure and missing security controls: hundreds of handwritten checks backed by a large curated catalogue keep watch over the common exposure surface, from response headers to TLS to JWT, and every finding attaches replayable request/response evidence. A single scan produces reports in JSON, SARIF, HTML and Markdown, optional local AI triage (via Ollama) is there when you want it, and an in-repo recall gate requires every check family to stay at full recall, so coverage cannot rot silently.
+Ascent-b3 is an async, plugin-driven web exposure scanner. Findings carry replayable request/response evidence, are ranked by proof strength, confidence and fix priority, and can be exported as JSON, SARIF, HTML, Markdown, CSV, JUnit or PDF. Optional local AI triage (Ollama), an MCP server for AI agents, compliance mapping and a baseline workflow are included; the scanner works without any of them.
 
 命令行入口为 `lowhunt`。
 
-**第一次用？** 照 [docs/usage.md](docs/usage.md) 的使用指南走一遍，五分钟出第一份报告。
+## 1.0.0-b3-Pro 带来了什么
+
+- **更宽的检测面**——在原有检查体系上补齐 API、客户端与服务端深度规则：OAuth 流程、GraphQL 批处理与 GET 变更、HTTP 方法覆盖、Content-Type 解析差异、反向标签劫持、DOM clobbering、CSP nonce 复用、登录限流与用户枚举、目录列举等；同时覆盖 Ollama、Open WebUI、Gradio、Streamlit、LiteLLM、MCP 端点与常见向量库等 AI 基础设施暴露面，以及 MTA-STS / TLS-RPT / DKIM 等邮件认证缺口。
+- **证据分级与收窄**——每条发现带置信度与证明级别（fingerprint / differential / confirmed），可用 `--min-confidence` / `--min-proof` 把报告收窄到「响应本身已证明」的那部分；JSON 报告附 `verdicts` 汇总。
+- **修复闭环**——所有报告开头是 **Fix first** 排序：按严重度、置信度、证明级别与常被利用的弱点类综合给出优先级，每条附理由，算式可手算复核；`lowhunt report` 可对已保存的 JSON 离线重渲染为 HTML / Markdown / SARIF / CSV / JUnit / PDF。
+- **回归与治理**——本地历史库、`lowhunt diff`、带过期时间的基线（过期后自动失效并提示复核）、WSTG / CWE / OWASP 合规映射与修复建议覆盖率，以及从真实 TLS 握手导出的 CycloneDX CBOM。
+- **侵入性可控**——`passive / safe / intrusive / dangerous` 四级阶梯；MCP 服务器默认封顶 `safe`、`standard` 档位与回环目标；命名账号只暴露账号名，口令留在服务端环境变量里。
+- **本地 AI 可选**——本机 Ollama 提供摘要、解释与裁决，生成长度有上限，不会让一个小模型把服务卡死；附带一套标注评测集校验判定质量。不装 AI 不影响任何扫描功能。
+- **可交互的控制台**——`lowhunt ui` 提供扫描、进度、结果筛选、按检查聚合、抽屉证据与复现命令、历史、差分、检查库、导出 CSV、AI 摘要，界面中英日三语。
+- **更稳的工程底座**——限速与并发、断点续跑（`--deadline` / `--resume`）、浏览器渲染抓取（`--render`）、Windows 日志降噪、发布包校验和，以及仓库自带的召回门禁、误报回归语料和黄金集，改检查不会悄悄改坏覆盖。
+
+## 教程
+
+第一次用？照 [docs/usage.md](docs/usage.md) 走一遍，五分钟出第一份报告。最短路径：
+
+```bash
+# 终端 A：仓库自带的演示靶场，只监听本机
+python examples/vulnerable_site.py --port 8900
+
+# 终端 B：扫一次，报告写到 reports/demo
+python -m lowhunt scan -u http://127.0.0.1:8900 --profile quick -o reports/demo
+```
+
+随后可以打开本地控制台，或换格式、做对比、生成修复优先级：
+
+```bash
+python -m lowhunt ui --no-open --port 8808
+lowhunt report reports/demo/*.json --format html,markdown,sarif,pdf -o reports/out
+lowhunt diff reports/old.json reports/new.json --fail-on-new medium
+```
+
+更完整的档位选择、登录态、代理、CI 集成、合规与基线用法见 [docs/usage.md](docs/usage.md)。
 
 ## 安装
 
@@ -34,6 +51,8 @@ Ascent-b3 is an async, plugin-driven web exposure scanner. It focuses on misconf
 pip install .
 # 开发时可以用可编辑安装
 pip install -e .
+# 需要 MCP 或靶场校验时
+pip install '.[mcp]'
 ```
 
 安装后可以直接用 `lowhunt` 命令。不安装也能在仓库根目录直接跑，但要先装运行时依赖（`pip install httpx rich PyYAML`，或直接 `pip install .`）：
@@ -43,26 +62,7 @@ python run.py --version
 python run.py                 # 自带靶场 + 一次扫描
 ```
 
-## 先跑一次看看
-
-仓库自带一个只监听本机的演示靶场，另开一个终端：
-
-```bash
-python examples/vulnerable_site.py --port 8900      # 终端 A
-python -m lowhunt scan -u http://127.0.0.1:8900 --profile quick -o reports/demo   # 终端 B
-```
-
-扫描完成后，控制台打印结果，JSON / SARIF / Markdown / HTML 四份报告写到 `reports/demo`。中文交互版一键脚本也可以直接用：`python 扫描.py`。
-
-`--profile` 控制检查范围：
-
-| 档位 | 范围 | 适合 |
-|---|---|---|
-| `quick` | 手写检查 | 第一次试跑、快速复查 |
-| `standard` | 手写检查 + 带数据信号的模板 | 日常扫描 |
-| `full`（默认） | 全部已注册检查 | 完整评估，耗时明显更长 |
-
-第一次用建议先 `--profile quick`；`full` 会跑很久，别在没确认目标时一上来就用它。
+从发布页下载的源码包请用同目录的 `SHA256SUMS` 校验一次再解压使用。
 
 ## 常用命令
 
@@ -154,7 +154,7 @@ accounts:
     sarif_file: lowhunt-report
 ```
 
-`--fail-on` 决定退出码，`--min-confidence` / `--min-proof` 可以把报告收窄到"响应本身已证明"的那部分发现。
+`--fail-on` 决定退出码，`--min-confidence` / `--min-proof` 可以把报告收窄到「响应本身已证明」的那部分发现。
 
 ## 合规、基线与安全边界
 
@@ -164,7 +164,7 @@ lowhunt scan -u https://site --compliance        # 扫描时顺带产出合规�
 lowhunt baseline create reports/....json -o baseline.json --ttl-days 30
 lowhunt scan -u https://site --baseline baseline.json
 lowhunt baseline check reports/....json --baseline baseline.json --fail-on-new medium
-lowhunt safety                                   # 侵入性四级阶梯与检查分布
+lowhunt safety                                   # 侵入性四级阶梯
 lowhunt scan -u https://site --safety-level passive
 lowhunt cbom https://site                        # CycloneDX CBOM
 ```
@@ -181,22 +181,19 @@ Windows PowerShell 的 `>` 重定向默认写出 UTF-16，配置加载会报编�
 
 生成的 `lowhunt.yaml` 可以改并发、限速、抓取范围、检查过滤、输出格式等（未列出的开关也有默认值）；同目录下的 `lowhunt.yaml`（或 `lowhunt.yml` / `.lowhunt.yaml`）会在扫描时自动读取，不写配置也能跑。
 
-## 输出
+## 注意事项
 
-控制台 / JSON / SARIF / HTML / Markdown 等格式，可按需组合：
-
-```bash
-lowhunt scan -u https://site --profile quick --format sarif,json --min-severity low --fail-on medium
-```
-
-## 边界
-
-- 只对你有授权的目标使用；`exploit` 类动作默认 dry-run，需要显式 `own_target` 才发送。
-- 本地 AI 摘要 / 裁决需要本机 Ollama；不装也能用，只是没有摘要/裁决。默认模型 `qwen2.5:7b`（`triage` 默认 `llama3.1`），可用 `--model` 指定本机已装的其他模型。
-- `history` / `db` 的本地库：源码运行时在仓库 `reports/lowhunt.db`，安装后在 `~/.lowhunt/reports/lowhunt.db`（可用环境变量 `LOWHUNT_HOME` 改位置）。
-- `--render` 需要本机有可用的浏览器；没有时会退回普通抓取。
-- `--transport go` 需要另行编译 Go 侧车二进制，源码包不含预编译文件。
-- 这是一个面向批量交付的扫描器。
+- **只扫描你有授权的目标**。这是负责人的底线，不是免责声明。`exploit` 类动作默认 dry-run，需要显式 `own_target` 才会发送；生产环境建议先 `--safety-level passive` 或 `safe`。
+- **控制请求强度**。对真实站点默认就有限速与页数上限；批量任务用 `--concurrency` / `--rate` / `--max-pages` / `--deadline` 自己再收一档，别让扫描器把对方打挂。
+- **报告与证据包属于敏感文件**。里面的请求/响应可能包含 Cookie、令牌、内网地址和业务数据；发出去之前确认脱敏与流转范围。
+- **基线会过期**。默认 30 天，过期后恢复告警并提示复核；别把基线当成永久免死金牌。
+- **本地 AI 需要自己装 Ollama**，默认模型按需在命令行指定；小模型可能慢或答非所问，结果只作参考，最终由人判断。
+- **浏览器相关功能需要本机有 Chrome/Edge**：`--render`、`report --format pdf`、`shot`；没有浏览器时 `--render` 会退回普通抓取，PDF 会明确报错。
+- **`--transport go` 需要自行编译 Go 侧车**，源码包不含预编译二进制。
+- **本地库位置**：源码运行时在 `reports/lowhunt.db`，安装后在 `~/.lowhunt/reports/lowhunt.db`，可用环境变量 `LOWHUNT_HOME` 改位置。
+- **误报与漏报都请复核**。扫描器给的是线索与证据，不是判决书；遇到可疑结论用 `--check` 单测、`lowhunt proof` 或报告里的复现命令验证。
+- **Windows 日志**：已过滤连接关闭期的噪声异常；如果你自己写脚本调用引擎，事件循环异常处理器由引擎装好即可。
+- **版本号说明**：发布名是 `1.0.0-b3-Pro`，Python 包元数据按 PEP 440 记录为 `1.0.0b3+pro`，两者是同一个版本。
 
 ## 许可
 

@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version
       description: Output of `lowhunt --version`
-      placeholder: "lowhunt 1.0.0-b3"
+      placeholder: "lowhunt 1.0.0-b3-Pro"
     validations:
       required: true
   - type: textarea

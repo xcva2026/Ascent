@@ -165,9 +165,18 @@ lowhunt init-config > lowhunt.yaml
 | 缺依赖报错 | `pip install httpx rich PyYAML` |
 | 配置文件编码报错 | 见第 7 节 PowerShell 坑 |
 
-## 9. 边界与许可
+## 9. 注意事项
 
 - **只对你有授权的目标使用**；`exploit` 类动作默认 dry-run，需要显式 `own_target` 才发送。
-- 这是面向批量交付的暴露面扫描器：不做 RCE 利用，不覆盖业务逻辑与深度越权。
-- `--transport go` 的 Go 侧车需要自行编译，源码包不含预编译文件。
+- 这是面向批量交付的暴露面扫描器：不做 RCE 利用，不覆盖业务逻辑与深度越权；扫描结果是线索和证据，不是判决书。
+- **生产目标先降档**：建议 `--safety-level passive` 或 `safe`，配合 `--concurrency` / `--rate` / `--max-pages` / `--deadline` 控制强度；`--safety-level` 四级为 `passive / safe / intrusive / dangerous`，默认保留 `dangerous` 以兼容旧行为。
+- **报告和证据包含敏感数据**：请求/响应里可能出现 Cookie、令牌、内网地址和业务内容，转发前自行脱敏并确认范围。
+- **基线不是永久豁免**：默认 30 天过期，过期后恢复告警并提示复核；过期规则可用 `lowhunt baseline list` 查看。
+- **AI 相关功能均为可选**：需要本机 Ollama；生成长度有上限（`num_predict`），小模型仍可能慢或答偏，用 `--model` 选合适模型，结论请人工复核。
+- **浏览器相关功能需要本机 Chrome/Edge**：`--render`、`report --format pdf`、`shot`；没有浏览器时 `--render` 退回普通抓取，PDF 明确报错，`shot` 报缺浏览器。
+- **配置编码**：Windows PowerShell 的 `>` 会写出 UTF-16，按第 7 节用 `Out-File -Encoding utf8`。
+- **本地数据位置**：`history` / `db` 的库在源码目录 `reports/lowhunt.db`，安装后在 `~/.lowhunt/reports/lowhunt.db`，可用 `LOWHUNT_HOME` 修改；控制台默认只监听本机，用 `--port` 改端口，暴露到非回环地址时请使用令牌保护。
+- **`--transport go` 的 Go 侧车需要自行编译**，源码包不含预编译文件。
+- **发布包校验**：从 Release 下载的 zip 请先用同一页面的 `SHA256SUMS` 校验。
+- **版本号说明**：发布名 `1.0.0-b3-Pro` 对应 Python 包元数据 `1.0.0b3+pro`，是同一版本的不同记法。
 - 许可：MIT，见 `LICENSE`。

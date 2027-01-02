@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-b3-Pro — 2027-01-02
+
+Release name **Ascent-1.0.0-b3-Pro** (tag `v1.0.0-b3-Pro`). Python package metadata
+records the PEP 440 form of the same version, `1.0.0b3+pro`.
 
 - Local-model calls now bound `/api/generate` with `options.num_predict` (1024)
   and a low temperature unless the caller supplies their own options. A small

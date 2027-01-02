@@ -9,7 +9,7 @@ Everything else (checks, reporters) is discovered at runtime.
 
 from __future__ import annotations
 
-__version__ = "1.0.0-b3"
+__version__ = "1.0.0-b3-Pro"
 __all__ = [
     "__version__",
     "ScanConfig",
