@@ -720,7 +720,6 @@ def cmd_audit(args: argparse.Namespace) -> int:
     """Ask a local model where a check's words and its code disagree."""
     from lowhunt import audit as audit_mod
     from lowhunt import triage as triage_mod
-    from lowhunt import triage as triage_mod
 
     try:
         with open(args.file, "r", encoding="utf-8") as handle:
