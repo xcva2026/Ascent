@@ -79,7 +79,7 @@ lowhunt doctor
 lowhunt scan -u URL --tags cors,headers
 lowhunt scan -u URL --check LH-FIL-001
 lowhunt diff reports/old.json reports/new.json --fail-on-new medium
-lowhunt report reports/scan.json --format html,markdown,sarif -o reports/out
+lowhunt report reports/scan.json --format html,markdown,sarif,pdf -o reports/out
 lowhunt scan -u URL --min-confidence confirmed --min-proof differential
 lowhunt init-config > lowhunt.yaml
 ```

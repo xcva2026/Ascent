@@ -1375,6 +1375,52 @@ def cmd_ui(args: argparse.Namespace) -> int:
     )
 
 
+def _print_pdf(result, out_dir: str, stem: str) -> tuple[str, str | None]:
+    """Print the HTML report to PDF with headless Chrome/Edge (yawast's trick).
+
+    The HTML is written to a temp file first because ``--print-to-pdf`` wants a
+    URL, and a file:// URL of the real artifact also leaves the HTML behind for
+    anyone who wants it. No browser is a clean error, not a silent skip.
+    """
+    import os
+    import subprocess
+    import tempfile
+
+    from lowhunt.browser.chrome import BrowserUnavailable, find_chrome
+    from lowhunt.report.html import HtmlReporter
+
+    try:
+        binary = find_chrome(None)
+    except Exception as exc:  # noqa: BLE001
+        return "", f"browser lookup failed: {exc}"
+    if not binary:
+        return "", ("PDF needs Chrome or Edge for headless printing; none found "
+                    "(set CHROME_PATH or install Edge/Chrome)")
+    os.makedirs(out_dir, exist_ok=True)
+    html_path = os.path.join(out_dir, stem + ".pdf.html")
+    try:
+        with open(html_path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(HtmlReporter(include_evidence=True).render(result))
+    except OSError as exc:
+        return "", f"could not write temporary HTML: {exc}"
+    pdf_path = os.path.join(out_dir, stem + ".pdf")
+    url = "file:///" + html_path.replace("\\", "/").lstrip("/")
+    command = [
+        binary, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf_path}", url,
+    ]
+    try:
+        done = subprocess.run(command, capture_output=True, text=True, timeout=90,
+                              check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return "", f"headless print failed: {exc}"
+    if not os.path.exists(pdf_path) or os.path.getsize(pdf_path) == 0:
+        detail = (done.stderr or done.stdout or "").strip()[-200:]
+        return "", f"headless print produced no PDF" + (f": {detail}" if detail else "")
+    os.unlink(html_path)
+    return pdf_path, None
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     """Re-render a saved JSON report into other formats, offline."""
     import os
@@ -1399,7 +1445,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     if not formats:
         print("error: no output format given", file=sys.stderr)
         return 2
-    known = set(available())
+    known = set(available()) | {"pdf"}
     unknown = [f for f in formats if f not in known]
     if unknown:
         print(
@@ -1419,10 +1465,16 @@ def cmd_report(args: argparse.Namespace) -> int:
         write_stem = stem + "-rerendered"
 
     try:
-        written = write_all(result, formats, out_dir, write_stem)
+        written = write_all(result, [f for f in formats if f != "pdf"], out_dir, write_stem)
     except Exception as exc:  # noqa: BLE001 - report the reason, not a traceback
         print(f"error: could not write report: {exc}", file=sys.stderr)
         return 2
+    if "pdf" in formats:
+        pdf_path, error = _print_pdf(result, out_dir, write_stem)
+        if error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        written.append(pdf_path)
     for path in written:
         print(path)
     if getattr(args, "print_console", False):

@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "name": "ollama_open_reports_model_access",
+      "target": "http://h/",
+      "checks": ["LH-AI-001"],
+      "pages": {
+        "http://h/api/tags": {
+          "status": 200,
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"models\":[{\"name\":\"llama3:latest\",\"model\":\"llama3:latest\",\"size\":4700000000}]}"
+        }
+      },
+      "expect_present": ["LH-AI-001"]
+    },
+    {
+      "name": "ollama_html_404_stays_quiet",
+      "target": "http://h/",
+      "checks": ["LH-AI-001"],
+      "pages": {
+        "http://h/api/tags": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>not found</body></html>"
+        }
+      },
+      "expect_absent": ["LH-AI-001"]
+    },
+    {
+      "name": "ollama_empty_model_list_stays_quiet",
+      "target": "http://h/",
+      "checks": ["LH-AI-001"],
+      "pages": {
+        "http://h/api/tags": {
+          "status": 200,
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"models\": []}"
+        }
+      },
+      "expect_absent": ["LH-AI-001"]
+    },
+    {
+      "name": "login_405_action_is_not_a_missing_rate_limit",
+      "target": "http://h/",
+      "checks": ["LH-ATH-001"],
+      "pages": {
+        "http://h/login": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body><form method=\"post\" action=\"/login\"><input name=\"user\"><input type=\"password\" name=\"password\"></form></body></html>",
+          "forms": [
+            {
+              "action": "/login",
+              "method": "post",
+              "fields": [
+                {"name": "user"},
+                {"name": "password", "type": "password"}
+              ]
+            }
+          ]
+        }
+      },
+      "posts": {
+        "POST http://h/login": {
+          "status": 405,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>method not allowed</body></html>"
+        }
+      },
+      "observe": ["http://h/login"],
+      "expect_absent": ["LH-ATH-001"]
+    },
+    {
+      "name": "login_without_throttle_is_reported",
+      "target": "http://h/",
+      "checks": ["LH-ATH-001"],
+      "pages": {
+        "http://h/login": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body><form method=\"post\" action=\"/login\"><input name=\"user\"><input type=\"password\" name=\"password\"></form></body></html>",
+          "forms": [
+            {
+              "action": "/login",
+              "method": "post",
+              "fields": [
+                {"name": "user"},
+                {"name": "password", "type": "password"}
+              ]
+            }
+          ]
+        }
+      },
+      "posts": {
+        "POST http://h/login": {
+          "status": 401,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>bad credentials</body></html>"
+        }
+      },
+      "observe": ["http://h/login"],
+      "expect_present": ["LH-ATH-001"]
+    },
+    {
+      "name": "numeric_boolean_sqli_is_confirmed",
+      "target": "http://h/",
+      "checks": ["LH-SQL-001"],
+      "pages": {
+        "http://h/bool?id=1": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item 1 ok</body></html>"
+        },
+        "http://h/bool?id=1%27": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item 1' not found</body></html>"
+        },
+        "http://h/bool?id=1%27+AND+%271%27%3D%271": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item 1' AND '1'='1 not found</body></html>"
+        },
+        "http://h/bool?id=1%27+AND+%271%27%3D%272": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item 1' AND '1'='2 not found</body></html>"
+        },
+        "http://h/bool?id=1+AND+1%3D1": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item 1 ok</body></html>"
+        },
+        "http://h/bool?id=1+AND+1%3D2": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>item missing</body></html>"
+        }
+      },
+      "observe": ["http://h/bool?id=1"],
+      "expect_present": ["LH-SQL-001"]
+    },
+    {
+      "name": "csp_nonce_reuse_across_two_pages",
+      "target": "http://h/",
+      "checks": ["LH-HDR-025"],
+      "pages": {
+        "http://h/a": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8",
+                      "Content-Security-Policy": "script-src 'nonce-LabStaticNonce2026'"},
+          "body": "<html><body>a</body></html>"
+        },
+        "http://h/b": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8",
+                      "Content-Security-Policy": "script-src 'nonce-LabStaticNonce2026'"},
+          "body": "<html><body>b</body></html>"
+        }
+      },
+      "observe": ["http://h/a", "http://h/b"],
+      "expect_present": ["LH-HDR-025"]
+    },
+    {
+      "name": "directory_listing_is_reported",
+      "target": "http://h/",
+      "checks": ["LH-EXPO-001"],
+      "pages": {
+        "http://h/uploads/": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><head><title>Index of /uploads/</title></head><body><a href=\"backup.zip\">backup.zip</a><a href=\"notes.txt\">notes.txt</a></body></html>"
+        }
+      },
+      "observe": ["http://h/uploads/"],
+      "expect_present": ["LH-EXPO-001"]
+    },
+    {
+      "name": "debug_switch_turns_on_diagnostics",
+      "target": "http://h/",
+      "checks": ["LH-INF-019"],
+      "pages": {
+        "http://h/debug-page": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body><p>off</p></body></html>"
+        },
+        "http://h/debug-page?debug=1": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>Traceback (most recent call last): File \"/srv/app/db.py\" SELECT * FROM users</body></html>"
+        },
+        "http://h/debug-page?_debug=1": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>still off</body></html>"
+        },
+        "http://h/debug-page?debug=true": {
+          "status": 200,
+          "headers": {"Content-Type": "text/html; charset=utf-8"},
+          "body": "<html><body>still off</body></html>"
+        }
+      },
+      "observe": ["http://h/debug-page"],
+      "expect_present": ["LH-INF-019"]
+    },
+    {
+      "name": "mcp_endpoint_refusing_auth_stays_quiet",
+      "target": "http://h/",
+      "checks": ["LH-AI-007"],
+      "posts": {
+        "POST http://h/mcp": {
+          "status": 401,
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"error\":\"unauthorized\"}"
+        }
+      },
+      "expect_absent": ["LH-AI-007"]
+    }
+  ]
+}

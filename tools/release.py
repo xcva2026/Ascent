@@ -121,6 +121,21 @@ def main(argv=None) -> int:
         published.parent.mkdir(parents=True, exist_ok=True)
         published.write_bytes(zip_path.read_bytes())
         print("published    %s" % published)
+        #: a checksum file travels with the artefact, the way yawast and
+        #: pq-doctor ship theirs: verify before you run.
+        sums = published.parent / "SHA256SUMS"
+        entries = {}
+        if sums.is_file():
+            for line in sums.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    digest_value, _, name = line.partition("  ")
+                    entries[name.strip()] = digest_value.strip()
+        entries[published.name] = digest
+        sums.write_text(
+            "".join(f"{entry}  {name}\n" for name, entry in sorted(entries.items())),
+            encoding="utf-8",
+        )
+        print("checksums    %s" % sums)
     return 0
 
 

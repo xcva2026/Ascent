@@ -70,9 +70,14 @@ class OllamaExposedCheck(TargetCheck):
             return []
         doc = _obj(snap.text(200_000))
         models = doc.get("models") if doc else None
-        if not isinstance(models, list):
+        if not isinstance(models, list) or not models:
+            # An empty "models" list is too easy to hit by accident on an unrelated
+            # JSON API; a real Ollama with zero models still answers, but staying
+            # quiet here costs little and keeps the rule about *model* access.
             return []
         names = [str(m.get("name") or m.get("model") or "") for m in models if isinstance(m, dict)]
+        if not names:
+            return []
         return [self.finding(
             url=url,
             summary="Ollama answers /api/tags with " + str(len(models)) + " model(s).",

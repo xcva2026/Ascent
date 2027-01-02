@@ -144,6 +144,6 @@ def test_report_command_applies_filters(tmp_path):
 def test_report_command_rejects_unknown_format(tmp_path, capsys):
     source = tmp_path / "scan.json"
     source.write_text(build_result().to_json(), encoding="utf-8")
-    code = cli_main(["report", str(source), "--format", "pdf", "-o", str(tmp_path / "x")])
+    code = cli_main(["report", str(source), "--format", "exe", "-o", str(tmp_path / "x")])
     assert code == 2
     assert "unknown format" in capsys.readouterr().err

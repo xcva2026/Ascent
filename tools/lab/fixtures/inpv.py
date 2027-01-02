@@ -46,6 +46,7 @@ HOME = """<html><body><h1>injection lab</h1>
 <li><a href="/jump?to=/safe">jump</a></li>
 <li><a href="/api/override">override</a></li>
 <li><a href="/api/ct-diff">ct diff</a></li>
+<li><a href="/bool?id=1">bool item</a></li>
 </ul></body></html>"""
 
 SQL_ERROR = (
@@ -154,6 +155,16 @@ def handle(path: str, query: dict[str, list[str]]):
             return (500, "<html><body><b>Notice</b>: unserialize(): Error at offset 0 "
                          "of " + str(len(data)) + " bytes</body></html>", BASE)
         return 200, "<html><body>import ok</body></html>", BASE
+    if path == "/bool":
+        #: Numeric-context boolean blind: the quote probe is treated as a bad id
+        #: (no error), the tautology returns the normal page, the contradiction
+        #: returns a different body with the same status.
+        ident = (query.get("id") or ["1"])[0]
+        if "'" in ident or '"' in ident:
+            return 200, "<html><body>item " + ident + " not found</body></html>", BASE
+        if "and 1=2" in ident.lower():
+            return 200, "<html><body>item missing</body></html>", BASE
+        return 200, "<html><body>item 1 ok</body></html>", BASE
     if path == "/smuggle":
         #: Served like any page on GET; the POST path is special-cased by the lab
         #: runner, which answers a double-framed request twice.
@@ -454,6 +465,14 @@ DEFECTS: tuple[Defect, ...] = (
         path="/api/ct-diff",
         expects=("LH-API-003",),
         summary="the same body grants admin as JSON but not as form-encoded",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INPV-026",
+        family="WSTG-INPV",
+        path="/bool?id=1",
+        expects=("LH-SQL-001",),
+        summary="a numeric-context tautology returns the page a contradiction does not",
         milestone="seeded",
     ),
 )

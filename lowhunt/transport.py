@@ -654,8 +654,26 @@ class Transport:
                 follow_redirects=False,
             ) as resp:
                 raw_body, truncated = await self._read_body(resp)
-                elapsed = (time.perf_counter() - started) * 1000.0
                 status = resp.status_code
+                # A response shorter than its declared Content-Length (when the
+                # bytes are the declared ones, not a decoded encoding) means the
+                # connection was cut mid-body. An empty 200 that "succeeds" is
+                # worse than an error: every JSON-reading rule silently misses.
+                # Surface it as retryable so the loop above sends it again.
+                declared = resp.headers.get("Content-Length")
+                encoding = (resp.headers.get("Content-Encoding") or "").strip().lower()
+                if (declared and declared.isdigit()
+                        and not truncated
+                        and int(declared) > len(raw_body)
+                        and method != "HEAD"
+                        and status not in (204, 304)
+                        and encoding in ("", "identity")):
+                    raise TransportError(
+                        method, url,
+                        f"response body cut mid-read: {len(raw_body)}/{declared} bytes",
+                        retryable=True,
+                    )
+                elapsed = (time.perf_counter() - started) * 1000.0
                 snapshot = Snapshot(
                     request=RequestRecord(
                         method=method,

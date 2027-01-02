@@ -92,7 +92,7 @@ lowhunt pack -r reports/site/report.json -o evidence/
 ```bash
 lowhunt explain LH-COR-001                                  # 某个检查是什么、怎么判
 lowhunt diff reports/old.json reports/new.json --fail-on-new medium   # 两次扫描对比
-lowhunt report reports/scan.json --format html,markdown,sarif -o reports/out  # 离线重渲染
+lowhunt report reports/scan.json --format html,markdown,sarif,pdf -o reports/out  # 离线重渲染（PDF 需本机 Chrome/Edge）
 lowhunt report reports/scan.json --min-confidence confirmed  # 只看响应本身已证明的发现
 lowhunt list-checks                                          # 全部检查清单
 lowhunt formats                                              # 全部输出格式
@@ -100,6 +100,8 @@ lowhunt cve --tech tomcat/7.0                                # 已知 CVE 对号
 lowhunt footprint -r report.json                             # 目标技术栈画像
 lowhunt history                                              # 历史扫描（本地库）
 ```
+
+Markdown / HTML 报告开头有一个 **Fix first** 排序块：按严重度 × 置信度 × 证明级别 × 「是否属于常被利用的弱点类」给出前几条该先修的发现，每条都带一句理由，排序算式是公开的、可手算复核。JSON 报告的 `fix_first` 字段是同一份排序。
 
 更多外围能力（子域、端口、服务识别、截图、APK、证据复核、AI 摘要）见 README「更多命令」一节。
 

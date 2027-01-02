@@ -28,10 +28,26 @@ class MarkdownReporter(Reporter):
             return "\n".join(out + self._empty(result))
 
         grouped = _group(result.sorted_findings())
+        out.extend(self._fix_first(result))
         out.extend(self._summary_table(grouped))
         out.extend(self._details(grouped))
         out.extend(_errors(result))
         return "\n".join(out)
+
+    @staticmethod
+    def _fix_first(result: ScanResult) -> list[str]:
+        """The ranked queue head, so the reader starts with an answer, not a table."""
+        ranked = result.fix_first(limit=5)
+        if not ranked:
+            return []
+        lines = ["## Fix first", "", "| Priority | ID | Title | Why |", "|---|---|---|---|"]
+        for item in ranked:
+            title = _md(i18n.check_title(str(item["check"]), str(item["title"])))
+            lines.append(
+                f"| {item['priority']} | `{item['check']}` | {title} | {item['why']} |"
+            )
+        lines.append("")
+        return lines
 
     # -- sections ---------------------------------------------------------- #
 

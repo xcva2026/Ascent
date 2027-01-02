@@ -5,7 +5,7 @@
 > ```
 > 手写检查        222 条（182 + API/客户端/服务端深度 18 + AI 暴露 14 + 邮件深度 3
 >                 + JWT/原型污染/window.open/证书密钥 5）
-> 分族实验室      12 族 · 215 行（214 seeded + 1 demoted）
+> 分族实验室      12 族 · 216 行（215 seeded + 1 demoted）
 > 手写规则覆盖    167 in lab · 10 not applicable · 45 dynamic · 0 uncovered
 > 召回门禁        12/12 家族 100%
 > ```

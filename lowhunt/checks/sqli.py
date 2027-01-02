@@ -103,8 +103,28 @@ class SqlInjectionCheck(ObservationCheck):
         return []
 
     async def _boolean(self, ctx, subject, name: str, value: str, base: str) -> Finding | None:
-        true_url = with_params(subject.url, {name: value + "' AND '1'='1"})
-        false_url = with_params(subject.url, {name: value + "' AND '1'='2"})
+        # A parameter can reach SQL in two quoting contexts: a string value needs
+        # the quote to break out, a numeric id does not and a quoted payload there
+        # is just a bad id - so numeric values try both, string values try theirs.
+        if value.isdigit():
+            pairs = (
+                ("' AND '1'='1", "' AND '1'='2", "string"),
+                (" AND 1=1", " AND 1=2", "numeric"),
+            )
+        else:
+            pairs = (("' AND '1'='1", "' AND '1'='2", "string"),)
+        for suffix_true, suffix_false, context in pairs:
+            found = await self._boolean_pair(ctx, subject, name, value, base,
+                                             suffix_true, suffix_false, context)
+            if found is not None:
+                return found
+        return None
+
+    async def _boolean_pair(self, ctx, subject, name: str, value: str, base: str,
+                            suffix_true: str, suffix_false: str,
+                            context: str) -> Finding | None:
+        true_url = with_params(subject.url, {name: value + suffix_true})
+        false_url = with_params(subject.url, {name: value + suffix_false})
         true_snap = await ctx.get(true_url, cache=False)
         false_snap = await ctx.get(false_url, cache=False)
         if true_snap is None or false_snap is None:
@@ -126,7 +146,8 @@ class SqlInjectionCheck(ObservationCheck):
                 summary=(
                     "A tautology in " + name + " returns the normal page while a "
                     "contradiction returns a different one, with the same status "
-                    "code. That is a boolean-based SQL injection."
+                    "code (" + context + "-context payload). That is a boolean-based "
+                    "SQL injection."
                 ),
                 confidence=Confidence.FIRM,
                 evidence=Evidence(
@@ -137,7 +158,7 @@ class SqlInjectionCheck(ObservationCheck):
                         "changed lines=" + str(compare(true_body, false_body).changed)
                     ),
                     matched=(true_url, false_url),
-                    note="quote + tautology vs contradiction, status preserved",
+                    note=context + "-context tautology vs contradiction, status preserved",
                 ),
                 slot="sqli-bool:" + name,
                 title="SQL injection (boolean-based) in " + name,

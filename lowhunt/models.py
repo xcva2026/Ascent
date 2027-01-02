@@ -510,6 +510,12 @@ class ScanResult:
         total = sum(weights[f.severity] for f in self.findings)
         return round(min(100.0, total), 1)
 
+    def fix_first(self, limit: int = 10) -> list[dict[str, Any]]:
+        """The ranked "fix first" list - what to open before anything else."""
+        from lowhunt.priority import fix_first
+
+        return fix_first(self.findings, limit)
+
     def verdicts(self) -> dict[str, Any]:
         """Counts per confidence and proof tier - the report's one-glance triage."""
         from lowhunt.proof import summarise
@@ -547,6 +553,7 @@ class ScanResult:
             "auth": self.auth,
             "metrics": self.metrics,
             "verdicts": self.verdicts(),
+            "fix_first": self.fix_first(),
             "findings": [
                 f.as_dict(include_evidence=include_evidence)
                 for f in self.sorted_findings()

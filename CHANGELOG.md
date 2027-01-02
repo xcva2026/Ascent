@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **Fix first**: every report now opens with a ranked queue (`priority.py`),
+  combining severity, confidence, proof tier and a "readily exploited class"
+  bump for CWEs with ready-made exploit patterns; JSON carries `fix_first`,
+  Markdown/HTML get a `## Fix first` table.
+- **Labeled adjudication eval** (`tools/ai_eval.py` + `tools/ai_eval_cases.json`):
+  ten labeled cases run the real pipeline and compare with reviewer verdicts;
+  pass@1 is asserted in the test suite, and `--model` is the seam for scoring a
+  local Ollama judge against the same labels.
+- Boolean-based SQL injection now also covers **numeric context**
+  (`1 AND 1=1` vs `1 AND 1=2`), with a planted recall-lab row; the string
+  context keeps its existing path.
+- False-positive regression corpus (`tests/test_fp_regression.py`): redirect
+  hops, 405/200-ok login actions, generic not-found pages, AI lookalikes and
+  actuator health must all stay quiet.
+- `lowhunt report --format pdf`: print the HTML report to PDF with headless
+  Chrome/Edge (no browser is a clean error).
+- `tools/release.py --publish` now writes a `SHA256SUMS` file next to the zip.
 - `lowhunt report <scan.json>`: re-render a saved JSON report offline into
   html / markdown / sarif / csv / junit / evidence-diff, with optional
   `--min-severity`, `--min-confidence` and `--min-proof` filters.
