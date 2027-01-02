@@ -789,9 +789,34 @@ function boot() {
   if (copyBtn) copyBtn.addEventListener("click", function () {
     var text = $("drawer-repro").textContent;
     if (!text || text === "—") return;
-    if (navigator.clipboard) navigator.clipboard.writeText(text);
-    copyBtn.textContent = T("drawer.copied");
-    setTimeout(function () { copyBtn.textContent = T("drawer.copy"); }, 1500);
+    var feedback = function (key) {
+      copyBtn.textContent = T(key);
+      setTimeout(function () { copyBtn.textContent = T("drawer.copy"); }, 1500);
+    };
+    var legacyCopy = function () {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    };
+    /* clipboard.writeText rejects when the tab is not focused; without a catch
+       that surfaced as an uncaught rejection in the console. */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        feedback("drawer.copied");
+      }).catch(function () {
+        feedback(legacyCopy() ? "drawer.copied" : "drawer.copyFail");
+      });
+    } else {
+      feedback(legacyCopy() ? "drawer.copied" : "drawer.copyFail");
+    }
   });
   var explainBtn = $("explain-btn");
   if (explainBtn) explainBtn.addEventListener("click", function () {

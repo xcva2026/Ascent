@@ -289,3 +289,97 @@ def test_profile_option_reaches_the_config():
     assert build_config({"profile": "standard"}).profile == "standard"
     assert build_config({}).profile == "full"
     assert build_config({"profile": "../../etc"}).profile == "full"
+
+
+def test_repro_returns_a_curl_for_a_stored_finding(console, site):
+    """`/api/v1/repro` used to index the result list itself, so every field came
+    back empty and the drawer's "build curl" produced nothing."""
+    base, _, _ = console
+    status, created = post(base + "/api/v1/jobs", {
+        "targets": site,
+        "options": {"profile": "quick", "concurrency": 2, "rate": 0, "max_pages": 2,
+                    "max_depth": 1, "min_severity": "info", "include_evidence": True},
+    })
+    assert status == 202, created
+    job_id = created["id"]
+    deadline = time.time() + 60
+    snapshot = {}
+    while time.time() < deadline:
+        snapshot = json.loads(get(base + "/api/v1/jobs/" + job_id + "?since=0")[1])
+        if snapshot["status"] in ("done", "error"):
+            break
+        time.sleep(0.3)
+    assert snapshot["status"] == "done", snapshot.get("error")
+    first = snapshot["results"][0]["findings"][0]
+
+    status, raw = get(base + "/api/v1/repro/" + job_id + "?i=0")
+    assert status == 200, raw
+    payload = json.loads(raw)
+    assert payload["check"] == first["check"]
+    assert payload["url"] == first["url"]
+    assert payload["command"].startswith("curl ")
+    assert payload["method"] in ("GET", "POST", "HEAD", "PUT", "DELETE", "OPTIONS")
+
+    status, _ = get(base + "/api/v1/repro/" + job_id + "?i=9999")
+    assert status == 404
+    status, _ = get(base + "/api/v1/repro/nosuchjob?i=0")
+    assert status == 404
+
+    # before the run has been reaped into history, the report is served from
+    # the live job instead of answering 404
+    status, body = get(base + "/api/v1/report/" + job_id + "?fmt=json")
+    assert status == 200
+    assert json.loads(body)["target"]["host"] == "127.0.0.1"
+
+    # before the run has been reaped into history, the report is served from
+    # the live job instead of answering 404
+    status, body = get(base + "/api/v1/report/" + job_id + "?fmt=json")
+    assert status == 200
+    assert json.loads(body)["target"]["host"] == "127.0.0.1"
+
+
+def test_repro_returns_a_curl_for_a_stored_finding(console, site):
+    """`/api/v1/repro` used to index the result list itself, so every field came
+    back empty and the drawer's "build curl" produced nothing."""
+    base, _, _ = console
+    status, created = post(base + "/api/v1/jobs", {
+        "targets": site,
+        "options": {"profile": "quick", "concurrency": 2, "rate": 0, "max_pages": 2,
+                    "max_depth": 1, "min_severity": "info", "include_evidence": True},
+    })
+    assert status == 202, created
+    job_id = created["id"]
+    deadline = time.time() + 60
+    snapshot = {}
+    while time.time() < deadline:
+        snapshot = json.loads(get(base + "/api/v1/jobs/" + job_id + "?since=0")[1])
+        if snapshot["status"] in ("done", "error"):
+            break
+        time.sleep(0.3)
+    assert snapshot["status"] == "done", snapshot.get("error")
+    first = snapshot["results"][0]["findings"][0]
+
+    status, raw = get(base + "/api/v1/repro/" + job_id + "?i=0")
+    assert status == 200, raw
+    payload = json.loads(raw)
+    assert payload["check"] == first["check"]
+    assert payload["url"] == first["url"]
+    assert payload["command"].startswith("curl ")
+    assert payload["method"] in ("GET", "POST", "HEAD", "PUT", "DELETE", "OPTIONS")
+
+    status, _ = get(base + "/api/v1/repro/" + job_id + "?i=9999")
+    assert status == 404
+    status, _ = get(base + "/api/v1/repro/nosuchjob?i=0")
+    assert status == 404
+
+    # before the run has been reaped into history, the report is served from
+    # the live job instead of answering 404
+    status, body = get(base + "/api/v1/report/" + job_id + "?fmt=json")
+    assert status == 200
+    assert json.loads(body)["target"]["host"] == "127.0.0.1"
+
+    # before the run has been reaped into history, the report is served from
+    # the live job instead of answering 404
+    status, body = get(base + "/api/v1/report/" + job_id + "?fmt=json")
+    assert status == 200
+    assert json.loads(body)["target"]["host"] == "127.0.0.1"

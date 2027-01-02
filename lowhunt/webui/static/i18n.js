@@ -59,7 +59,7 @@ window.LH_I18N = {
     "drawer.close": "关闭 ✕", "drawer.fix": "修复建议", "drawer.evidence": "证据",
     "drawer.none": "—", "drawer.noEvidence": "（未保留证据，可能关闭了证据开关）",
     "drawer.repro": "复现命令", "drawer.getRepro": "生成 curl", "drawer.copy": "复制",
-    "drawer.copied": "已复制", "drawer.reproFail": "无法生成复现命令",
+    "drawer.copied": "已复制", "drawer.copyFail": "复制失败，请手动复制", "drawer.reproFail": "无法生成复现命令",
     "drawer.openReport": "打开 HTML 报告", "drawer.explain": "AI 解释这条",
     "rail.keys": "快捷键", "lang.label": "语言"
   },
@@ -118,7 +118,7 @@ window.LH_I18N = {
     "drawer.close": "Close ✕", "drawer.fix": "Remediation", "drawer.evidence": "Evidence",
     "drawer.none": "—", "drawer.noEvidence": "(evidence not kept — it may be disabled)",
     "drawer.repro": "Reproduce", "drawer.getRepro": "Build curl", "drawer.copy": "Copy",
-    "drawer.copied": "Copied", "drawer.reproFail": "Could not build a repro command",
+    "drawer.copied": "Copied", "drawer.copyFail": "Copy failed \u2014 copy manually", "drawer.reproFail": "Could not build a repro command",
     "drawer.openReport": "Open HTML report", "drawer.explain": "Explain with AI",
     "rail.keys": "Keys", "lang.label": "Language"
   },
@@ -177,7 +177,7 @@ window.LH_I18N = {
     "drawer.close": "閉じる ✕", "drawer.fix": "修正案", "drawer.evidence": "証拠",
     "drawer.none": "—", "drawer.noEvidence": "（証拠は保存されていません）",
     "drawer.repro": "再現コマンド", "drawer.getRepro": "curl を生成", "drawer.copy": "コピー",
-    "drawer.copied": "コピー済み", "drawer.reproFail": "再現コマンドを生成できません",
+    "drawer.copied": "コピー済み", "drawer.copyFail": "コピーに失敗しました（手動でコピー）", "drawer.reproFail": "再現コマンドを生成できません",
     "drawer.openReport": "HTML レポートを開く", "drawer.explain": "AI で解説",
     "rail.keys": "ショートカット", "lang.label": "言語"
   }

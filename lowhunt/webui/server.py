@@ -275,13 +275,43 @@ class Api:
             "markdown": result.render_markdown(),
         })
 
+    def _report_paths(self, job_id: str) -> list[str]:
+        """Report files for a run: from history, or live from the job if still
+        too fresh to have been reaped into history.json."""
+        row = self.manager.find_history(job_id)
+        if row is not None:
+            return [str(p) for p in row.get("reports", [])]
+        job = self.manager.get(job_id)
+        return [str(p) for p in (job.reports if job else [])]
+
+    def _stored_findings(self, job_id: str) -> list[dict[str, Any]]:
+        """Flat list of findings for a run, in stored report order.
+
+        `load_detail` returns one payload per target (a list of result dicts),
+        not a list of findings - indexing it directly handed back the whole
+        result, so every field read off it (url, evidence) came back empty.
+        """
+        detail = self.manager.load_detail(job_id) or []
+        if isinstance(detail, dict):
+            detail = [detail]
+        findings: list[dict[str, Any]] = []
+        for item in detail:
+            if isinstance(item, dict) and isinstance(item.get("findings"), list):
+                findings.extend(item["findings"])
+        if not findings:
+            job = self.manager.get(job_id)
+            for result in (getattr(job, "results", None) or []):
+                if isinstance(result, dict) and isinstance(result.get("findings"), list):
+                    findings.extend(result["findings"])
+        return findings
+
     def report(self, job_id: str, fmt: str = "html") -> tuple[int, bytes, str]:
         """Serve a finished report inline, so the console can open it in a tab."""
-        row = self.manager.find_history(job_id)
-        if row is None:
+        reports = self._report_paths(job_id)
+        if not reports and self.manager.find_history(job_id) is None and self.manager.get(job_id) is None:
             return self._error("unknown run", 404)
         suffix = "." + fmt.lstrip(".")
-        for path in row.get("reports", []):
+        for path in reports:
             if str(path).lower().endswith(suffix) and os.path.isfile(path):
                 ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
                 if fmt == "html":
@@ -292,11 +322,9 @@ class Api:
 
     def repro(self, job_id: str, index: str) -> tuple[int, bytes, str]:
         """A copy-pasteable curl for one finding: the last mile of triage."""
-        row = self.manager.find_history(job_id)
-        if row is None:
+        if self.manager.find_history(job_id) is None and self.manager.get(job_id) is None:
             return self._error("unknown run", 404)
-        detail = self.manager.load_detail(job_id) or []
-        findings = detail if isinstance(detail, list) else detail.get("findings") or []
+        findings = self._stored_findings(job_id)
         try:
             finding = findings[int(index)]
         except (ValueError, IndexError):
@@ -347,8 +375,7 @@ class Api:
         job_id = str(body.get("job") or "").strip()
         if not model or not job_id:
             return self._error("model and job are required")
-        detail = self.manager.load_detail(job_id) or []
-        findings = detail if isinstance(detail, list) else detail.get("findings") or []
+        findings = self._stored_findings(job_id)
         try:
             finding = findings[int(body.get("index", 0))]
         except (ValueError, IndexError):

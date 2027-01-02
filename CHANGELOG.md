@@ -13,6 +13,13 @@
   check grouping act on the current filter, and a vanished job stops polling
   instead of leaving Start disabled. `tests/test_webui_assets.py` locks the
   label coverage and layout rules.
+- **Console repro/explain fixed**: `Api.repro` and `Api.explain` indexed the
+  per-target result list as if it were a finding list, so "Build curl" returned
+  an empty command and "Explain" got an empty finding. Findings are now
+  flattened across stored results (with a live-job fallback before a run is
+  reaped into history), report serving uses the same fallback, and the copy
+  button falls back to a selection copy with a visible failure label instead
+  of an unhandled clipboard rejection.
 - **HTML report fixes**: the HTML report now carries the same ranked
   `Fix first` table as Markdown/JSON, section headings and the rate-chart
   labels follow the report language (they were hardcoded English), and the
