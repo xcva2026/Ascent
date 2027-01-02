@@ -30,6 +30,8 @@ _DIAGNOSTIC = re.compile(
     re.I)
 _THROTTLE = re.compile(r"too many|rate limit|throttl|locked|try again later|"
                        r"请求过于频繁|账户锁定|操作过于频繁", re.I)
+_AUTH_FAILURE = re.compile(r"invalid|bad credential|incorrect|unknown user|login failed|"
+                           r"authentication fail|wrong password|认证失败|密码错误|用户名不存在", re.I)
 _PASSWORD_INPUT = re.compile(r"<input\b[^>]*>", re.I | re.S)
 _AUTOCOMPLETE = re.compile(r"\bautocomplete\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I)
 _DEBUG_FLAGS = ("debug=1", "_debug=1", "debug=true")
@@ -154,7 +156,9 @@ class LoginNoRateLimitCheck(ObservationCheck):
         if len(set(responses)) != 1:
             return []
         status, body = responses[0]
-        if status < 400 and ("Signed in" in body or "welcome" in body.lower()):
+        # An endpoint that answers 200 "ok" to every POST is not enforcing
+        # authentication at all - claiming "no rate limit" there would be noise.
+        if status < 400 and not _AUTH_FAILURE.search(body):
             return []
         return [self.finding(
             url=url,
