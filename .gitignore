@@ -36,7 +36,7 @@ lowhunt.iml
 .DS_Store
 
 # Native build artefacts
-sdk/rust/target/
+**/target/
 **/*.pdb
 **/*.rlib
 **/*.o
