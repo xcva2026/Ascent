@@ -99,3 +99,25 @@ def test_check_rows_declare_four_columns():
     assert block, "missing .check-row rule"
     columns = re.search(r"grid-template-columns:\s*([^;]+);", block.group(1))
     assert columns and len(_top_level_tokens(columns.group(1))) == 4
+
+
+def test_inflight_work_cannot_be_clobbered_by_a_late_response():
+    """Two races found by the browser flow, pinned as source invariants:
+    a poll answers for a job that is no longer current, and the async
+    restore-latest/history load lands after a new scan started."""
+    js = _read("app.js")
+    assert "if (jobId !== state.jobId) return;" in js
+    assert 'if (state.jobId || state.timer || state.status.kind === "live") return;' in js
+    assert 'if (state.timer || state.status.kind === "live")' in js
+    assert "if (snapshot && snapshot.id && state.jobId && snapshot.id !== state.jobId) return;" in js
+
+
+def test_inflight_work_cannot_be_clobbered_by_a_late_response():
+    """Two races found by the browser flow, pinned as source invariants:
+    a poll answers for a job that is no longer current, and the async
+    restore-latest/history load lands after a new scan started."""
+    js = _read("app.js")
+    assert "if (jobId !== state.jobId) return;" in js
+    assert 'if (state.jobId || state.timer || state.status.kind === "live") return;' in js
+    assert 'if (state.timer || state.status.kind === "live")' in js
+    assert "if (snapshot && snapshot.id && state.jobId && snapshot.id !== state.jobId) return;" in js

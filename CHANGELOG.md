@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Console race fixes found by a browser click-through: cancelling a scan and
+  starting a new one used to let the empty run's async "restore latest" history
+  load overwrite the new job id, so the fresh run showed as stopped with the old
+  run's state; polls now ignore answers for a job that is no longer current, and
+  restore/history loads are skipped while a scan is starting or running.
 - `lowhunt shot -o` now tolerates a destination without an extension (appends
   `.png`) or an existing directory (writes `shot-<url>.png` there). Chromium
   silently refuses both and exits 0, which surfaced as the misleading "browser

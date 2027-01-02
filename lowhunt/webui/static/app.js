@@ -96,7 +96,12 @@ function show(view, silent) {
 /* Opening #results before scanning shows the most recent stored run instead of
    an empty table - deep links are useful, empty states are not. */
 function restoreLatest() {
+  // Never restore over a run in progress: a cancelled/empty run shows the
+  // results view with 0 findings, and the async history load used to land after
+  // the user already started the next scan, replacing its job id with the old one.
+  if (state.jobId || state.timer || state.status.kind === "live") return;
   loadHistory().then(function () {
+    if (state.jobId || state.timer || state.status.kind === "live") return;
     if (!state.findings.length && state.history.length) openHistory(state.history[0].id);
   });
 }
@@ -230,7 +235,13 @@ function cancelScan() {
 
 function poll() {
   if (!state.jobId) return;
-  api("/api/v1/jobs/" + state.jobId + "?since=" + state.next).then(function (snapshot) {
+  var jobId = state.jobId;
+  var since = state.next;
+  api("/api/v1/jobs/" + jobId + "?since=" + since).then(function (snapshot) {
+    // A poll asked for job A can answer after the user already started job B;
+    // applying it would overwrite B's progress, clear its timer and show A's
+    // results as B's.
+    if (jobId !== state.jobId) return;
     state.pollFails = 0;
     state.next = snapshot.next || state.next;
     (snapshot.events || []).forEach(handleEvent);
@@ -248,6 +259,7 @@ function poll() {
       finish(snapshot);
     }
   }).catch(function (error) {
+    if (jobId !== state.jobId) return;
     // A vanished job (server restarted) or a dropped connection should not
     // leave the console polling forever with a disabled Start button.
     state.pollFails = (state.pollFails || 0) + 1;
@@ -263,6 +275,7 @@ function poll() {
 }
 
 function finish(snapshot) {
+  if (snapshot && snapshot.id && state.jobId && snapshot.id !== state.jobId) return;
   if (state.timer) { clearInterval(state.timer); state.timer = null; }
   $("cancel").disabled = true;
   $("start").disabled = false;
@@ -550,7 +563,12 @@ function renderHistory() {
 }
 
 function openHistory(id) {
+  if (state.timer || state.status.kind === "live") {
+    pushLog("warn", "扫描进行中，完成后再查看历史记录");
+    return;
+  }
   api("/api/v1/history/" + id).then(function (row) {
+    if (state.timer || state.status.kind === "live") return;
     state.jobId = id;
     state.reports = row.reports || [];
     state.results = row.detail || row.results || [];
