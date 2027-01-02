@@ -43,7 +43,7 @@ PREFIX_TO_FAMILY: dict[str, str] = {
     "HST": "CONF", "MIX": "CONF", "SEC": "CONF", "FIX": "CONF",
     "PROTO": "CONF", "WS": "CONF", "DES": "CONF", "DS": "CONF",
     "ZIP": "CONF", "EXP": "EXP", "DMP": "CONF", "CVE": "CONF",
-    "MASS": "CONF", "RPL": "CONF", "NUC": "CONF", "EXPO": "CONF",
+    "MASS": "CONF", "RPL": "CONF", "NUC": "CONF", "EXPO": "CONF", "AI": "EXP",
     # information gathering
     "INF": "INFO", "DOC": "INFO", "GIT": "INFO", "EML": "INFO",
     "JSC": "INFO", "TAKE": "INFO", "SRI": "INFO", "FRM": "INFO",

@@ -1,0 +1,83 @@
+name: "Ascent-b3 scan"
+description: >-
+  Run an Ascent-b3 web exposure scan against a target and fail the job when a
+  finding reaches the chosen severity. SARIF output can be uploaded to GitHub
+  code scanning in the next step.
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  target:
+    description: "URL to scan (http or https)"
+    required: true
+  profile:
+    description: "Scan profile: quick, standard or full"
+    default: "quick"
+  format:
+    description: "Comma separated report formats (sarif,json,markdown,html,...)"
+    default: "sarif,json"
+  output:
+    description: "Directory the reports are written to"
+    default: "lowhunt-report"
+  fail-on:
+    description: "Fail the step on findings at or above this severity (none, low, medium, high, critical)"
+    default: "high"
+  min-severity:
+    description: "Lowest severity to include in the report"
+    default: "info"
+  min-confidence:
+    description: "Lowest confidence to keep (tentative, firm, confirmed)"
+    default: "tentative"
+  safety-level:
+    description: "Intrusiveness ceiling (passive, safe, intrusive, dangerous)"
+    default: "safe"
+  python-version:
+    description: "Python version used to run the scanner"
+    default: "3.11"
+  extra-args:
+    description: "Extra arguments appended to the scan command"
+    default: ""
+
+outputs:
+  report-dir:
+    description: "Directory containing the generated reports"
+    value: ${{ inputs.output }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Ascent-b3
+      shell: bash
+      run: |
+        python -m pip install --disable-pip-version-check "${{ github.action_path }}"
+
+    - name: Scan target
+      shell: bash
+      env:
+        LH_TARGET: ${{ inputs.target }}
+        LH_PROFILE: ${{ inputs.profile }}
+        LH_FORMAT: ${{ inputs.format }}
+        LH_OUTPUT: ${{ inputs.output }}
+        LH_FAIL_ON: ${{ inputs.fail-on }}
+        LH_MIN_SEVERITY: ${{ inputs.min-severity }}
+        LH_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
+        LH_SAFETY: ${{ inputs.safety-level }}
+        LH_EXTRA: ${{ inputs.extra-args }}
+      run: |
+        # shellcheck disable=SC2086
+        lowhunt scan \
+          -u "$LH_TARGET" \
+          --profile "$LH_PROFILE" \
+          --format "$LH_FORMAT" \
+          -o "$LH_OUTPUT" \
+          --fail-on "$LH_FAIL_ON" \
+          --min-severity "$LH_MIN_SEVERITY" \
+          --min-confidence "$LH_MIN_CONFIDENCE" \
+          --safety-level "$LH_SAFETY" \
+          $LH_EXTRA

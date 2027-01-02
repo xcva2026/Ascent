@@ -236,6 +236,118 @@ DEFECTS: tuple[Defect, ...] = (
         summary="cloud access key literal in the page source",
         milestone="seeded",
     ),
+    Defect(
+        id="LAB-INFO-023",
+        family="WSTG-INFO",
+        path="/api/tags",
+        expects=("LH-AI-001",),
+        summary="Ollama lists its local models without authentication",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-024",
+        family="WSTG-INFO",
+        path="/auth",
+        expects=("LH-AI-002",),
+        summary="Open WebUI login page and version endpoint answer without a session",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-025",
+        family="WSTG-INFO",
+        path="/config",
+        expects=("LH-AI-003",),
+        summary="Gradio exposes its component graph at /config",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-026",
+        family="WSTG-INFO",
+        path="/_stcore/health",
+        expects=("LH-AI-004",),
+        summary="Streamlit health and host-config endpoints answer",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-027",
+        family="WSTG-INFO",
+        path="/v1/models",
+        expects=("LH-AI-005",),
+        summary="OpenAI-compatible inference server lists models without a key",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-028",
+        family="WSTG-INFO",
+        path="/health/liveliness",
+        expects=("LH-AI-006",),
+        summary="LiteLLM proxy answers with its signature liveliness string",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-029",
+        family="WSTG-INFO",
+        path="/mcp",
+        expects=("LH-AI-007",),
+        summary="MCP initialize succeeds over HTTP without credentials",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-030",
+        family="WSTG-INFO",
+        path="/collections",
+        expects=("LH-AI-008",),
+        summary="Qdrant lists its collections without an API key",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-031",
+        family="WSTG-INFO",
+        path="/v1/meta",
+        expects=("LH-AI-009",),
+        summary="Weaviate exposes node metadata and version",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-032",
+        family="WSTG-INFO",
+        path="/api/v1/heartbeat",
+        expects=("LH-AI-010",),
+        summary="Chroma heartbeat answers without authentication",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-033",
+        family="WSTG-INFO",
+        path="/system_stats",
+        expects=("LH-AI-011",),
+        summary="ComfyUI exposes its system and device inventory",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-034",
+        family="WSTG-INFO",
+        path="/props",
+        expects=("LH-AI-012",),
+        summary="llama.cpp server properties answer without authentication",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-035",
+        family="WSTG-INFO",
+        path="/api/v1/model",
+        expects=("LH-AI-013",),
+        summary="text-generation-webui reports its loaded model without a key",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-INFO-036",
+        family="WSTG-INFO",
+        path="/api/v1/chatflows",
+        expects=("LH-AI-014",),
+        summary="Flowise lists chatflows without authentication",
+        milestone="seeded",
+    ),
 )
 
 TEXT = ("Content-Type", "text/plain; charset=utf-8")
@@ -317,6 +429,85 @@ ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
     "/.git/HEAD": (200, "ref: refs/heads/main\n", (TEXT, ("Cache-Control", "no-store"))),
     "/backup.sql": (200, DUMP, (TEXT, ("Cache-Control", "no-store"))),
     "/.well-known/security.txt": (200, SECURITY_TXT, (TEXT, ("Cache-Control", "no-store"))),
+    # -- AI infrastructure that answered without authentication (2027-01-02) ----
+    "/api/tags": (
+        200,
+        '{"models":[{"name":"llama3:latest","model":"llama3:latest","size":4700000000}]}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/auth": (
+        200,
+        "<html><head><title>Open WebUI</title></head><body><h1>Open WebUI</h1>"
+        "<form method=post action=/auth><input name=email><input type=password name=password>"
+        "</form></body></html>",
+        BASE,
+    ),
+    "/api/version": (200, '{"version":"0.5.7"}', (JSON, ("Cache-Control", "no-store"))),
+    "/config": (
+        200,
+        '{"version":"4.44.1","components":[{"id":1,"type":"textbox"}],"dependencies":[]}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/_stcore/health": (200, "ok", (TEXT, ("Cache-Control", "no-store"))),
+    "/_stcore/host-config": (
+        200,
+        '{"allowedOrigins":["http://localhost:8501"],"useExternalAuthToken":false}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/v1/models": (
+        200,
+        '{"object":"list","data":[{"id":"meta-llama/Llama-3.1-8B","object":"model"}]}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/health/liveliness": (200, "I'm alive!", (TEXT, ("Cache-Control", "no-store"))),
+    "/collections": (
+        200,
+        '{"result":{"collections":[{"name":"docs"}]},"status":"ok"}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/v1/meta": (
+        200,
+        '{"hostname":"http://127.0.0.1:8080","version":"1.25.0","modules":{}}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/api/v1/heartbeat": (
+        200,
+        '{"nanosecond heartbeat":1767000000000000000}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/system_stats": (
+        200,
+        '{"system":{"os":"posix","comfyui_version":"0.3.10"},"devices":[{"name":"cuda:0"}]}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/props": (
+        200,
+        '{"default_generation_settings":{"n_ctx":4096},"total_slots":1,"model_path":"llama.gguf"}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/api/v1/model": (
+        200,
+        '{"result":"Llama-3.1-8B-Instruct"}',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
+    "/api/v1/chatflows": (
+        200,
+        '[{"id":"f1","name":"support-bot"}]',
+        (JSON, ("Cache-Control", "no-store")),
+    ),
 }
 
-__all__ = ["DEFECTS", "DNS_FIXTURE", "ROUTES"]
+
+def handle_post(path, form, raw="", headers=None):
+    """The MCP endpoint answers a JSON-RPC initialize without asking who called."""
+    if path != "/mcp":
+        return None
+    return (
+        200,
+        '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18",'
+        '"serverInfo":{"name":"lab-mcp","version":"1.0"},"capabilities":{}}}',
+        (JSON, ("Cache-Control", "no-store")),
+    )
+
+
+__all__ = ["DEFECTS", "DNS_FIXTURE", "ROUTES", "handle", "handle_post"]

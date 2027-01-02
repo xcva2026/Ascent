@@ -156,9 +156,11 @@ class LoginNoRateLimitCheck(ObservationCheck):
         if len(set(responses)) != 1:
             return []
         status, body = responses[0]
-        # An endpoint that answers 200 "ok" to every POST is not enforcing
-        # authentication at all - claiming "no rate limit" there would be noise.
-        if status < 400 and not _AUTH_FAILURE.search(body):
+        # A 404/405 means the form's action is not a login handler; a 200 "ok"
+        # means nothing is being checked at all. Neither is a rate-limit finding.
+        if status in (404, 405):
+            return []
+        if status not in (401, 403) and not _AUTH_FAILURE.search(body):
             return []
         return [self.finding(
             url=url,

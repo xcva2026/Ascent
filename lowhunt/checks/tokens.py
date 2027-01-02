@@ -39,6 +39,16 @@ def _b64url_decode(segment: str) -> bytes:
     return base64.urlsafe_b64decode(segment + padding)
 
 
+def iter_jwts(text: str) -> Iterable[str]:
+    """Every JWT-shaped token in ``text``, in order, without duplicates."""
+    seen: set[str] = set()
+    for match in _JWT.finditer(text or ""):
+        token = match.group(0)
+        if token not in seen:
+            seen.add(token)
+            yield token
+
+
 def decode_jwt(token: str) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """Best-effort header/payload decode. Never raises."""
     parts = token.split(".")

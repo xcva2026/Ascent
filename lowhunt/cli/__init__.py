@@ -45,6 +45,7 @@ from lowhunt.cli.commands import (
     cmd_baseline,
     cmd_safety,
     cmd_cbom,
+    cmd_report,
     cmd_ui,
 )
 from lowhunt.cli.parser import DEFAULT_CONFIG_YAML, build_parser
@@ -87,6 +88,7 @@ _HANDLERS = {
     "baseline": cmd_baseline,
     "safety": cmd_safety,
     "cbom": cmd_cbom,
+    "report": cmd_report,
     "list-checks": cmd_list_checks,
     "formats": cmd_formats,
     "kb": cmd_kb,

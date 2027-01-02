@@ -80,9 +80,15 @@ def test_registry_has_not_grown():
     # 8,363 -> 8,364 when LH-CVE-001 landed (tests/test_cveknown.py).
     # 8,365 -> 8,383 when eighteen API / client / server depth checks landed
     # (tests/test_depth_checks.py, each with a planted recall-lab fixture).
+    # 8,383 -> 8,397 when eleven AI-infrastructure exposure checks
+    # (tests/test_ai_exposure.py) and three mail-auth checks (tests/test_mail_depth.py)
+    # landed.
+    # 8,397 -> 8,405 when JWT key-pointer, prototype-pollution, window.open and
+    # certificate-key checks landed (tests/test_depth_checks.py, test_ai_exposure.py,
+    # test_checks_hardening.py).
     # Growth is allowed here only with a matching test, which is the point of
     # pinning it.
-    assert len(discover()) == 8383
+    assert len(discover()) == 8405
 
 
 def test_pending_checks_are_not_registered():

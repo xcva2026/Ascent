@@ -28,6 +28,7 @@ jobs:
           lowhunt baseline --help > /dev/null
           lowhunt safety --format json > /dev/null
           lowhunt cbom --help > /dev/null
+          lowhunt report --help > /dev/null
       - name: static checks
         run: python tools/lint.py
       - name: every WSTG family must stay at 100%
@@ -41,3 +42,5 @@ jobs:
           lowhunt scan -u http://127.0.0.1:8900 --profile quick --check LH-COR-001 \
             --format json --no-progress -o out
           test -n "$(ls out/*.json)"
+      - name: the fixed benchmark must stay at full recall
+        run: python tools/benchmark.py

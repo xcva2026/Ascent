@@ -1,0 +1,52 @@
+# Ascent-b3
+
+> Ascent-b3 is an async, plugin-driven web exposure scanner written in Python
+> 3.10+. It looks for misconfigurations, information disclosure and missing
+> security controls, attaches replayable request/response evidence to every
+> finding, and writes JSON, SARIF, HTML and Markdown reports. A local AI model
+> (Ollama) is optional; an MCP server lets AI agents drive the scanner under
+> operator-set rails.
+
+## Quick start
+
+- Install: `pip install .` (runtime deps: httpx, rich, PyYAML)
+- First scan: `lowhunt scan -u https://target --profile quick -o reports/site`
+- Demo lab: `python examples/vulnerable_site.py --port 8900` then scan
+  `http://127.0.0.1:8900`
+- Guide (Chinese): `docs/usage.md`
+
+## Main commands
+
+- `lowhunt scan` — scan one or more targets; `--profile quick|standard|full`,
+  `--safety-level passive|safe|intrusive|dangerous`, `--min-severity`,
+  `--min-confidence tentative|firm|confirmed`, `--min-proof
+  fingerprint|differential|confirmed`, `--fail-on <severity>`
+- `lowhunt report scan.json --format html,markdown,sarif` — re-render a saved
+  JSON report offline, optionally filtered by severity/confidence/proof
+- `lowhunt compliance scan.json` — map findings to WSTG / CWE / OWASP
+- `lowhunt baseline create|check|list` — expiring ignore rules for CI
+- `lowhunt diff old.json new.json` — compare two reports by fingerprint
+- `lowhunt cbom host:443` — CycloneDX 1.6 cryptographic bill of materials
+- `lowhunt mcp` — Model Context Protocol server over stdio; rails:
+  `--allow-target`, `--max-profile`, `--max-safety-level`, `--accounts`
+- `lowhunt list-checks`, `lowhunt explain <ID>`, `lowhunt doctor`
+
+## Check families (WSTG)
+
+CONF, ATHN, ATHZ, SESS, INPV, ERRH, CRYP, BUSL, CLNT, INFO, APIT, plus the
+project's exposure catalogue and AI-infrastructure checks (`LH-AI-*`).
+
+## Reports and evidence
+
+- Formats: console, json, sarif (2.1.0), markdown, html, csv, junit, vscode,
+  evidence-diff
+- Every finding carries a stable fingerprint, severity, confidence, proof tier
+  (confirmed / differential / fingerprint), CWE/OWASP ids, remediation and
+  request/response evidence.
+
+## Repository
+
+- Source: https://github.com/xcva2026/Ascent
+- License: MIT
+- Tests: `python -m pytest -q`; recall gate: `python tools/lab/gate.py`
+- GitHub Action: `action.yml` at the repository root

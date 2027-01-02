@@ -3,13 +3,15 @@
 > ## 2027-01-02 复核（最新；下方 12-06 / 12-05 均为历史快照）
 >
 > ```
-> 手写检查        200 条（182 + 本轮 API / 客户端 / 服务端深度规则 18 条）
-> 分族实验室      12 族 · 196 行（195 seeded + 1 demoted）
-> 手写规则覆盖    149 in lab · 6 not applicable · 45 dynamic · 0 uncovered
+> 手写检查        222 条（182 + API/客户端/服务端深度 18 + AI 暴露 14 + 邮件深度 3
+>                 + JWT/原型污染/window.open/证书密钥 5）
+> 分族实验室      12 族 · 215 行（214 seeded + 1 demoted）
+> 手写规则覆盖    167 in lab · 10 not applicable · 45 dynamic · 0 uncovered
 > 召回门禁        12/12 家族 100%
 > ```
 >
-> 本轮新增的检查均带独立 planted fixture，进 `tools/lab/gate.py` 门禁。
+> 本轮新增的检查大多带独立 planted fixture，进 `tools/lab/gate.py` 门禁；邮件深度与
+> TLS 证书密钥无法由 HTTP 靶场证明，改为单元测试覆盖并在 `coverage.py` 标注原因。
 
 > ## 2026-12-06 复核（本节为准，下方表格是 12-05 的快照，未逐行更新）
 >

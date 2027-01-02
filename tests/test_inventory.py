@@ -163,3 +163,24 @@ def test_actuator_health_is_not_env_exposure():
     router = FakeTransport(lambda url, kw: make_snapshot(url=url, body='{"status":"UP"}', headers=TEXT))
     assert run(ActuatorExposureCheck().run(
         context(transport=router), Target.parse("https://example.com/"))) == []
+
+
+# --------------------------------------------------------------------------- #
+# posture: repeated rows from one check have diminishing weight
+# --------------------------------------------------------------------------- #
+
+
+def test_repeated_findings_from_one_check_have_diminishing_weight():
+    from lowhunt.models import Finding, Severity
+    from lowhunt.posture import describe_findings, score_findings
+
+    def finding(check_id: str, severity: Severity) -> Finding:
+        return Finding(check_id=check_id, title="t", severity=severity,
+                       url="http://h/", summary="s")
+
+    single = score_findings([finding("LH-A-001", Severity.LOW)])
+    repeated = score_findings([finding("LH-A-001", Severity.LOW)] * 12)
+    distinct = score_findings([finding(f"LH-A-{i:03d}", Severity.LOW) for i in range(12)])
+    assert single == 98.0
+    assert repeated > distinct          # one noisy check cannot sink the grade alone
+    assert describe_findings([finding("LH-A-001", Severity.HIGH)])["grade"] == "B"

@@ -106,6 +106,43 @@ def javascript_uris(html: str) -> list[str]:
     return [" ".join(match.group(0).split())[:200] for match in _JS_URI.finditer(html)]
 
 
+_PROTO_SOURCE = re.compile(r"URLSearchParams|location\.(?:search|hash)|document\.referrer",
+                           re.I)
+_PROTO_SINK = re.compile(r"Object\.assign\s*\(|\$\.extend\s*\(|\$\.parseJSON\s*\(|"
+                         r"_\.merge\s*\(|deepMerge\s*\(", re.I)
+_PROTO_WINDOW = 240
+
+
+def prototype_pollution(scripts: Iterable[str]) -> list[str]:
+    """A merge sink fed by a URL source - the shape that enables __proto__ pollution."""
+    out: list[str] = []
+    for script in scripts:
+        for sink in _PROTO_SINK.finditer(script):
+            start = max(0, sink.start() - _PROTO_WINDOW // 2)
+            window = script[start:sink.start()] + script[sink.end():sink.end() + _PROTO_WINDOW]
+            if _PROTO_SOURCE.search(window):
+                out.append(" ".join(script[start:sink.end() + 80].split())[:220])
+                break
+    return out
+
+
+_WINDOW_OPEN = re.compile(r"window\.open\s*\(\s*([^,)]+)", re.I)
+_OPEN_SOURCE = re.compile(r"location\.|document\.URL|document\.referrer|URLSearchParams", re.I)
+
+
+def window_open_from_location(scripts: Iterable[str]) -> list[str]:
+    out: list[str] = []
+    for script in scripts:
+        for match in _WINDOW_OPEN.finditer(script):
+            # The source is often one statement earlier (`var next = location.hash;
+            # window.open(next)`), so look at a short window, not just the argument.
+            start = max(0, match.start() - 160)
+            window = script[start:match.end() + 80]
+            if _OPEN_SOURCE.search(window):
+                out.append(" ".join(script[match.start():match.end() + 60].split())[:200])
+    return out
+
+
 def _snippet(subject: Observation) -> str:
     return subject.snapshot.text(400_000) if not subject.snapshot.error else ""
 
@@ -240,6 +277,65 @@ class DocumentDomainCheck(ObservationCheck):
             confidence=Confidence.CONFIRMED,
             evidence=Evidence(request=subject.snapshot.request.render(), matched=tuple(hits)),
             slot="document-domain",
+        )]
+
+
+@register
+class PrototypePollutionCheck(ObservationCheck):
+    meta = CheckMeta(
+        id="LH-PROTO-002", name="Prototype pollution sink fed by URL input",
+        severity=Severity.MEDIUM,
+        summary=("Inline script merges URL-derived data into an object with a generic "
+                 "merge function. A parameter named `__proto__` or `constructor.prototype` "
+                 "can then add properties to every object in the page, which frequently "
+                 "turns into script execution or an authentication bypass."),
+        remediation=("Merge with an explicit key allowlist, reject `__proto__`, `constructor` "
+                     "and `prototype` keys, and use `Object.create(null)` or a Map for "
+                     "dictionary data."),
+        cwe=("CWE-1321",), owasp=("A03:2021",), tags=("client-side", "dom", "prototype"),
+        cost=0,
+    )
+
+    async def run(self, ctx: CheckContext, subject: Observation) -> Iterable[Finding]:
+        hits = prototype_pollution(subject.inline_js or ())[:3]
+        if not hits:
+            return []
+        return [self.finding(
+            url=subject.url,
+            summary="A merge function is fed by a URL source without key filtering.",
+            confidence=Confidence.TENTATIVE,
+            evidence=Evidence(request=subject.snapshot.request.render(),
+                              matched=tuple(hits),
+                              note="Confirm the merged keys reach a prototype-pollution sink."),
+            slot="prototype-pollution",
+        )]
+
+
+@register
+class WindowOpenFromLocationCheck(ObservationCheck):
+    meta = CheckMeta(
+        id="LH-CLT-007", name="window.open target built from the URL",
+        severity=Severity.LOW,
+        summary=("Inline script passes location-derived text to window.open. An attacker "
+                 "who can append a query or fragment controls the tab that opens, which "
+                 "is a DOM open redirect and a phishing primitive."),
+        remediation=("Resolve the destination against a fixed allowlist of paths and "
+                     "reject absolute URLs, `javascript:` and `data:` schemes."),
+        cwe=("CWE-601",), owasp=("A01:2021",), tags=("client-side", "dom", "redirect"),
+        cost=0,
+    )
+
+    async def run(self, ctx: CheckContext, subject: Observation) -> Iterable[Finding]:
+        hits = window_open_from_location(subject.inline_js or ())[:3]
+        if not hits:
+            return []
+        return [self.finding(
+            url=subject.url,
+            summary="window.open receives a location-derived target.",
+            confidence=Confidence.TENTATIVE,
+            evidence=Evidence(request=subject.snapshot.request.render(),
+                              matched=tuple(hits)),
+            slot="window-open-location",
         )]
 
 

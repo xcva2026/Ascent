@@ -223,6 +223,8 @@ def _apply_overrides(config: ScanConfig, args: argparse.Namespace) -> ScanConfig
         "resume": True if getattr(args, "resume", False) else None,
         "state_dir": getattr(args, "state_dir", None),
         "min_severity": args.min_severity,
+        "min_confidence": getattr(args, "min_confidence", None),
+        "min_proof": getattr(args, "min_proof", None),
         "tags": ([t.strip() for t in args.tags.split(",") if t.strip()]
                  if args.tags else None),
         "proxy": args.proxy,
@@ -655,6 +657,7 @@ def cmd_mcp(args: argparse.Namespace) -> int:
         max_pages_cap=int(getattr(args, "max_pages_cap", 25)),
         output_dir=getattr(args, "output", "reports"),
         max_safety_level=getattr(args, "max_safety_level", "safe"),
+        accounts_file=getattr(args, "accounts", "") or "",
     )
 
 
@@ -1372,6 +1375,61 @@ def cmd_ui(args: argparse.Namespace) -> int:
     )
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    """Re-render a saved JSON report into other formats, offline."""
+    import os
+
+    from lowhunt.report import available, write_all
+    from lowhunt.report import reload as reload_mod
+    from lowhunt.report.console import ConsoleReporter
+
+    try:
+        result = reload_mod.load(args.report)
+        reload_mod.apply_filters(
+            result,
+            min_severity=getattr(args, "min_severity", None),
+            min_confidence=getattr(args, "min_confidence", None),
+            min_proof=getattr(args, "min_proof", None),
+        )
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    formats = [f.strip().lower() for f in (args.format or "").split(",") if f.strip()]
+    if not formats:
+        print("error: no output format given", file=sys.stderr)
+        return 2
+    known = set(available())
+    unknown = [f for f in formats if f not in known]
+    if unknown:
+        print(
+            f"error: unknown format(s): {', '.join(unknown)} "
+            f"(choose from {', '.join(sorted(known))})",
+            file=sys.stderr,
+        )
+        return 2
+
+    source = os.path.abspath(args.report)
+    out_dir = os.path.abspath(args.output) if args.output else os.path.dirname(source)
+    stem = os.path.splitext(os.path.basename(source))[0]
+    # Writing json back into the same directory would overwrite the input; use a
+    # distinct stem for that one case instead of refusing a legitimate request.
+    write_stem = stem
+    if "json" in formats and out_dir == os.path.dirname(source):
+        write_stem = stem + "-rerendered"
+
+    try:
+        written = write_all(result, formats, out_dir, write_stem)
+    except Exception as exc:  # noqa: BLE001 - report the reason, not a traceback
+        print(f"error: could not write report: {exc}", file=sys.stderr)
+        return 2
+    for path in written:
+        print(path)
+    if getattr(args, "print_console", False):
+        print(ConsoleReporter(include_evidence=False).render(result))
+    return 0
+
+
 __all__ = [
     "cmd_ui",
     "cmd_diff",
@@ -1382,4 +1440,5 @@ __all__ = [
     "cmd_kb",
     "cmd_db",
     "cmd_scan",
+    "cmd_report",
 ]

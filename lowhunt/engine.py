@@ -46,7 +46,7 @@ DATASTORE_PORTS = {6379: "redis", 11211: "memcached", 9200: "elasticsearch"}
 def datastore_check_services() -> frozenset[str]:
     """Services LH-DS-001 knows how to ask. One place, so the engine cannot drift."""
     return frozenset({"redis", "memcached", "elasticsearch"})
-from lowhunt.posture import describe as posture_describe
+from lowhunt.posture import describe_findings as posture_describe_findings
 from lowhunt.surface import Surface, harvest as surface_harvest, script_endpoints
 from lowhunt.models import Finding, Observation, ScanResult, Target
 from lowhunt.registry import select
@@ -72,6 +72,20 @@ _BRUTE_MAX_HITS = 25
 FindingHook = Callable[[Finding], None]
 PageHook = Callable[[int, str, int], None]
 ErrorHook = Callable[[str], None]
+
+
+def apply_verdict_floors(findings: Iterable[Finding], config: ScanConfig) -> list[Finding]:
+    """Keep findings at or above the confidence floor and no weaker than min_proof.
+
+    Both floors default to "keep everything", so this is a no-op unless the
+    operator (or a CI gate) asked for a narrower report.
+    """
+    from lowhunt.proof import PROOF_ORDER, classify
+
+    conf_floor = config.min_confidence_enum
+    kept = [f for f in findings if f.confidence.value >= conf_floor.value]
+    ceiling = PROOF_ORDER.index(config.min_proof_enum)
+    return [f for f in kept if PROOF_ORDER.index(classify(f)) <= ceiling]
 
 
 class ScanEngine:
@@ -264,6 +278,15 @@ class ScanEngine:
             LOG.debug("dropped %d finding(s) below %s", before - len(result.findings),
                       floor.label)
 
+        # Confidence and proof floors are opt-in (their defaults keep everything).
+        # They exist for CI: `--min-confidence confirmed` leaves only the findings
+        # the response itself proves, without changing which checks run.
+        before = len(result.findings)
+        result.findings = apply_verdict_floors(result.findings, self.config)
+        if before != len(result.findings):
+            LOG.debug("dropped %d finding(s) below confidence/proof floor",
+                      before - len(result.findings))
+
         result.stats = transport.stats
         # ``_run_target_checks`` counts into ``result.stats`` before the transport
         # stats replace it, so carry the tally across instead of losing it.
@@ -309,7 +332,7 @@ class ScanEngine:
             except Exception as error:  # noqa: BLE001 - memory is optional
                 LOG.debug("feedback unavailable: %s", error)
         result.surface = surface.as_dict()
-        posture = posture_describe(result.counts())
+        posture = posture_describe_findings(result.findings)
         result.grade = str(posture["grade"])
         result.score = float(posture["score"])
 

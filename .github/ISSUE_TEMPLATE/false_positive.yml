@@ -1,0 +1,35 @@
+name: False positive / false negative
+description: A check fired on something that is not a problem, or missed something it should find
+labels: ["check-quality"]
+body:
+  - type: input
+    id: check
+    attributes:
+      label: Check id
+      description: The `check` field of the finding (for example LH-COR-001)
+      placeholder: LH-XXX-001
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - False positive (reported, but not a real issue)
+        - False negative (should have been reported)
+        - Wrong severity / confidence
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The request/response pair from the JSON report, or the response that should have triggered the rule. Redact secrets.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "lowhunt 1.0.0-b3"

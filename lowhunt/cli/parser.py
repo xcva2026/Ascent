@@ -103,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_baseline(sub)
     _add_safety(sub)
     _add_cbom(sub)
+    _add_report(sub)
     return parser
 
 
@@ -162,6 +163,12 @@ def _add_scan(sub, parser: argparse.ArgumentParser) -> None:
     scan.add_argument("--min-severity", default=None,
                       choices=["info", "low", "medium", "high", "critical"],
                       help="lowest severity to report")
+    scan.add_argument("--min-confidence", default=None,
+                      choices=["tentative", "firm", "confirmed"],
+                      help="lowest confidence to keep (default: tentative)")
+    scan.add_argument("--min-proof", default=None,
+                      choices=["fingerprint", "differential", "confirmed"],
+                      help="weakest proof tier to keep (default: fingerprint)")
     scan.add_argument("--check", action="append", default=[], metavar="ID",
                       help="run only this check (repeatable)")
     scan.add_argument("--skip", action="append", default=[], metavar="ID",
@@ -460,6 +467,9 @@ def _add_mcp(sub) -> None:
                           "(default: safe; dangerous needs an explicit pass)")
     mcp.add_argument("--max-pages-cap", type=int, default=25, metavar="N",
                      help="ceiling on the max_pages an agent may request (default: 25)")
+    mcp.add_argument("--accounts", default="", metavar="YAML",
+                     help="YAML file of named sign-in accounts agents may use by "
+                          "name (credentials stay on the server)")
     mcp.add_argument("-o", "--output", default="reports", metavar="DIR",
                      help="where agent scan reports are written")
 
@@ -512,6 +522,30 @@ def _add_cbom(sub) -> None:
     cbom.add_argument("--timeout", type=float, default=8.0)
     cbom.add_argument("-o", "--output", default=None, metavar="FILE",
                       help="write to this file instead of stdout")
+
+
+def _add_report(sub) -> None:
+    rep = sub.add_parser(
+        "report",
+        help="re-render a saved JSON report into other formats, offline",
+    )
+    rep.add_argument("report", metavar="REPORT.json",
+                     help="a JSON report produced by 'lowhunt scan'")
+    rep.add_argument("--format", default="html,markdown,sarif",
+                     help="comma separated formats (default: html,markdown,sarif)")
+    rep.add_argument("-o", "--output", default=None, metavar="DIR",
+                     help="output directory (default: next to the JSON report)")
+    rep.add_argument("--min-severity", default=None,
+                     choices=["info", "low", "medium", "high", "critical"],
+                     help="drop findings below this severity")
+    rep.add_argument("--min-confidence", default=None,
+                     choices=["tentative", "firm", "confirmed"],
+                     help="drop findings below this confidence")
+    rep.add_argument("--min-proof", default=None,
+                     choices=["fingerprint", "differential", "confirmed"],
+                     help="drop findings below this proof tier")
+    rep.add_argument("--print", dest="print_console", action="store_true",
+                     help="also print the console summary to stdout")
 
 
 __all__ = ["DEFAULT_CONFIG_YAML", "build_parser"]

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the scanner does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste credentials, internal hostnames or full reports from
+        third-party systems. Redact evidence before sharing it.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `lowhunt --version`
+      placeholder: "lowhunt 1.0.0-b3"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and configuration
+      description: The exact command line and any YAML config that was in use
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the error message or the relevant finding from the JSON report
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - CLI scan
+        - Report / export
+        - MCP server
+        - Web console / desktop shell
+        - Other

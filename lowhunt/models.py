@@ -173,6 +173,9 @@ class Finding:
     tags: tuple[str, ...] = ()
     evidence: Evidence = field(default_factory=Evidence)
     meta: Mapping[str, Any] = field(default_factory=dict)
+    #: set when a finding is rebuilt from a saved report, so its id survives the
+    #: round trip even though the slot that produced it was stripped on write
+    stable_id: str = ""
 
     # -- identity ---------------------------------------------------------- #
 
@@ -183,6 +186,8 @@ class Finding:
 
     @property
     def fingerprint(self) -> str:
+        if self.stable_id:
+            return self.stable_id
         material = "|".join(
             (self.check_id, _shape_url(self.url), self.discriminator)
         )
@@ -505,6 +510,21 @@ class ScanResult:
         total = sum(weights[f.severity] for f in self.findings)
         return round(min(100.0, total), 1)
 
+    def verdicts(self) -> dict[str, Any]:
+        """Counts per confidence and proof tier - the report's one-glance triage."""
+        from lowhunt.proof import summarise
+
+        by_confidence = {level.name.lower(): 0 for level in Confidence}
+        for finding in self.findings:
+            label = finding.confidence.name.lower()
+            by_confidence[label] = by_confidence.get(label, 0) + 1
+        proof_summary = summarise(self.findings)
+        return {
+            "confidence": by_confidence,
+            "proof": proof_summary["counts"],
+            "weakest_proof": proof_summary["weakest"],
+        }
+
     def to_json(self, *, include_evidence: bool = True) -> str:
         payload = {
             "tool": "lowhunt",
@@ -526,6 +546,7 @@ class ScanResult:
             "surface": self.surface,
             "auth": self.auth,
             "metrics": self.metrics,
+            "verdicts": self.verdicts(),
             "findings": [
                 f.as_dict(include_evidence=include_evidence)
                 for f in self.sorted_findings()

@@ -28,6 +28,7 @@ from lowhunt.checks.hardening import (
     GraphQLFieldSuggestionCheck,
     WeakCipherCheck,
     WeakProtocolCheck,
+    cert_key_is_weak,
     cipher_is_weak,
     protocol_is_weak,
 )
@@ -245,3 +246,15 @@ def test_tls_checks_skip_plain_http():
     target = Target.parse("http://example.com/")
     assert run(WeakProtocolCheck().run(ctx, target)) == []
     assert run(WeakCipherCheck().run(ctx, target)) == []
+
+
+def test_cert_key_classifier():
+    assert cert_key_is_weak(1024, "sha256", "RSAPublicKey")
+    assert cert_key_is_weak(2048, "sha1", "RSAPublicKey")
+    assert cert_key_is_weak(192, "sha256", "EllipticCurvePublicKey")
+    assert not cert_key_is_weak(2048, "sha256", "RSAPublicKey")
+    assert not cert_key_is_weak(256, "sha256", "EllipticCurvePublicKey")
+    assert not cert_key_is_weak(None, "", "")
+    from lowhunt.checks.hardening import WeakCertificateKeyCheck
+
+    assert WeakCertificateKeyCheck.meta.id == "LH-TLS-006"

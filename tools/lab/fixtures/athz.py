@@ -48,11 +48,11 @@ def handle(path: str, query: dict[str, list[str]], headers: dict[str, str]):
     The cookie value is not checked - that is the defect: bob's session reads alice's
     order as if it were his own.
     """
-    if path in ("/orders/1", "/invoices/7"):
+    if path in ("/orders/1", "/orders/2", "/invoices/7"):
         cookie = {k.lower(): v for k, v in headers.items()}.get("cookie", "")
         if "session=" not in cookie:
             return 401, FORBIDDEN, BASE
-        return 200, ORDER if path == "/orders/1" else INVOICE, BASE
+        return 200, INVOICE if path == "/invoices/7" else ORDER, BASE
     return None
 
 
@@ -71,6 +71,14 @@ DEFECTS: tuple[Defect, ...] = (
         path="/invoices/7",
         expects=("LH-IDR-001",),
         summary="the same hole on a second listed resource",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-ATHZ-003",
+        family="WSTG-ATHZ",
+        path="/orders/2",
+        expects=("LH-IDR-001",),
+        summary="a numeric sibling id the operator never listed is just as open",
         milestone="seeded",
     ),
 )

@@ -12,7 +12,8 @@ import os
 from dataclasses import asdict, dataclass, field, fields, replace
 from typing import Any, Mapping
 
-from lowhunt.models import Severity
+from lowhunt.models import Confidence, Severity
+from lowhunt.proof import Proof
 
 DEFAULT_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -130,6 +131,10 @@ class ScanConfig:
     enable: list[str] = field(default_factory=list)     # empty = all default
     disable: list[str] = field(default_factory=list)
     min_severity: str = "info"
+    #: lowest confidence to keep: tentative | firm | confirmed
+    min_confidence: str = "tentative"
+    #: weakest proof tier to keep: fingerprint | differential | confirmed
+    min_proof: str = "fingerprint"
     tags: list[str] = field(default_factory=list)
     #: enables state-changing verbs (PUT/DELETE) in the method probe
     aggressive: bool = False
@@ -189,6 +194,8 @@ class ScanConfig:
         self.recover_after = max(5, int(self.recover_after))
         self.retries = max(0, int(self.retries))
         self.min_severity = Severity.parse(self.min_severity).name.lower()
+        self.min_confidence = str(self.min_confidence).strip().lower()
+        self.min_proof = str(self.min_proof).strip().lower()
         self.formats = [f.lower() for f in self.formats]
         self.extra_headers = {
             str(k): str(v) for k, v in (self.extra_headers or {}).items() if k
@@ -199,6 +206,14 @@ class ScanConfig:
     @property
     def min_severity_enum(self) -> Severity:
         return Severity.parse(self.min_severity)
+
+    @property
+    def min_confidence_enum(self) -> Confidence:
+        return Confidence[self.min_confidence.upper()]
+
+    @property
+    def min_proof_enum(self) -> Proof:
+        return Proof(self.min_proof)
 
     @property
     def base_headers(self) -> dict[str, str]:
@@ -310,6 +325,18 @@ class ScanConfig:
         for fmt in self.formats:
             if fmt not in SUPPORTED_FORMATS:
                 problems.append(f"unknown output format: {fmt!r}")
+        if self.min_confidence.upper() not in Confidence.__members__:
+            problems.append(
+                f"unknown min_confidence: {self.min_confidence!r} "
+                "(choose from tentative, firm, confirmed)"
+            )
+        try:
+            Proof(self.min_proof)
+        except ValueError:
+            problems.append(
+                f"unknown min_proof: {self.min_proof!r} "
+                "(choose from fingerprint, differential, confirmed)"
+            )
         from lowhunt.safety import SafetyLevel
 
         try:

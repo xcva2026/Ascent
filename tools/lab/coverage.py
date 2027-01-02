@@ -21,7 +21,11 @@ NOT_APPLICABLE: dict[str, str] = {
     "LH-TLS-002": "the lab speaks plaintext HTTP",
     "LH-TLS-003": "needs a server that negotiates TLS 1.0",
     "LH-TLS-004": "needs a server offering weak cipher suites",
+    "LH-TLS-006": "lab certificate is RSA-2048/SHA-256; covered by tests/test_checks_hardening.py",
     "LH-EML-001": "needs a real DNS zone with a large TXT record",
+    "LH-EML-002": "needs a real DNS zone (MTA-STS TXT record); covered by tests/test_mail_depth.py",
+    "LH-EML-003": "needs a real DNS zone (TLS-RPT TXT record); covered by tests/test_mail_depth.py",
+    "LH-EML-004": "needs a real DNS zone (DKIM selector TXT records); covered by tests/test_mail_depth.py",
     "LH-DS-001": "needs a datastore port; covered by tests/test_datastore.py",
     "LH-CVE-001": "needs a pinned component version; covered by tests/test_cveknown.py",
 }

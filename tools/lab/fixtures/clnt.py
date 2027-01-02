@@ -42,6 +42,10 @@ HOME = """<html><body><h1>client lab</h1>
 <li><a href="/domain">sso</a></li>
 <li><a href="/js-uri">action</a></li>
 <li><a href="/autocomplete">sign in</a></li>
+<li><a href="/jwt-jku">api token</a></li>
+<li><a href="/jwt-jwk">api token 2</a></li>
+<li><a href="/proto-merge">merge</a></li>
+<li><a href="/window-open">open</a></li>
 </ul></body></html>"""
 
 #: eval on a value the page itself built: the classic sink that turns a string bug
@@ -198,6 +202,38 @@ DEFECTS: tuple[Defect, ...] = (
         summary="password input allows browser autocomplete",
         milestone="seeded",
     ),
+    Defect(
+        id="LAB-CLNT-018",
+        family="WSTG-CLNT",
+        path="/jwt-jku",
+        expects=("LH-TOK-005",),
+        summary="a JWT header points the verifier at a remote jku URL",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-019",
+        family="WSTG-CLNT",
+        path="/jwt-jwk",
+        expects=("LH-TOK-006",),
+        summary="a JWT header embeds its own jwk key",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-020",
+        family="WSTG-CLNT",
+        path="/proto-merge",
+        expects=("LH-PROTO-002",),
+        summary="URL query parameters are merged into an object with Object.assign",
+        milestone="seeded",
+    ),
+    Defect(
+        id="LAB-CLNT-021",
+        family="WSTG-CLNT",
+        path="/window-open",
+        expects=("LH-CLT-007",),
+        summary="window.open receives a target built from location.hash",
+        milestone="seeded",
+    ),
 )
 
 #: A dashboard that writes the fragment into the DOM: the classic DOM XSS pair.
@@ -308,6 +344,35 @@ ROUTES: dict[str, tuple[int, str, tuple[tuple[str, str], ...]]] = {
         200,
         '<html><body><h1>sign in</h1><form method="post" action="/login">'
         '<input name="user"><input type="password" name="password"></form></body></html>',
+        BASE,
+    ),
+    "/jwt-jku": (
+        200,
+        '<html><body><h1>api token</h1><script>var t = "'
+        'eyJhbGciOiJSUzI1NiIsImprdSI6Imh0dHBzOi8va2V5cy5leGFtcGxlLnRlc3Qvandrcy5qc29uIn0'
+        '.eyJzdWIiOiIxIiwiZXhwIjoxOTk5OTk5OTk5fQ.c2ln";</script></body></html>',
+        BASE,
+    ),
+    "/jwt-jwk": (
+        200,
+        '<html><body><h1>api token</h1><script>var t = "'
+        'eyJhbGciOiJSUzI1NiIsImp3ayI6eyJrdHkiOiJSU0EiLCJuIjoiYWJjIiwiZSI6IkFRQUIifX0'
+        '.eyJzdWIiOiIxIiwiZXhwIjoxOTk5OTk5OTk5fQ.c2ln";</script></body></html>',
+        BASE,
+    ),
+    "/proto-merge": (
+        200,
+        "<html><body><h1>merge</h1><script>"
+        "var params = new URLSearchParams(location.search);"
+        "var target = {}; Object.assign(target, Object.fromEntries(params));"
+        "</script></body></html>",
+        BASE,
+    ),
+    "/window-open": (
+        200,
+        "<html><body><h1>open</h1><script>"
+        'var next = location.hash.slice(1); window.open(next);'
+        "</script></body></html>",
         BASE,
     ),
 }

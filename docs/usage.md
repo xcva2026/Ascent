@@ -92,6 +92,8 @@ lowhunt pack -r reports/site/report.json -o evidence/
 ```bash
 lowhunt explain LH-COR-001                                  # 某个检查是什么、怎么判
 lowhunt diff reports/old.json reports/new.json --fail-on-new medium   # 两次扫描对比
+lowhunt report reports/scan.json --format html,markdown,sarif -o reports/out  # 离线重渲染
+lowhunt report reports/scan.json --min-confidence confirmed  # 只看响应本身已证明的发现
 lowhunt list-checks                                          # 全部检查清单
 lowhunt formats                                              # 全部输出格式
 lowhunt cve --tech tomcat/7.0                                # 已知 CVE 对号
@@ -112,7 +114,9 @@ lowhunt ask -r report.json -q "which finding should I fix first?"
 
 默认模型 `qwen2.5:7b`，可用 `--model` 换成本机已装的其他模型。没有 Ollama 时工具一切功能可用，只是没有 AI 摘要/裁决。
 
-此外 `lowhunt mcp` 把扫描器作为 MCP 工具交给 Claude Code 这类 AI agent：agent 能列检查、解释检查、跑扫描、读摘要与合规视图。四条硬栏杆（`--allow-target` 默认只许扫本机回环；`--max-profile` 默认封顶 `standard`；`--max-safety-level` 默认 `safe`；`--max-pages-cap` 限制页数）在启动时定死，agent 改不了。需要先装可选依赖：`pip install 'ascent-b3[mcp]'`。
+此外 `lowhunt mcp` 把扫描器作为 MCP 工具交给 Claude Code 这类 AI agent：agent 能列检查、解释检查、跑扫描、翻看结果与证据。四条硬栏杆（`--allow-target` 默认只许扫本机回环；`--max-profile` 默认封顶 `standard`；`--max-safety-level` 默认 `safe`；`--max-pages-cap` 限制页数）在启动时定死，agent 改不了。需要先装可选依赖：`pip install 'ascent-b3[mcp]'`。
+
+需要登录态时加 `--accounts accounts.yaml`：agent 只传账号名，口令从服务端环境变量读取，账号绑定允许的主机，任何工具都不会返回口令。工具列表：`list_checks`、`explain_check`、`scan_target`、`list_scans`、`get_results`、`get_finding`、`list_accounts`。
 
 ## 6.1 合规、基线与侵入性边界
 
@@ -128,6 +132,14 @@ lowhunt cbom https://site                        # 导出 CycloneDX CBOM
 ```
 
 基线规则默认 30 天过期，过期后不会再抑制对应发现，并提示复核。对生产目标建议 `--safety-level passive` 或 `safe`，把会写状态、发攻击载荷的检查挡在门外。
+
+CI 里还可以按置信度与证明级别收窄报告：
+
+```bash
+lowhunt scan -u https://site --min-confidence confirmed --min-proof differential
+```
+
+`--min-confidence`（`tentative` / `firm` / `confirmed`）过滤启发式发现，`--min-proof`（`fingerprint` / `differential` / `confirmed`）过滤证明强度。两个开关默认都不过滤；JSON 报告的 `verdicts` 字段会给出各档数量与最弱证明级别。
 
 ## 7. 配置文件
 

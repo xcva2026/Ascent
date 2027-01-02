@@ -13,7 +13,7 @@ from urllib.parse import quote
 import pytest
 
 from lowhunt import compliance
-from lowhunt.checks import api_depth, client_depth, server_depth
+from lowhunt.checks import api_depth, client_depth, server_depth, token_depth
 from lowhunt.config import ScanConfig
 from lowhunt.headers import Headers
 from lowhunt.models import Observation
@@ -264,3 +264,58 @@ async def test_debug_parameter_check_requires_diagnostic_gain():
     assert not await server_depth.DebugParameterCheck().run(
         FakeCtx({("GET", probed): snap(probed, "<p>still off</p>")}),
         obs(base, "<p>off</p>", headers=html_headers))
+
+
+JKU_TOKEN = (
+    "eyJhbGciOiJSUzI1NiIsImprdSI6Imh0dHBzOi8va2V5cy5leGFtcGxlLnRlc3Qvandrcy5qc29uIn0"
+    ".eyJzdWIiOiIxIiwiZXhwIjoxOTk5OTk5OTk5fQ.c2ln"
+)
+JWK_TOKEN = (
+    "eyJhbGciOiJSUzI1NiIsImp3ayI6eyJrdHkiOiJSU0EiLCJuIjoiYWJjIiwiZSI6IkFRQUIifX0"
+    ".eyJzdWIiOiIxIiwiZXhwIjoxOTk5OTk5OTk5fQ.c2ln"
+)
+
+
+@pytest.mark.asyncio
+async def test_jwt_key_pointer_checks():
+    hits = await token_depth.JwtRemoteKeyCheck().run(
+        FakeCtx(), obs("http://h/jwt", f'<script>var t="{JKU_TOKEN}";</script>'))
+    assert len(hits) == 1 and hits[0].check_id == "LH-TOK-005"
+    assert not await token_depth.JwtRemoteKeyCheck().run(
+        FakeCtx(), obs("http://h/jwt", f'<script>var t="{JWK_TOKEN}";</script>'))
+
+    hits = await token_depth.JwtEmbeddedKeyCheck().run(
+        FakeCtx(), obs("http://h/jwt", f'<script>var t="{JWK_TOKEN}";</script>'))
+    assert len(hits) == 1 and hits[0].check_id == "LH-TOK-006"
+    assert not await token_depth.JwtEmbeddedKeyCheck().run(
+        FakeCtx(), obs("http://h/jwt", f'<script>var t="{JKU_TOKEN}";</script>'))
+
+
+def test_prototype_pollution_helper_and_check():
+    scripts = ('var p = new URLSearchParams(location.search);'
+               ' Object.assign(target, Object.fromEntries(p));',)
+    assert len(client_depth.prototype_pollution(scripts)) == 1
+    assert not client_depth.prototype_pollution(("Object.assign({}, {a: 1});",))
+
+
+@pytest.mark.asyncio
+async def test_prototype_pollution_check():
+    page = obs("http://h/proto", "<html></html>", inline_js=(
+        'var p = new URLSearchParams(location.search); Object.assign(t, Object.fromEntries(p));',
+    ))
+    hits = await client_depth.PrototypePollutionCheck().run(FakeCtx(), page)
+    assert len(hits) == 1 and hits[0].check_id == "LH-PROTO-002"
+
+
+def test_window_open_helper_and_check():
+    assert len(client_depth.window_open_from_location(
+        ("window.open(location.hash.slice(1));",))) == 1
+    assert not client_depth.window_open_from_location(("window.open('/docs');",))
+
+
+@pytest.mark.asyncio
+async def test_window_open_check_emits_lh_clt_007():
+    page = obs("http://h/window", "<html></html>",
+               inline_js=("var next = location.hash.slice(1); window.open(next);",))
+    hits = await client_depth.WindowOpenFromLocationCheck().run(FakeCtx(), page)
+    assert len(hits) == 1 and hits[0].check_id == "LH-CLT-007"

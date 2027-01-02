@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- `lowhunt report <scan.json>`: re-render a saved JSON report offline into
+  html / markdown / sarif / csv / junit / evidence-diff, with optional
+  `--min-severity`, `--min-confidence` and `--min-proof` filters.
+- Confidence and proof floors on `scan` (`--min-confidence`, `--min-proof`) and
+  a `verdicts` block in the JSON report (counts per confidence tier, per proof
+  tier and the weakest tier present).
+- AI infrastructure exposure checks (`LH-AI-001`..`LH-AI-014`): Ollama,
+  Open WebUI, Gradio, Streamlit, OpenAI-compatible inference servers, LiteLLM,
+  MCP over HTTP, Qdrant, Weaviate, Chroma, ComfyUI, llama.cpp,
+  text-generation-webui and Flowise answering without authentication. Each has
+  a planted fixture in the recall lab.
+- Token and client depth: JWT `jku`/`x5u` key-pointer and embedded `jwk`
+  (`LH-TOK-005`, `LH-TOK-006`), prototype-pollution merge sink (`LH-PROTO-002`),
+  `window.open` fed from the URL (`LH-CLT-007`), and weak certificate key /
+  signature detection (`LH-TLS-006`).
+- Mail authentication depth (`LH-EML-002`..`LH-EML-004`): MTA-STS, TLS-RPT and
+  DKIM selector records, with unit tests for the DNS-record logic.
+- MCP server: `list_scans`, `get_results` and `get_finding` tools plus a
+  `scan_id` on every scan, and `--accounts <yaml>` for named sign-in accounts
+  (password from an environment variable, host-bound, never returned to the
+  agent); `list_accounts` exposes names and hosts only.
+- Repository governance: composite GitHub Action (`action.yml`), `SECURITY.md`,
+  `CONTRIBUTING.md`, `CITATION.cff`, `llms.txt`, and README badges.
 - Deeper detection rules across API, client-side and deployment surfaces:
   OAuth implicit flow and missing PKCE, GraphQL batching and GET mutations,
   method-override and Content-Type parser differentials, reverse tabnabbing,

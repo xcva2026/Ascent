@@ -1,16 +1,22 @@
 # Ascent-1.0.0-b3
 
+[![lab](https://github.com/xcva2026/Ascent/actions/workflows/lab.yml/badge.svg)](https://github.com/xcva2026/Ascent/actions/workflows/lab.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 一个异步、插件化的 Web 暴露面扫描器，盯的是配置错误、信息泄露、缺失的安全控制这一档问题。结论不停留在口头：每一条都附上可复现的请求/响应证据。
 
 **亮点：**
 
 - **双层检查体系**——数百条手写检查叠在一个大型精选目录之上，从响应头、TLS 到 JWT 的常见暴露面都有人盯
 - **多格式报告**——一次扫描同时产出 JSON / SARIF / HTML / Markdown，中文标题可开
+- **离线重渲染**——`lowhunt report` 从已保存的 JSON 重新产出任意格式，并按严重度、置信度、证明级别过滤
 - **大目标友好**——限速、并发、断点续跑（`--deadline` / `--resume`）都是一等公民，跑一半也能接着来
 - **回归可对比**——本地历史库加 `lowhunt diff`，两次扫描的差异一目了然；带过期时间的基线让 CI 只对新增问题报警
 - **合规视角**——把发现映射到 WSTG / CWE / OWASP，并给出修复建议覆盖率
 - **侵入性可控**——`passive / safe / intrusive / dangerous` 四级阶梯，生产环境与 AI agent 各有自己的天花板
 - **密码学清单**——`lowhunt cbom` 从一次真实 TLS 握手导出 CycloneDX CBOM，标出过时算法与短密钥
+- **AI 暴露面**——覆盖 Ollama、Open WebUI、Gradio、Streamlit、vLLM、LiteLLM、MCP 端点与常见向量库的未授权暴露
 - **AI 可选**——本机 Ollama 提供摘要与裁决，也支持通过 MCP 把扫描器交给 AI agent；不装也不影响扫描
 - **覆盖防腐**——仓库自带一条召回率门禁，每个检查族都必须全数命中，覆盖不会悄悄烂掉
 
@@ -73,6 +79,8 @@ lowhunt doctor
 lowhunt scan -u URL --tags cors,headers
 lowhunt scan -u URL --check LH-FIL-001
 lowhunt diff reports/old.json reports/new.json --fail-on-new medium
+lowhunt report reports/scan.json --format html,markdown,sarif -o reports/out
+lowhunt scan -u URL --min-confidence confirmed --min-proof differential
 lowhunt init-config > lowhunt.yaml
 ```
 
@@ -107,7 +115,7 @@ lowhunt mcp --allow-target '*.staging.example.com'
 
 ## 给 AI agent
 
-`lowhunt mcp` 通过 Model Context Protocol 把扫描器交给 Claude Code、Cursor 这类 AI agent：agent 能列检查、解释检查、跑一次扫描并拿到结果摘要与报告路径。
+`lowhunt mcp` 通过 Model Context Protocol 把扫描器交给 Claude Code、Cursor 这类 AI agent：agent 能列检查、解释检查、跑一次扫描，再用 `get_results` / `get_finding` 翻看结果与证据。
 
 ```bash
 pip install 'ascent-b3[mcp]'
@@ -115,6 +123,38 @@ claude mcp add lowhunt -- lowhunt mcp --allow-target '*.staging.example.com'
 ```
 
 四条硬栏杆在服务启动时定死，agent 自己改不了：**没有 `--allow-target` 时只许扫本机回环**（127.0.0.1 / localhost）；**`--max-profile`（默认 `standard`）**封顶档位；**`--max-safety-level`（默认 `safe`）**挡住侵入性检查；**`--max-pages-cap`** 限制抓取页数。目标白名单之外的请求会被拒绝并说明原因。
+
+需要登录态时，用 `--accounts` 指定一份账号配置：agent 只传账号名，口令留在服务端环境变量里，账号还绑定允许使用的主机，任何工具都不会把口令回给 agent。
+
+```yaml
+# accounts.yaml
+accounts:
+  - name: alice
+    username: alice
+    password_env: ALICE_PASSWORD
+    hosts: [app.staging.example.com]
+    login_url: /login
+    success_marker: Signed in
+```
+
+## GitHub Action
+
+仓库自带一个复合 Action，可直接在流水线里扫描并上传 SARIF：
+
+```yaml
+- uses: xcva2026/Ascent@main
+  with:
+    target: https://staging.example.com
+    profile: quick
+    fail-on: high
+    safety-level: safe
+- uses: github/codeql-action/upload-sarif@v4
+  if: always()
+  with:
+    sarif_file: lowhunt-report
+```
+
+`--fail-on` 决定退出码，`--min-confidence` / `--min-proof` 可以把报告收窄到"响应本身已证明"的那部分发现。
 
 ## 合规、基线与安全边界
 

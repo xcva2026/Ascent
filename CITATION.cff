@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Ascent-b3 in research or a report, please cite it as below."
+title: "Ascent-b3: an async, plugin-driven web exposure scanner"
+type: software
+version: "1.0.0-b3"
+license: MIT
+repository-code: "https://github.com/xcva2026/Ascent"
+url: "https://github.com/xcva2026/Ascent"
+authors:
+  - name: "Ascent-b3 contributors"
+keywords:
+  - web security
+  - vulnerability scanner
+  - DAST
+  - OWASP WSTG
+  - SARIF
+  - MCP
+abstract: >-
+  Ascent-b3 scans web applications for misconfigurations, information disclosure
+  and missing security controls. It combines handwritten checks with a curated
+  catalogue, attaches replayable request/response evidence to every finding,
+  writes JSON, SARIF, HTML and Markdown reports, and ships a recall lab that
+  keeps every check family at full coverage.
