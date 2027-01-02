@@ -35,7 +35,7 @@ lab = ["cryptography>=3.4"]
 # `lowhunt mcp` speaks the Model Context Protocol so AI agents can run scans.
 # The serve() import targets the v1 API (mcp.server.fastmcp.FastMCP); 2.x
 # renamed it to MCPServer, and the wider client ecosystem still speaks v1.
-mcp = ["mcp>=1.2,<2"]
+mcp = ["mcp>=1.2,<3"]
 
 [project.scripts]
 lowhunt = "lowhunt.cli:main"
