@@ -55,6 +55,14 @@ def capture(url: str, dest: str | pathlib.Path, *, browser: str = "",
     # Absolute: Chromium resolves --screenshot against its own working directory, and a
     # relative path silently lands somewhere else (it did, once).
     target = pathlib.Path(dest).resolve()
+    # Chromium refuses to write when the target is a directory or has no extension,
+    # and exits 0, which used to read as "the browser exited without writing a file".
+    if target.is_dir():
+        from lowhunt.utils import slugify
+
+        target = target / ("shot-" + slugify(url, 40) + ".png")
+    elif not target.suffix:
+        target = target.with_suffix(".png")
     target.parent.mkdir(parents=True, exist_ok=True)
     profile = tempfile.mkdtemp(prefix="lowhunt-shot-")
     command = [binary, "--headless=new", "--disable-gpu", "--no-sandbox",

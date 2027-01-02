@@ -69,3 +69,43 @@ def test_a_shot_can_be_added_to_a_package_and_verified(tmp_path: pathlib.Path) -
     assert manifest["shots"][0]["url"] == "http://h/"
     result = evidence.verify(pack)
     assert result["ok"] is True
+
+
+def test_a_destination_without_an_extension_gets_png(tmp_path):
+    payload = b"\x89PNG" + b"x" * 2000
+    shot = shots.capture("http://h/", tmp_path / "capture", browser="fake",
+                         run=_FakeRun(payload))
+    assert shot.ok is True
+    assert shot.path.endswith("capture.png")
+
+
+def test_a_directory_destination_gets_a_url_named_file(tmp_path):
+    payload = b"\x89PNG" + b"x" * 2000
+    folder = tmp_path / "shots"
+    folder.mkdir()
+    shot = shots.capture("http://example.test/page", folder, browser="fake",
+                         run=_FakeRun(payload))
+    assert shot.ok is True
+    assert pathlib.Path(shot.path).parent == folder.resolve()
+    assert pathlib.Path(shot.path).name.startswith("shot-")
+    assert shot.path.endswith(".png")
+
+
+def test_a_destination_without_an_extension_gets_png(tmp_path):
+    payload = b"\x89PNG" + b"x" * 2000
+    shot = shots.capture("http://h/", tmp_path / "capture", browser="fake",
+                         run=_FakeRun(payload))
+    assert shot.ok is True
+    assert shot.path.endswith("capture.png")
+
+
+def test_a_directory_destination_gets_a_url_named_file(tmp_path):
+    payload = b"\x89PNG" + b"x" * 2000
+    folder = tmp_path / "shots"
+    folder.mkdir()
+    shot = shots.capture("http://example.test/page", folder, browser="fake",
+                         run=_FakeRun(payload))
+    assert shot.ok is True
+    assert pathlib.Path(shot.path).parent == folder.resolve()
+    assert pathlib.Path(shot.path).name.startswith("shot-")
+    assert shot.path.endswith(".png")

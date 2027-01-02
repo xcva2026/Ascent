@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `lowhunt shot -o` now tolerates a destination without an extension (appends
+  `.png`) or an existing directory (writes `shot-<url>.png` there). Chromium
+  silently refuses both and exits 0, which surfaced as the misleading "browser
+  exited without writing a file".
 - Quiet Windows scan logs: the Proactor event loop printed a full traceback for
   every keep-alive socket reset while closing (`_ProactorBasePipeTransport`
   raising `ConnectionResetError`). The engine now filters those connection
